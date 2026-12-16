@@ -21,7 +21,9 @@ type BudgetSavingsCardProps = {
     amount: number
     destination: SavingsDestination
     withdrawalDate: Date
+    isSettled: boolean
   }) => void
+  onDepositWithdrawal: (withdrawalId: string) => void
 }
 
 export function BudgetSavingsCard({
@@ -32,6 +34,7 @@ export function BudgetSavingsCard({
   month,
   year,
   onAddWithdrawal,
+  onDepositWithdrawal,
 }: BudgetSavingsCardProps) {
   const [isSheetOpen, setIsSheetOpen] = useDialogState<boolean>(false)
   const { i18n } = useLingui()
@@ -101,6 +104,7 @@ export function BudgetSavingsCard({
         open={isSheetOpen ?? false}
         onOpenChange={setIsSheetOpen}
         onAddWithdrawal={onAddWithdrawal}
+        onDepositWithdrawal={onDepositWithdrawal}
       />
     </>
   )

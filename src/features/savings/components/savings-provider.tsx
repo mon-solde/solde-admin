@@ -6,6 +6,7 @@ import useDialogState from '@/hooks/use-dialog-state'
 import {
   useCreateSavingsEvent,
   useDeleteSavingsEvent,
+  useSettleSavingsEvent,
 } from '../api/savings-api'
 import { type SavingsHistoryEntry } from '../data/data'
 
@@ -17,6 +18,7 @@ type CreateManualMovementInput = {
   amount: number
   label: string
   date: Date
+  isSettled: boolean
 }
 
 type SavingsContextType = {
@@ -31,6 +33,7 @@ type SavingsContextType = {
     callbacks?: { onSuccess?: () => void }
   ) => void
   isAddingMovement: boolean
+  settleMovement: (id: string) => void
   deleteMovement: (id: string, callbacks?: { onSuccess?: () => void }) => void
   isDeletingMovement: boolean
 }
@@ -46,6 +49,7 @@ export function SavingsProvider({ children }: { children: React.ReactNode }) {
     useCreateSavingsEvent()
   const { mutate: deleteEvent, isPending: isDeletingMovement } =
     useDeleteSavingsEvent()
+  const { mutate: settleEvent } = useSettleSavingsEvent()
 
   function addMovement(
     movement: CreateManualMovementInput,
@@ -58,6 +62,7 @@ export function SavingsProvider({ children }: { children: React.ReactNode }) {
         amount: eurosToCents(movement.amount),
         label: movement.label,
         date: movement.date.toISOString().split('T')[0],
+        isSettled: movement.isSettled,
       },
       {
         onSuccess: () => {
@@ -66,6 +71,12 @@ export function SavingsProvider({ children }: { children: React.ReactNode }) {
         },
       }
     )
+  }
+
+  function settleMovement(id: string) {
+    settleEvent(id, {
+      onSuccess: () => toast.success(t`Mouvement mis à jour`),
+    })
   }
 
   function deleteMovement(id: string, callbacks?: { onSuccess?: () => void }) {
@@ -86,6 +97,7 @@ export function SavingsProvider({ children }: { children: React.ReactNode }) {
         setCurrentRow,
         addMovement,
         isAddingMovement,
+        settleMovement,
         deleteMovement,
         isDeletingMovement,
       }}

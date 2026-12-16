@@ -17,6 +17,7 @@ export type SavingsHistoryEntry = {
   amount: number
   kind: 'addition' | 'withdrawal'
   source: 'bank' | 'cash'
+  isSettled: boolean
 }
 
 export const savingsMovementKinds: {

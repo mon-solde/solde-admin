@@ -37,6 +37,9 @@ export const expensePayerSchema = z.object({
   lastName: z.string().nullable(),
   amount: z.coerce.number().min(0),
   source: z.union([z.literal('BANK'), z.literal('CASH')]).nullable(),
+  // false = money already withdrawn from savings but not yet paid out — left
+  // out of every total until it's settled. Always true for a contact.
+  isSettled: z.boolean(),
   imputedToId: z.string().nullable().optional(),
   imputedToFirstName: z.string().nullable().optional(),
   imputedToLastName: z.string().nullable().optional(),
@@ -87,8 +90,13 @@ export const vehicleDetailSchema = vehicleSchema.extend({
       salePrice: z.coerce.number(),
       soldAt: z.coerce.date(),
       cashierId: z.string(),
+      isSettled: z.boolean(),
     })
     .nullable(),
+  unsettledPayments: z.object({
+    count: z.number(),
+    amount: z.coerce.number(),
+  }),
   financialSummary: z.object({
     totalExpenses: z.coerce.number(),
     profit: z.coerce.number().nullable(),

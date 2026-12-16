@@ -1,6 +1,6 @@
 import { type Row } from '@tanstack/react-table'
 import { Trans, useLingui } from '@lingui/react/macro'
-import { MoreHorizontal, Trash2 } from 'lucide-react'
+import { CheckCircle2, MoreHorizontal, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -16,7 +16,7 @@ type DataTableRowActionsProps = {
 }
 
 export function DataTableRowActions({ row }: DataTableRowActionsProps) {
-  const { setOpen, setCurrentRow } = useSavings()
+  const { setOpen, setCurrentRow, settleMovement } = useSavings()
   const { t } = useLingui()
 
   if (row.original.details.type !== 'MANUAL') return null
@@ -38,6 +38,16 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
+        {!row.original.isSettled && (
+          <DropdownMenuItem onClick={() => settleMovement(row.original.id)}>
+            <CheckCircle2 size={14} className='me-2' />
+            {row.original.kind === 'withdrawal' ? (
+              <Trans>Marquer comme payé</Trans>
+            ) : (
+              <Trans>Marquer comme déposé</Trans>
+            )}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem
           className='text-destructive focus:text-destructive'
           onClick={openDeleteDialog}

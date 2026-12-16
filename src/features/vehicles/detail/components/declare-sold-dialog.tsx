@@ -25,6 +25,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
+import { SettledField } from '@/components/settled-field'
 import { useDeclareSale } from '../../api/vehicles-api'
 import { type VehicleDetail } from '../../data/schema'
 
@@ -88,6 +89,7 @@ export function DeclareSoldDialog({
   const [cashierId, setCashierId] = useState('')
   const [sourceType, setSourceType] = useState<SourceType | null>(null)
   const [bankSplit, setBankSplit] = useState<number>(NaN)
+  const [isSettled, setIsSettled] = useState(true)
   const { mutate: declareSale, isPending } = useDeclareSale(vehicle.id)
   const { auth } = useAuthStore()
   const { i18n, t } = useLingui()
@@ -164,6 +166,7 @@ export function DeclareSoldDialog({
     setCashierId('')
     setSourceType(null)
     setBankSplit(NaN)
+    setIsSettled(true)
   }
 
   const handleConfirm = () => {
@@ -174,7 +177,7 @@ export function DeclareSoldDialog({
 
     if (!cashierIsOwner) {
       declareSale(
-        { salePrice: salePriceCents, soldAt, cashierId },
+        { salePrice: salePriceCents, soldAt, cashierId, isSettled: true },
         {
           onSuccess: () => {
             toast.success(t`Vente déclarée.`)
@@ -215,7 +218,14 @@ export function DeclareSoldDialog({
           : cashComputedCents
 
     declareSale(
-      { salePrice: salePriceCents, soldAt, cashierId, bankAmount, cashAmount },
+      {
+        salePrice: salePriceCents,
+        soldAt,
+        cashierId,
+        bankAmount,
+        cashAmount,
+        isSettled,
+      },
       {
         onSuccess: () => {
           toast.success(t`Vente déclarée.`)
@@ -378,6 +388,21 @@ export function DeclareSoldDialog({
                 </div>
               )}
             </div>
+          )}
+
+          {cashierIsOwner && (
+            <SettledField
+              checked={isSettled}
+              onCheckedChange={setIsSettled}
+              label={<Trans>Argent déjà déposé</Trans>}
+              description={
+                <Trans>
+                  Décochez si vous avez encaissé l&apos;argent mais pas encore
+                  déposé : la vente est enregistrée, mais l&apos;épargne ne la
+                  compte qu&apos;une fois déposée.
+                </Trans>
+              }
+            />
           )}
 
           {salePriceNum > 0 && (

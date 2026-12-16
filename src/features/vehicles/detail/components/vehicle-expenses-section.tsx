@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Cross2Icon } from '@radix-ui/react-icons'
-import { Trans, useLingui } from '@lingui/react/macro'
+import { Plural, Trans, useLingui } from '@lingui/react/macro'
 import {
+  CheckCircle2,
   FileSpreadsheet,
   Pencil,
   PlusIcon,
@@ -11,6 +12,7 @@ import {
 import { formatWeekdayDayMonth } from '@/lib/dates'
 import { centsToEuros, formatEuros } from '@/lib/money'
 import { formatPersonName } from '@/lib/utils'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -25,6 +27,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { PendingBadge } from '@/components/pending-badge'
 import { type Expense, type VehicleDetail } from '../../data/schema'
 import { exportVehicleInvestmentsToExcel } from '../lib/export-investments'
 import { PayersCell } from './payers-cell'
@@ -39,6 +42,7 @@ type VehicleExpensesSectionProps = {
   onAddExpense: () => void
   onEditExpense: (expense: Expense) => void
   onDeleteExpense: (expense: Expense) => void
+  onSettleExpense: (expense: Expense) => void
 }
 
 export function VehicleExpensesSection({
@@ -49,6 +53,7 @@ export function VehicleExpensesSection({
   onAddExpense,
   onEditExpense,
   onDeleteExpense,
+  onSettleExpense,
 }: VehicleExpensesSectionProps) {
   const { i18n, t } = useLingui()
   const [expenseSearch, setExpenseSearch] = useState('')
@@ -119,6 +124,7 @@ export function VehicleExpensesSection({
               size='sm'
               className='gap-1'
               onClick={onDeclareSold}
+              disabled={vehicle.unsettledPayments.count > 0}
             >
               <TrendingUp size={14} />
               <Trans>Déclarer vendu</Trans>
@@ -132,6 +138,29 @@ export function VehicleExpensesSection({
           )}
         </div>
       </div>
+
+      {vehicle.unsettledPayments.count > 0 && (
+        <Alert>
+          <AlertDescription>
+            <Plural
+              value={vehicle.unsettledPayments.count}
+              one='# dépense non réglée'
+              other='# dépenses non réglées'
+            />{' '}
+            (
+            {formatEuros(
+              centsToEuros(vehicle.unsettledPayments.amount),
+              i18n.locale
+            )}
+            ) :{' '}
+            <Trans>
+              l&apos;argent est retiré de votre épargne mais pas encore payé.
+              Ces montants ne sont pas comptés dans les totaux, et la vente ne
+              peut pas être déclarée tant qu&apos;ils ne sont pas réglés.
+            </Trans>
+          </AlertDescription>
+        </Alert>
+      )}
 
       <div className='flex flex-wrap gap-2'>
         <Input
@@ -197,6 +226,11 @@ export function VehicleExpensesSection({
                         </PopoverContent>
                       </Popover>
                       <PayersCell payers={expense.payers} />
+                      {expense.payers.some((p) => !p.isSettled) && (
+                        <PendingBadge>
+                          <Trans>Pas encore payé</Trans>
+                        </PendingBadge>
+                      )}
                     </div>
                     <div className='flex shrink-0 items-center gap-1'>
                       <span className='font-medium tabular-nums'>
@@ -207,6 +241,19 @@ export function VehicleExpensesSection({
                       </span>
                       {!isSold && (
                         <>
+                          {expense.payers.some((p) => !p.isSettled) && (
+                            <Button
+                              variant='ghost'
+                              size='icon'
+                              className='h-8 w-8 text-muted-foreground hover:text-foreground'
+                              onClick={() => onSettleExpense(expense)}
+                            >
+                              <CheckCircle2 size={14} />
+                              <span className='sr-only'>
+                                <Trans>Marquer comme payé</Trans>
+                              </span>
+                            </Button>
+                          )}
                           <Button
                             variant='ghost'
                             size='icon'

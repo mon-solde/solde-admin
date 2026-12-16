@@ -3,6 +3,7 @@ import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import {
   useDeleteDette,
+  useHandoverDebt,
   useSetDebtSettled,
   useSetDebtForgiven,
 } from '../api/dettes-api'
@@ -13,6 +14,7 @@ import { DettesRemboursementsDrawer } from './dettes-remboursements-drawer'
 export function DettesDialogs() {
   const { open, setOpen, currentRow, setCurrentRow } = useDettes()
   const deleteDette = useDeleteDette()
+  const handoverDebt = useHandoverDebt()
   const setDebtSettled = useSetDebtSettled()
   const setDebtForgiven = useSetDebtForgiven()
   const { t } = useLingui()
@@ -79,6 +81,31 @@ export function DettesDialogs() {
               </Trans>
             }
             confirmText={t`Supprimer`}
+          />
+
+          <ConfirmDialog
+            key='dette-handover'
+            open={open === 'handover'}
+            onOpenChange={() => closeDialog('handover')}
+            handleConfirm={() => {
+              handoverDebt.mutate(currentRow.id, {
+                onSuccess: () => {
+                  toast.success(t`Remise de l'argent confirmée.`)
+                  closeDialog()
+                },
+              })
+            }}
+            isLoading={handoverDebt.isPending}
+            className='max-w-md'
+            title={t`Confirmer la remise de l'argent ?`}
+            desc={
+              <Trans>
+                Vous confirmez avoir remis l&apos;argent. La dette comptera
+                alors comme due, et les remboursements pourront être
+                enregistrés.
+              </Trans>
+            }
+            confirmText={t`Confirmer la remise`}
           />
 
           <ConfirmDialog

@@ -6,6 +6,7 @@ import { PaymentDrawer } from '@/components/payment-drawer'
 import {
   useAddRepayment,
   useDeleteRepayment,
+  useDepositRepayment,
   useGetDettes,
 } from '../api/dettes-api'
 import { type Dette } from '../data/schema'
@@ -23,6 +24,7 @@ export function DettesRemboursementsDrawer({
 }: DettesRemboursementsDrawerProps) {
   const addRepayment = useAddRepayment()
   const deleteRepayment = useDeleteRepayment()
+  const depositRepayment = useDepositRepayment()
   const { i18n, t } = useLingui()
   // Not a table — this only needs to look up one debt by id after a
   // mutation, so it asks for every debt (no status filter, a generous page
@@ -77,6 +79,26 @@ export function DettesRemboursementsDrawer({
         isLender
           ? t`Où avez-vous reçu cet argent ?`
           : t`D'où vient cet argent ?`
+      }
+      showSettledField={isLender}
+      onDepositRepayment={
+        isLender
+          ? (repaymentId) =>
+              depositRepayment.mutate(
+                { debtId: dette.id, repaymentId },
+                {
+                  onSuccess: () => toast.success(t`Versement mis à jour.`),
+                }
+              )
+          : undefined
+      }
+      blockedMessage={
+        dette.isSettled ? undefined : (
+          <Trans>
+            L&apos;argent de ce prêt n&apos;a pas encore été remis : confirmez
+            la remise avant d&apos;enregistrer un remboursement.
+          </Trans>
+        )
       }
       paidLabel={t`Remboursé`}
       remainingLabel={t`Reste à régler`}

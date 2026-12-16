@@ -5,7 +5,6 @@ const config: KnipConfig = {
   // Only imported from src/components/ui/**, which is excluded above, so
   // knip can't see them being used — they're not actually dead.
   ignoreDependencies: [
-    '@radix-ui/react-switch',
     '@radix-ui/react-tabs',
     'input-otp',
     'react-day-picker',

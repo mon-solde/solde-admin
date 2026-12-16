@@ -106,6 +106,7 @@ export function useAddExpense(vehicleId: string) {
         payerId: string
         amount: number
         source?: 'BANK' | 'CASH'
+        isSettled: boolean
         imputedToId?: string
       }>
     }) => apiClient.post(`/v1/vehicles/${vehicleId}/expenses`, data),
@@ -128,6 +129,7 @@ export function useUpdateExpense(vehicleId: string) {
         payerId: string
         amount: number
         source?: 'BANK' | 'CASH'
+        isSettled: boolean
         imputedToId?: string
       }>
     }) =>
@@ -142,6 +144,27 @@ export function useDeleteExpense(vehicleId: string) {
   return useMutation({
     mutationFn: (expenseId: string) =>
       apiClient.delete(`/v1/vehicles/${vehicleId}/expenses/${expenseId}`),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: vehicleDetailKey(vehicleId) }),
+  })
+}
+
+export function useSettleExpense(vehicleId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (expenseId: string) =>
+      apiClient.patch(
+        `/v1/vehicles/${vehicleId}/expenses/${expenseId}/payment`
+      ),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: vehicleDetailKey(vehicleId) }),
+  })
+}
+
+export function useSettleSale(vehicleId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => apiClient.patch(`/v1/vehicles/${vehicleId}/sale/deposit`),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: vehicleDetailKey(vehicleId) }),
   })
@@ -197,6 +220,7 @@ export function useDeclareSale(vehicleId: string) {
       cashierId: string
       bankAmount?: number
       cashAmount?: number
+      isSettled: boolean
     }) => apiClient.post(`/v1/vehicles/${vehicleId}/sale`, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: VEHICLES_KEY })

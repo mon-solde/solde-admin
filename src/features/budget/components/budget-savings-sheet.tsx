@@ -32,6 +32,8 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import { PendingBadge } from '@/components/pending-badge'
+import { SettledField } from '@/components/settled-field'
 import { getTodayAsInputValue, MONTH_MESSAGES } from '../data/data'
 import {
   type BudgetSavingsWithdrawal,
@@ -50,7 +52,9 @@ type BudgetSavingsSheetProps = {
     amount: number
     destination: SavingsDestination
     withdrawalDate: Date
+    isSettled: boolean
   }) => void
+  onDepositWithdrawal: (withdrawalId: string) => void
 }
 
 export function BudgetSavingsSheet({
@@ -62,6 +66,7 @@ export function BudgetSavingsSheet({
   open,
   onOpenChange,
   onAddWithdrawal,
+  onDepositWithdrawal,
 }: BudgetSavingsSheetProps) {
   const { i18n, t } = useLingui()
   const addWithdrawalFormSchema = useMemo(
@@ -70,6 +75,7 @@ export function BudgetSavingsSheet({
         amount: z.number({ error: t`Requis` }).min(0.01, t`Montant requis`),
         destination: z.union([z.literal('BANK'), z.literal('CASH')]),
         withdrawalDate: z.string().min(1, t`Date requise`),
+        isSettled: z.boolean(),
       }),
     [t]
   )
@@ -81,6 +87,7 @@ export function BudgetSavingsSheet({
       amount: 0,
       destination: 'BANK',
       withdrawalDate: getTodayAsInputValue(),
+      isSettled: true,
     },
   })
 
@@ -94,11 +101,13 @@ export function BudgetSavingsSheet({
       amount: values.amount,
       destination: values.destination,
       withdrawalDate: new Date(values.withdrawalDate),
+      isSettled: values.isSettled,
     })
     form.reset({
       amount: 0,
       destination: 'BANK',
       withdrawalDate: getTodayAsInputValue(),
+      isSettled: true,
     })
   }
 
@@ -172,9 +181,27 @@ export function BudgetSavingsSheet({
                       )}
                     </p>
                   </div>
-                  <span className='font-semibold text-green-600'>
-                    {formatEuros(centsToEuros(w.amount), i18n.locale)}
-                  </span>
+                  <div className='flex items-center gap-2'>
+                    {!w.isSettled && (
+                      <>
+                        <PendingBadge>
+                          <Trans>Pas encore déposé</Trans>
+                        </PendingBadge>
+                        <Button
+                          type='button'
+                          variant='ghost'
+                          size='sm'
+                          className='h-6 px-2 text-xs'
+                          onClick={() => onDepositWithdrawal(w.id)}
+                        >
+                          <Trans>Déposé</Trans>
+                        </Button>
+                      </>
+                    )}
+                    <span className='font-semibold text-green-600'>
+                      {formatEuros(centsToEuros(w.amount), i18n.locale)}
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -259,6 +286,24 @@ export function BudgetSavingsSheet({
                   )}
                 />
               </div>
+              <FormField
+                control={form.control}
+                name='isSettled'
+                render={({ field }) => (
+                  <SettledField
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    label={<Trans>Argent déjà déposé</Trans>}
+                    description={
+                      <Trans>
+                        Décochez si vous avez mis l&apos;argent de côté mais pas
+                        encore déposé : il n&apos;est pas encore dans
+                        l&apos;épargne.
+                      </Trans>
+                    }
+                  />
+                )}
+              />
               <Button type='submit' className='w-full'>
                 <Trans>Enregistrer</Trans>
               </Button>

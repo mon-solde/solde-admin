@@ -10,15 +10,15 @@ import {
 } from '@/components/ui/tooltip'
 
 type SavingsOverviewCardsProps = {
-  balances: { bank: number; cash: number; total: number }
+  balances: { bank: number; cash: number; total: number; inPocket: number }
 }
 
 export function SavingsOverviewCards({ balances }: SavingsOverviewCardsProps) {
-  const { bank, cash, total } = balances
+  const { bank, cash, total, inPocket } = balances
   const { i18n } = useLingui()
 
   return (
-    <div className='grid gap-4 sm:grid-cols-3'>
+    <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
       <Card>
         <CardHeader className='pb-2'>
           <CardTitle className='text-sm font-medium text-muted-foreground'>
@@ -71,6 +71,31 @@ export function SavingsOverviewCards({ balances }: SavingsOverviewCardsProps) {
             )}
           >
             {formatEuros(centsToEuros(total), i18n.locale)}
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className='pb-2'>
+          <CardTitle className='flex items-center gap-1.5 text-sm font-medium text-muted-foreground'>
+            <Trans>En poche</Trans>
+            <Tooltip>
+              <TooltipTrigger>
+                <Info size={14} />
+              </TooltipTrigger>
+              <TooltipContent className='max-w-64 text-center'>
+                <Trans>
+                  L&apos;argent que vous avez sur vous : retiré de
+                  l&apos;épargne mais pas encore payé, ou reçu mais pas encore
+                  déposé. Il n&apos;est pas compté dans l&apos;épargne.
+                </Trans>
+              </TooltipContent>
+            </Tooltip>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className='text-2xl font-bold'>
+            {formatEuros(centsToEuros(inPocket), i18n.locale)}
           </p>
         </CardContent>
       </Card>

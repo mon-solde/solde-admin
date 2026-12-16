@@ -6,6 +6,7 @@ const repaymentSchema = z.object({
   date: z.coerce.date(),
   note: z.string().optional(),
   source: z.enum(['BANK', 'CASH']),
+  isSettled: z.boolean(),
 })
 
 export const detteSchema = z.object({
@@ -28,6 +29,7 @@ export const detteSchema = z.object({
   isRepaid: z.boolean(),
   isManuallySettled: z.boolean(),
   isForgiven: z.boolean(),
+  isSettled: z.boolean(),
   repayments: z.array(repaymentSchema).default([]),
 })
 

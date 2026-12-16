@@ -25,6 +25,8 @@ import {
   useGetVehicleDetail,
   useDeleteExpense,
   useDeleteVehicleEvent,
+  useSettleExpense,
+  useSettleSale,
 } from '../api/vehicles-api'
 import { statusColorMap } from '../data/data'
 import { type Expense, type VehicleEvent } from '../data/schema'
@@ -100,6 +102,8 @@ function VehicleDetailContent() {
     useDeleteExpense(vehicleId)
   const { mutate: deleteVehicleEvent, isPending: isDeletingEvent } =
     useDeleteVehicleEvent(vehicleId)
+  const { mutate: settleExpense } = useSettleExpense(vehicleId)
+  const { mutate: settleSale } = useSettleSale(vehicleId)
   const [pendingDeleteExpense, setPendingDeleteExpense] =
     useState<Expense | null>(null)
   const [pendingDeleteEvent, setPendingDeleteEvent] =
@@ -168,6 +172,18 @@ function VehicleDetailContent() {
     })
   }
 
+  const handleSettleExpense = (expense: Expense) => {
+    settleExpense(expense.id, {
+      onSuccess: () => toast.success(t`Dépense marquée comme payée.`),
+    })
+  }
+
+  const handleDepositSale = () => {
+    settleSale(undefined, {
+      onSuccess: () => toast.success(t`Vente marquée comme déposée.`),
+    })
+  }
+
   const handleEditExpense = (expense: Expense) => {
     setCurrentExpense(expense)
     setOpen('edit-expense')
@@ -224,7 +240,10 @@ function VehicleDetailContent() {
       </Header>
 
       <Main className='flex flex-1 flex-col gap-6'>
-        <VehicleSummaryCards vehicle={vehicle} />
+        <VehicleSummaryCards
+          vehicle={vehicle}
+          onDepositSale={handleDepositSale}
+        />
 
         <div className='grid gap-6 lg:grid-cols-3'>
           <VehicleParticipantsTable
@@ -241,6 +260,7 @@ function VehicleDetailContent() {
             onAddExpense={() => setOpen('add-expense')}
             onEditExpense={handleEditExpense}
             onDeleteExpense={setPendingDeleteExpense}
+            onSettleExpense={handleSettleExpense}
           />
         </div>
 

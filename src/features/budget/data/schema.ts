@@ -19,6 +19,8 @@ const budgetSavingsWithdrawalSchema = z.object({
   id: z.string(),
   amount: z.number(),
   source: savingsDestinationSchema,
+  // false = amount set aside but not yet deposited into savings.
+  isSettled: z.boolean(),
   date: z.coerce.date(),
 })
 export type BudgetSavingsWithdrawal = z.infer<

@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Undo2,
   HeartHandshake,
+  HandCoins,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -54,6 +55,19 @@ export function DataTableRowActions<TData>({
           Modifier
         </DropdownMenuItem>
         */}
+        {!dette.isSettled && (
+          <DropdownMenuItem
+            onClick={() => {
+              setCurrentRow(dette)
+              setOpen('handover')
+            }}
+          >
+            <Trans>Confirmer la remise</Trans>
+            <DropdownMenuShortcut>
+              <HandCoins size={16} />
+            </DropdownMenuShortcut>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem
           onClick={() => {
             setCurrentRow(dette)

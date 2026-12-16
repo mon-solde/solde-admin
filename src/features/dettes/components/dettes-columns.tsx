@@ -16,6 +16,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 import { DataTableColumnHeader } from '@/components/data-table'
+import { PendingBadge } from '@/components/pending-badge'
 import { type Dette } from '../data/schema'
 import { DataTableRowActions } from './data-table-row-actions'
 
@@ -188,6 +189,14 @@ export function getDettesColumns(i18n: I18n): ColumnDef<Dette>[] {
       ),
       cell: ({ row }) => {
         const isRepaid = row.getValue<boolean>('isRepaid')
+        // The money hasn't left yet, so there's nothing to repay or forgive
+        // — takes priority over every other status.
+        if (!row.original.isSettled)
+          return (
+            <PendingBadge>
+              <Trans>Pas encore remis</Trans>
+            </PendingBadge>
+          )
         // Forgiveness takes priority — it's a distinct, deliberate status,
         // not to be shown as an ordinary "Soldé" even if the numbers happen
         // to line up.

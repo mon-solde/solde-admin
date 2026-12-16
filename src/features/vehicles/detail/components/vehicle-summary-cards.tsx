@@ -2,14 +2,20 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro'
 import { formatShortDate } from '@/lib/dates'
 import { centsToEuros, formatEuros } from '@/lib/money'
 import { cn, formatPersonName } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { PendingBadge } from '@/components/pending-badge'
 import { type VehicleDetail } from '../../data/schema'
 
 type VehicleSummaryCardsProps = {
   vehicle: VehicleDetail
+  onDepositSale: () => void
 }
 
-export function VehicleSummaryCards({ vehicle }: VehicleSummaryCardsProps) {
+export function VehicleSummaryCards({
+  vehicle,
+  onDepositSale,
+}: VehicleSummaryCardsProps) {
   const { i18n, t } = useLingui()
   const { financialSummary } = vehicle
 
@@ -80,6 +86,21 @@ export function VehicleSummaryCards({ vehicle }: VehicleSummaryCardsProps) {
                   </p>
                 )
               })()}
+              {!vehicle.soldVehicle.isSettled && (
+                <div className='mt-2 flex items-center gap-2'>
+                  <PendingBadge>
+                    <Trans>Pas encore déposé</Trans>
+                  </PendingBadge>
+                  <Button
+                    variant='ghost'
+                    size='sm'
+                    className='h-6 px-2 text-xs'
+                    onClick={onDepositSale}
+                  >
+                    <Trans>Déposé</Trans>
+                  </Button>
+                </div>
+              )}
             </>
           ) : (
             <p className='text-2xl font-bold text-muted-foreground'>—</p>

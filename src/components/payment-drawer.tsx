@@ -47,6 +47,8 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { PendingBadge } from '@/components/pending-badge'
+import { SettledField } from '@/components/settled-field'
 
 type SourceType = 'bank' | 'cash' | 'both'
 
@@ -55,6 +57,8 @@ type PaymentRecord = {
   amount: number
   date: Date
   note?: string | null
+  // false = received but not yet deposited into savings.
+  isSettled?: boolean
 }
 
 type PaymentDrawerSubmitData = {
@@ -63,6 +67,7 @@ type PaymentDrawerSubmitData = {
   note?: string
   source: 'BANK' | 'CASH' | 'BOTH'
   bankSplitAmount?: number
+  isSettled: boolean
 }
 
 type PaymentDrawerProps = {
@@ -83,6 +88,14 @@ type PaymentDrawerProps = {
   overpaymentWarning: (formattedExcess: string) => React.ReactNode
   onSubmit: (data: PaymentDrawerSubmitData) => void
   onDeleteRepayment?: (repaymentId: string) => void
+  // Only when the money lands in the user's own savings (a debt they lent):
+  // asks whether it has already been deposited, and lets them confirm it
+  // later from the history.
+  showSettledField?: boolean
+  onDepositRepayment?: (repaymentId: string) => void
+  // Replaces the form entirely — nothing can be paid right now, for this
+  // reason.
+  blockedMessage?: React.ReactNode
 }
 
 const SOURCE_OPTIONS: {
@@ -111,6 +124,9 @@ export function PaymentDrawer({
   overpaymentWarning,
   onSubmit,
   onDeleteRepayment,
+  showSettledField,
+  onDepositRepayment,
+  blockedMessage,
 }: PaymentDrawerProps) {
   const [sourceType, setSourceType] = useState<SourceType | null>(null)
   // A payment above what's still owed, waiting for the user to confirm it
@@ -131,6 +147,7 @@ export function PaymentDrawer({
       date: format(new Date(), 'yyyy-MM-dd'),
       note: '',
       bankSplit: 0,
+      isSettled: true,
     },
   })
 
@@ -145,8 +162,19 @@ export function PaymentDrawer({
       date: format(new Date(), 'yyyy-MM-dd'),
       note: '',
       bankSplit: 0,
+      isSettled: true,
     })
   }
+
+  // Undeposited payments don't count as repaid yet, but they were received:
+  // the overpayment warning has to take them into account.
+  const pendingAmount = repayments
+    .filter((r) => r.isSettled === false)
+    .reduce((sum, r) => sum + r.amount, 0)
+  const stillExpected = Math.max(
+    0,
+    Math.round((remaining - pendingAmount) * 100) / 100
+  )
 
   const handleSubmit = (data: PaymentForm) => {
     if (!sourceType) {
@@ -175,8 +203,9 @@ export function PaymentDrawer({
             : 'BOTH',
       bankSplitAmount:
         sourceType === 'both' ? (data.bankSplit ?? 0) : undefined,
+      isSettled: showSettledField ? data.isSettled : true,
     }
-    if (data.amount > remaining) {
+    if (data.amount > stillExpected) {
       setPendingOverpayment(payment)
       return
     }
@@ -186,7 +215,7 @@ export function PaymentDrawer({
   // Rounded to the cent: euros are floats here, and 750 - 730.1 would
   // otherwise show up as 19.899999999999977.
   const overpaymentExcess = pendingOverpayment
-    ? Math.round((pendingOverpayment.amount - remaining) * 100) / 100
+    ? Math.round((pendingOverpayment.amount - stillExpected) * 100) / 100
     : 0
 
   const sortedRepayments = [...repayments].sort(
@@ -244,147 +273,173 @@ export function PaymentDrawer({
             <p className='mb-3 text-sm font-medium'>
               <Trans>Enregistrer un versement</Trans>
             </p>
-            <Form {...form}>
-              <form
-                id='payment-form'
-                onSubmit={form.handleSubmit(handleSubmit)}
-                className='space-y-4'
-              >
-                <FormField
-                  control={form.control}
-                  name='amount'
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        <Trans>Montant (€)</Trans>
-                      </FormLabel>
-                      <FormControl>
-                        <DecimalInput {...field} placeholder='0,00' />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+            {blockedMessage ? (
+              <p className='rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800'>
+                {blockedMessage}
+              </p>
+            ) : (
+              <Form {...form}>
+                <form
+                  id='payment-form'
+                  onSubmit={form.handleSubmit(handleSubmit)}
+                  className='space-y-4'
+                >
+                  <FormField
+                    control={form.control}
+                    name='amount'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>
+                          <Trans>Montant (€)</Trans>
+                        </FormLabel>
+                        <FormControl>
+                          <DecimalInput {...field} placeholder='0,00' />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                <Card className='gap-3 border-0 bg-transparent p-0 shadow-none'>
-                  <Label className='text-xs text-muted-foreground'>
-                    {sourceSelectorLabel ?? <Trans>Où va cet argent ?</Trans>}
-                  </Label>
-                  <Card className='grid grid-cols-3 gap-2 rounded-none border-0 bg-transparent p-0 shadow-none'>
-                    {SOURCE_OPTIONS.map(({ value, label, icon: Icon }) => (
-                      <Card
-                        key={value}
-                        onClick={() => setSourceType(value)}
-                        className={cn(
-                          'cursor-pointer gap-0 rounded-xl border-2 py-0 shadow-none transition-all',
-                          sourceType === value
-                            ? 'border-zinc-900 bg-zinc-900'
-                            : 'border-muted hover:border-zinc-400'
-                        )}
-                      >
-                        <CardContent className='flex flex-col items-center gap-1.5 p-3'>
-                          <Icon
-                            size={16}
-                            strokeWidth={2}
-                            className={
-                              sourceType === value
-                                ? 'text-white'
-                                : 'text-muted-foreground'
-                            }
-                          />
-                          <Label
-                            className={cn(
-                              'cursor-pointer text-xs font-medium',
-                              sourceType === value ? 'text-white' : ''
-                            )}
-                          >
-                            {i18n._(label)}
-                          </Label>
-                        </CardContent>
+                  <Card className='gap-3 border-0 bg-transparent p-0 shadow-none'>
+                    <Label className='text-xs text-muted-foreground'>
+                      {sourceSelectorLabel ?? <Trans>Où va cet argent ?</Trans>}
+                    </Label>
+                    <Card className='grid grid-cols-3 gap-2 rounded-none border-0 bg-transparent p-0 shadow-none'>
+                      {SOURCE_OPTIONS.map(({ value, label, icon: Icon }) => (
+                        <Card
+                          key={value}
+                          onClick={() => setSourceType(value)}
+                          className={cn(
+                            'cursor-pointer gap-0 rounded-xl border-2 py-0 shadow-none transition-all',
+                            sourceType === value
+                              ? 'border-zinc-900 bg-zinc-900'
+                              : 'border-muted hover:border-zinc-400'
+                          )}
+                        >
+                          <CardContent className='flex flex-col items-center gap-1.5 p-3'>
+                            <Icon
+                              size={16}
+                              strokeWidth={2}
+                              className={
+                                sourceType === value
+                                  ? 'text-white'
+                                  : 'text-muted-foreground'
+                              }
+                            />
+                            <Label
+                              className={cn(
+                                'cursor-pointer text-xs font-medium',
+                                sourceType === value ? 'text-white' : ''
+                              )}
+                            >
+                              {i18n._(label)}
+                            </Label>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </Card>
+
+                    {sourceType === 'both' && (
+                      <Card className='gap-3 border-0 bg-transparent p-0 shadow-none'>
+                        <FormField
+                          control={form.control}
+                          name='bankSplit'
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className='flex items-center gap-1.5'>
+                                <Landmark size={13} /> <Trans>Banque (€)</Trans>
+                              </FormLabel>
+                              <FormControl>
+                                <DecimalInput {...field} placeholder='0,00' />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <Card className='gap-0 rounded-lg p-0 shadow-none'>
+                          <CardContent className='flex items-center justify-between px-3 py-2.5'>
+                            <CardDescription className='flex items-center gap-1.5'>
+                              <Banknote size={13} /> <Trans>Espèces</Trans>
+                            </CardDescription>
+                            <CardTitle className='text-sm font-semibold tabular-nums'>
+                              {formatEuros(cashComputed, i18n.locale)}
+                            </CardTitle>
+                          </CardContent>
+                        </Card>
                       </Card>
-                    ))}
+                    )}
                   </Card>
 
-                  {sourceType === 'both' && (
-                    <Card className='gap-3 border-0 bg-transparent p-0 shadow-none'>
-                      <FormField
-                        control={form.control}
-                        name='bankSplit'
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className='flex items-center gap-1.5'>
-                              <Landmark size={13} /> <Trans>Banque (€)</Trans>
-                            </FormLabel>
-                            <FormControl>
-                              <DecimalInput {...field} placeholder='0,00' />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <Card className='gap-0 rounded-lg p-0 shadow-none'>
-                        <CardContent className='flex items-center justify-between px-3 py-2.5'>
-                          <CardDescription className='flex items-center gap-1.5'>
-                            <Banknote size={13} /> <Trans>Espèces</Trans>
-                          </CardDescription>
-                          <CardTitle className='text-sm font-semibold tabular-nums'>
-                            {formatEuros(cashComputed, i18n.locale)}
-                          </CardTitle>
-                        </CardContent>
-                      </Card>
-                    </Card>
-                  )}
-                </Card>
-
-                <FormField
-                  control={form.control}
-                  name='date'
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        <Trans>Date</Trans>
-                      </FormLabel>
-                      <FormControl>
-                        <Input {...field} type='date' />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name='note'
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        <Trans>Note (optionnel)</Trans>
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          {...field}
-                          placeholder={t`Ex : virement, espèces...`}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button
-                  type='submit'
-                  className='w-full space-x-1'
-                  disabled={isPending}
-                >
-                  <Plus size={16} />
-                  <span>
-                    {isPending ? (
-                      <Trans>Enregistrement...</Trans>
-                    ) : (
-                      <Trans>Ajouter le versement</Trans>
+                  <FormField
+                    control={form.control}
+                    name='date'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>
+                          <Trans>Date</Trans>
+                        </FormLabel>
+                        <FormControl>
+                          <Input {...field} type='date' />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
                     )}
-                  </span>
-                </Button>
-              </form>
-            </Form>
+                  />
+                  {showSettledField && (
+                    <FormField
+                      control={form.control}
+                      name='isSettled'
+                      render={({ field }) => (
+                        <SettledField
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                          label={<Trans>Argent déjà déposé</Trans>}
+                          description={
+                            <Trans>
+                              Décochez si vous avez reçu l&apos;argent mais pas
+                              encore déposé : le versement ne comptera
+                              qu&apos;une fois déposé.
+                            </Trans>
+                          }
+                        />
+                      )}
+                    />
+                  )}
+                  <FormField
+                    control={form.control}
+                    name='note'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>
+                          <Trans>Note (optionnel)</Trans>
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            {...field}
+                            placeholder={t`Ex : virement, espèces...`}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button
+                    type='submit'
+                    className='w-full space-x-1'
+                    disabled={isPending}
+                  >
+                    <Plus size={16} />
+                    <span>
+                      {isPending ? (
+                        <Trans>Enregistrement...</Trans>
+                      ) : (
+                        <Trans>Ajouter le versement</Trans>
+                      )}
+                    </span>
+                  </Button>
+                </form>
+              </Form>
+            )}
           </div>
 
           <Separator />
@@ -427,6 +482,24 @@ export function PaymentDrawer({
                       </div>
                     </div>
                     <div className='flex items-center gap-2'>
+                      {r.isSettled === false && (
+                        <>
+                          <PendingBadge>
+                            <Trans>Pas encore déposé</Trans>
+                          </PendingBadge>
+                          {onDepositRepayment && (
+                            <Button
+                              type='button'
+                              variant='ghost'
+                              size='sm'
+                              className='h-6 px-2 text-xs'
+                              onClick={() => onDepositRepayment(r.id)}
+                            >
+                              <Trans>Déposé</Trans>
+                            </Button>
+                          )}
+                        </>
+                      )}
                       <span className='text-xs text-muted-foreground'>
                         {formatDayMonthYear(new Date(r.date), i18n.locale)}
                       </span>
@@ -486,6 +559,7 @@ function useMemoFormSchema(t: ReturnType<typeof useLingui>['t']) {
         date: z.string().min(1, t`La date est requise.`),
         note: z.string().optional(),
         bankSplit: z.number().min(0).optional(),
+        isSettled: z.boolean(),
       }),
     [t]
   )

@@ -98,7 +98,9 @@ function buildDetailTable(vehicle: VehicleDetail, ownerId: string): Table {
     // else fronted the rest for them) — grouped into one line per party so
     // the same expense doesn't appear to have been paid twice.
     const amountByResponsibleId = new Map<string, number>()
-    for (const payer of expense.payers) {
+    // An unsettled payment hasn't been paid out yet, so it isn't part of
+    // anyone's investment — same rule as the totals on the backend.
+    for (const payer of expense.payers.filter((p) => p.isSettled)) {
       const responsibleId = payer.imputedToId ?? payer.payerId
       amountByResponsibleId.set(
         responsibleId,

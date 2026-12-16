@@ -70,7 +70,12 @@ export function Savings() {
     sortOrder: activeSort ? (activeSort.desc ? 'desc' : 'asc') : undefined,
   })
   const history = page?.data ?? []
-  const balances = page?.balances ?? { bank: 0, cash: 0, total: 0 }
+  const balances = page?.balances ?? {
+    bank: 0,
+    cash: 0,
+    total: 0,
+    inPocket: 0,
+  }
 
   return (
     <SavingsProvider>

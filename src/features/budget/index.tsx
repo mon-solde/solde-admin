@@ -33,6 +33,7 @@ function BudgetMonthContent({ budget, month, year }: BudgetMonthContentProps) {
   const {
     recurringCharges,
     addSavingsWithdrawal,
+    depositSavingsWithdrawal,
     totalCharges,
     availableAfterDeductions,
     availableForSavings,
@@ -58,6 +59,7 @@ function BudgetMonthContent({ budget, month, year }: BudgetMonthContentProps) {
         month={month}
         year={year}
         onAddWithdrawal={addSavingsWithdrawal}
+        onDepositWithdrawal={depositSavingsWithdrawal}
       />
     </div>
   )

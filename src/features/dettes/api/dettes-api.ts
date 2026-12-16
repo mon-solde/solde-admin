@@ -63,6 +63,9 @@ type CreateDettePayload = {
   description?: string
   bankAmount?: number
   cashAmount?: number
+  // Only sent for a lent debt — the money of a borrowed one arrives, it
+  // never leaves savings.
+  isSettled: boolean
 }
 
 async function createDette({
@@ -70,12 +73,13 @@ async function createDette({
   personId,
   bankAmount,
   cashAmount,
+  isSettled,
   ...rest
 }: CreateDettePayload): Promise<{ id: string }> {
   const endpoint = role === 'lent' ? '/v1/debts/lent' : '/v1/debts/borrowed'
   const body =
     role === 'lent'
-      ? { borrowerId: personId, bankAmount, cashAmount, ...rest }
+      ? { borrowerId: personId, bankAmount, cashAmount, isSettled, ...rest }
       : { lenderId: personId, bankAmount, cashAmount, ...rest }
   return apiClient.post(endpoint, body)
 }
@@ -91,6 +95,7 @@ type AddRepaymentPayload = {
   note?: string
   source: 'BANK' | 'CASH' | 'BOTH'
   bankSplitAmount?: number
+  isSettled: boolean
 }
 
 async function addRepayment({
@@ -175,6 +180,38 @@ export function useDeleteRepayment() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: deleteRepayment,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: DEBTS_KEY }),
+  })
+}
+
+async function handoverDebt(debtId: string): Promise<void> {
+  return apiClient.patch(`/v1/debts/${debtId}/handover`)
+}
+
+export function useHandoverDebt() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: handoverDebt,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: DEBTS_KEY }),
+  })
+}
+
+async function depositRepayment({
+  debtId,
+  repaymentId,
+}: {
+  debtId: string
+  repaymentId: string
+}): Promise<void> {
+  return apiClient.patch(
+    `/v1/debts/${debtId}/repayments/${repaymentId}/deposit`
+  )
+}
+
+export function useDepositRepayment() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: depositRepayment,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: DEBTS_KEY }),
   })
 }

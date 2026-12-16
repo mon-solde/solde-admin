@@ -46,6 +46,7 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet'
 import { Textarea } from '@/components/ui/textarea'
+import { SettledField } from '@/components/settled-field'
 import { ContactCombobox } from '@/features/contacts/components/contact-combobox'
 import { useCreateDette } from '../api/dettes-api'
 
@@ -84,6 +85,7 @@ export function DettesMutateDrawer({
         date: z.string().min(1, t`La date est requise.`),
         description: z.string().optional(),
         bankSplit: z.number().min(0).optional(),
+        isSettled: z.boolean(),
       }),
     [t]
   )
@@ -97,6 +99,7 @@ export function DettesMutateDrawer({
       date: format(new Date(), 'yyyy-MM-dd'),
       description: '',
       bankSplit: 0,
+      isSettled: true,
     },
   })
 
@@ -113,6 +116,7 @@ export function DettesMutateDrawer({
       date: format(new Date(), 'yyyy-MM-dd'),
       description: '',
       bankSplit: 0,
+      isSettled: true,
     })
   }
 
@@ -161,6 +165,7 @@ export function DettesMutateDrawer({
         description: data.description || undefined,
         bankAmount: eurosToCents(bankAmount),
         cashAmount: eurosToCents(cashAmount),
+        isSettled: role === 'lent' ? data.isSettled : true,
       },
       {
         onSuccess: () => {
@@ -427,6 +432,27 @@ export function DettesMutateDrawer({
                         </Card>
                       )}
                     </Card>
+                  )}
+
+                  {role === 'lent' && (
+                    <FormField
+                      control={form.control}
+                      name='isSettled'
+                      render={({ field }) => (
+                        <SettledField
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                          label={<Trans>Argent déjà remis</Trans>}
+                          description={
+                            <Trans>
+                              Décochez si vous avez retiré l&apos;argent mais
+                              pas encore remis : la dette ne comptera
+                              qu&apos;une fois l&apos;argent remis.
+                            </Trans>
+                          }
+                        />
+                      )}
+                    />
                   )}
 
                   <FormField

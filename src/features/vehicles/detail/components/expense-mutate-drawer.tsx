@@ -37,6 +37,7 @@ import {
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { SelectDropdown } from '@/components/select-dropdown'
+import { SettledField } from '@/components/settled-field'
 import { useAddExpense, useUpdateExpense } from '../../api/vehicles-api'
 import { type Expense, type VehicleDetail } from '../../data/schema'
 
@@ -47,6 +48,7 @@ type ExpenseForm = {
     payerId: string
     amount: number
     source: 'BANK' | 'CASH'
+    isSettled: boolean
     imputedToId?: string
   }[]
 }
@@ -88,6 +90,7 @@ export function ExpenseMutateDrawer({
           .number({ error: t`Requis` })
           .min(0.01, t`Le montant doit être supérieur à 0`),
         source: z.enum(['BANK', 'CASH']),
+        isSettled: z.boolean(),
         imputedToId: z.string().optional(),
       }),
     [t]
@@ -113,6 +116,7 @@ export function ExpenseMutateDrawer({
             payerId: p.payerId,
             amount: centsToEuros(p.amount),
             source: p.source ?? ('BANK' as const),
+            isSettled: p.isSettled,
             imputedToId: p.imputedToId ?? undefined,
           })),
         }
@@ -124,6 +128,7 @@ export function ExpenseMutateDrawer({
               payerId: '',
               amount: 0,
               source: 'BANK' as const,
+              isSettled: true,
               imputedToId: undefined,
             },
           ],
@@ -359,6 +364,27 @@ export function ExpenseMutateDrawer({
                       </Button>
                     </div>
 
+                    {isOwnerPayer && (
+                      <FormField
+                        control={form.control}
+                        name={`payers.${index}.isSettled`}
+                        render={({ field: f }) => (
+                          <SettledField
+                            checked={f.value}
+                            onCheckedChange={f.onChange}
+                            label={<Trans>Argent déjà payé</Trans>}
+                            description={
+                              <Trans>
+                                Décochez si vous avez retiré l&apos;argent mais
+                                pas encore payé : la dépense ne comptera
+                                qu&apos;une fois payée.
+                              </Trans>
+                            }
+                          />
+                        )}
+                      />
+                    )}
+
                     {imputedToId ? (
                       <FormField
                         control={form.control}
@@ -427,6 +453,7 @@ export function ExpenseMutateDrawer({
                     payerId: '',
                     amount: 0,
                     source: 'BANK' as const,
+                    isSettled: true,
                     imputedToId: undefined,
                   })
                 }

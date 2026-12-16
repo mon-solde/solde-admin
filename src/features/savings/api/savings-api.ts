@@ -43,11 +43,17 @@ const savingsHistoryItemSchema = z.object({
   amount: z.number(),
   details: savingsEntryDetailsSchema,
   note: z.string().optional(),
+  isSettled: z.boolean(),
   date: z.coerce.date(),
 })
 
 const savingsPageSchema = z.object({
-  balances: z.object({ bank: z.number(), cash: z.number(), total: z.number() }),
+  balances: z.object({
+    bank: z.number(),
+    cash: z.number(),
+    total: z.number(),
+    inPocket: z.number(),
+  }),
   data: z.array(savingsHistoryItemSchema),
   count: z.number(),
   limit: z.number(),
@@ -90,6 +96,7 @@ type CreateSavingsEventPayload = {
   amount: number
   label: string
   date: string
+  isSettled: boolean
 }
 
 async function createSavingsEvent(
@@ -100,6 +107,10 @@ async function createSavingsEvent(
 
 async function deleteSavingsEvent(id: string): Promise<void> {
   return apiClient.delete(`/v1/savings/events/${id}`)
+}
+
+async function settleSavingsEvent(id: string): Promise<void> {
+  return apiClient.patch(`/v1/savings/events/${id}/settle`)
 }
 
 export function useGetSavings(filters: SavingsFilters = {}) {
@@ -133,6 +144,14 @@ export function useCreateSavingsEvent() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: createSavingsEvent,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: SAVINGS_KEY }),
+  })
+}
+
+export function useSettleSavingsEvent() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: settleSavingsEvent,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: SAVINGS_KEY }),
   })
 }

@@ -86,6 +86,7 @@ type AddSavingsWithdrawalPayload = {
   amount: number
   destination: SavingsDestination
   withdrawalDate: string
+  isSettled: boolean
 }
 
 async function addSavingsWithdrawal({
@@ -95,6 +96,18 @@ async function addSavingsWithdrawal({
   return apiClient.post(
     `/v1/monthly-budgets/${budgetId}/savings-withdrawals`,
     body
+  )
+}
+
+async function depositSavingsWithdrawal({
+  budgetId,
+  withdrawalId,
+}: {
+  budgetId: string
+  withdrawalId: string
+}): Promise<void> {
+  return apiClient.patch(
+    `/v1/monthly-budgets/${budgetId}/savings-withdrawals/${withdrawalId}/deposit`
   )
 }
 
@@ -165,6 +178,17 @@ export function useAddSavingsWithdrawal() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: addSavingsWithdrawal,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: MONTHLY_BUDGETS_KEY })
+      queryClient.invalidateQueries({ queryKey: ['savings'] })
+    },
+  })
+}
+
+export function useDepositSavingsWithdrawal() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: depositSavingsWithdrawal,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: MONTHLY_BUDGETS_KEY })
       queryClient.invalidateQueries({ queryKey: ['savings'] })

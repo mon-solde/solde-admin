@@ -6,6 +6,7 @@ import { centsToEuros, formatEuros } from '@/lib/money'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
+import { PendingBadge } from '@/components/pending-badge'
 import {
   type SavingsHistoryEntry,
   savingsMovementKinds,
@@ -74,6 +75,22 @@ export function getSavingsColumns(
           )}
         </Badge>
       ),
+      enableSorting: false,
+    },
+    {
+      accessorKey: 'isSettled',
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title={t`Statut`} />
+      ),
+      cell: ({ row }) => {
+        const { isSettled, kind } = row.original
+        if (isSettled) return null
+        return (
+          <PendingBadge>
+            {kind === 'withdrawal' ? t`Pas encore payé` : t`Pas encore déposé`}
+          </PendingBadge>
+        )
+      },
       enableSorting: false,
     },
     {

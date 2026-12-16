@@ -7,6 +7,7 @@ type DettesDialogType =
   | 'create'
   | /* 'update' | */ 'delete'
   | 'remboursements'
+  | 'handover'
   | 'settle'
   | 'unsettle'
   | 'forgive'

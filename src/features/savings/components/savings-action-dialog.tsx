@@ -30,6 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { SettledField } from '@/components/settled-field'
 import { getTodayAsInputValue } from '../data/data'
 import { useSavings } from './savings-provider'
 
@@ -39,6 +40,7 @@ type AddMovementValues = {
   amount: number
   label: string
   date: string
+  isSettled: boolean
 }
 
 type SavingsActionDialogProps = {
@@ -61,6 +63,7 @@ export function SavingsActionDialog({
         amount: z.number({ error: t`Requis` }).min(0.01, t`Montant requis`),
         label: z.string().min(1, t`Libellé requis`),
         date: z.string().min(1, t`Date requise`),
+        isSettled: z.boolean(),
       }),
     [t]
   )
@@ -73,8 +76,11 @@ export function SavingsActionDialog({
       amount: 0,
       label: '',
       date: getTodayAsInputValue(),
+      isSettled: true,
     },
   })
+
+  const kind = form.watch('kind')
 
   function handleSubmit(values: AddMovementValues) {
     addMovement(
@@ -84,6 +90,7 @@ export function SavingsActionDialog({
         amount: values.amount,
         label: values.label,
         date: new Date(values.date),
+        isSettled: values.isSettled,
       },
       {
         onSuccess: () => {
@@ -226,6 +233,36 @@ export function SavingsActionDialog({
                   </FormControl>
                   <FormMessage />
                 </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name='isSettled'
+              render={({ field }) => (
+                <SettledField
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  label={
+                    kind === 'withdrawal' ? (
+                      <Trans>Argent déjà dépensé</Trans>
+                    ) : (
+                      <Trans>Argent déjà déposé</Trans>
+                    )
+                  }
+                  description={
+                    kind === 'withdrawal' ? (
+                      <Trans>
+                        Décochez si vous avez retiré l&apos;argent mais pas
+                        encore payé : il reste sur vous.
+                      </Trans>
+                    ) : (
+                      <Trans>
+                        Décochez si vous avez reçu l&apos;argent mais pas encore
+                        déposé : il n&apos;est pas encore dans l&apos;épargne.
+                      </Trans>
+                    )
+                  }
+                />
               )}
             />
           </form>

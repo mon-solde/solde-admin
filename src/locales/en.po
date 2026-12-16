@@ -19,12 +19,17 @@ msgstr ""
 msgid "\"{0}\" a été réactivé."
 msgstr "\"{0}\" was reactivated."
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:455
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:481
 msgid "(optionnel)"
 msgstr "(optional)"
 
+#. placeholder {0}: vehicle.unsettledPayments.count
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:145
+msgid "{0, plural, one {# dépense non réglée} other {# dépenses non réglées}}"
+msgstr "{0, plural, one {# unsettled expense} other {# unsettled expenses}}"
+
 #. placeholder {0}: vehicle.expenses.length
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:32
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:38
 msgid "{0, plural, one {# dépense} other {# dépenses}}"
 msgstr "{0, plural, one {# expense} other {# expenses}}"
 
@@ -36,13 +41,13 @@ msgstr "{0, plural, one {# expense} other {# expenses}}"
 
 #. placeholder {0}: vehicle.name
 #. placeholder {1}: formatEuros( centsToEuros(financialSummary.totalExpenses), i18n.locale )
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:243
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:253
 msgid "{0} — Total investi : <0>{1}</0>"
-msgstr ""
+msgstr "{0} — Total invested: <0>{1}</0>"
 
 #. placeholder {0}: i18n._(MONTH_MESSAGES[month - 1])
 #. placeholder {1}: formatEuros(centsToEuros(availableForSavings), i18n.locale)
-#: src/features/budget/components/budget-savings-sheet.tsx:113
+#: src/features/budget/components/budget-savings-sheet.tsx:122
 msgid "{0} {year} · Disponible : {1}"
 msgstr "{0} {year} · Available: {1}"
 
@@ -67,7 +72,7 @@ msgid "{0} payeurs"
 msgstr "{0} payers"
 
 #. placeholder {0}: formatEuros(centsToEuros(totalSaved), i18n.locale)
-#: src/features/budget/components/budget-savings-sheet.tsx:123
+#: src/features/budget/components/budget-savings-sheet.tsx:132
 msgid "{0} retirés"
 msgstr "{0} withdrawn"
 
@@ -103,21 +108,21 @@ msgstr "/ month"
 msgid "% bénéf."
 msgstr "% profit"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:156
+#: src/features/vehicles/detail/lib/export-investments.ts:158
 msgid "% bénéfice"
 msgstr "% profit"
 
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:85
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:107
 msgid "<0>{borrowerLabel}</0> va vous rembourser <1>{excess}</1> de plus que ce qu'il vous doit. Êtes-vous sûr ?"
 msgstr "<0>{borrowerLabel}</0> will repay you <1>{excess}</1> more than they owe you. Are you sure?"
 
 #. placeholder {0}: formatEuros(centsToEuros(dette.amount), i18n.locale)
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:47
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:49
 msgid "<0>{lenderLabel}</0> a prêté <1>{0}</1> à <2>{borrowerLabel}</2>"
 msgstr "<0>{lenderLabel}</0> lent <1>{0}</1> to <2>{borrowerLabel}</2>"
 
-#: src/features/dettes/components/dettes-columns.tsx:82
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:326
+#: src/features/dettes/components/dettes-columns.tsx:83
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:331
 msgid "À qui ?"
 msgstr "To whom?"
 
@@ -160,8 +165,8 @@ msgstr "Toggle sidebar"
 msgid "Afficher/masquer les colonnes"
 msgstr "Toggle columns"
 
-#: src/features/savings/components/savings-action-dialog.tsx:137
-#: src/features/savings/data/data.ts:26
+#: src/features/savings/components/savings-action-dialog.tsx:144
+#: src/features/savings/data/data.ts:27
 msgid "Ajout"
 msgstr "Addition"
 
@@ -171,13 +176,13 @@ msgstr "Added on"
 
 #: src/features/dettes/components/dettes-primary-buttons.tsx:12
 #: src/features/vehicles/detail/components/event-mutate-dialog.tsx:131
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:450
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:130
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:477
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:136
 #: src/features/vehicles/detail/components/vehicle-notes-section.tsx:37
 msgid "Ajouter"
 msgstr "Add"
 
-#: src/components/payment-drawer.tsx:382
+#: src/components/payment-drawer.tsx:436
 msgid "Ajouter le versement"
 msgstr "Add the payment"
 
@@ -190,7 +195,7 @@ msgstr "Add a contact"
 msgid "Ajouter un événement"
 msgstr "Add an event"
 
-#: src/features/savings/components/savings-action-dialog.tsx:108
+#: src/features/savings/components/savings-action-dialog.tsx:115
 #: src/features/savings/components/savings-primary-buttons.tsx:11
 msgid "Ajouter un mouvement"
 msgstr "Add a movement"
@@ -199,11 +204,11 @@ msgstr "Add a movement"
 msgid "Ajouter un participant"
 msgstr "Add a participant"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:435
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:462
 msgid "Ajouter un payeur"
 msgstr "Add a payer"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:186
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:191
 msgid "Ajouter une dépense"
 msgstr "Add an expense"
 
@@ -242,34 +247,34 @@ msgstr "Skip to main content"
 #: src/components/confirm-dialog.tsx:55
 #: src/features/budget/components/budget-init-month-dialog.tsx:122
 #: src/features/contacts/components/contact-duplicate-dialog.tsx:59
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:499
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:525
 #: src/features/savings/components/savings-delete-dialog.tsx:53
 #: src/features/subscriptions/components/subscriptions-delete-dialog.tsx:53
 #: src/features/vehicles/components/vehicles-delete-dialog.tsx:59
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:469
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:396
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:446
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:494
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:422
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:473
 msgid "Annuler"
 msgstr "Cancel"
 
-#: src/features/dettes/components/data-table-row-actions.tsx:88
-#: src/features/dettes/components/dettes-dialogs.tsx:187
+#: src/features/dettes/components/data-table-row-actions.tsx:102
+#: src/features/dettes/components/dettes-dialogs.tsx:214
 msgid "Annuler le pardon"
 msgstr "Cancel the forgiveness"
 
-#: src/features/dettes/components/dettes-dialogs.tsx:185
+#: src/features/dettes/components/dettes-dialogs.tsx:212
 msgid "Annuler le pardon de cette dette ?"
 msgstr "Cancel forgiveness of this debt?"
 
-#: src/features/dettes/components/dettes-dialogs.tsx:137
+#: src/features/dettes/components/dettes-dialogs.tsx:164
 msgid "Annuler le règlement"
 msgstr "Cancel settlement"
 
-#: src/features/dettes/components/data-table-row-actions.tsx:75
+#: src/features/dettes/components/data-table-row-actions.tsx:89
 msgid "Annuler le règlement manuel"
 msgstr "Cancel the manual settlement"
 
-#: src/features/dettes/components/dettes-dialogs.tsx:130
+#: src/features/dettes/components/dettes-dialogs.tsx:157
 msgid "Annuler le règlement manuel de cette dette ?"
 msgstr "Cancel the manual settlement of this debt?"
 
@@ -286,9 +291,28 @@ msgstr "Preview of the {0} option"
 msgid "Appliquer aussi au mois en cours"
 msgstr "Also apply to the current month"
 
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:114
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:135
 msgid "Après dépenses et prix d'achat"
 msgstr "After expenses and purchase price"
+
+#: src/features/savings/components/savings-action-dialog.tsx:247
+msgid "Argent déjà dépensé"
+msgstr "Money already spent"
+
+#: src/components/payment-drawer.tsx:396
+#: src/features/budget/components/budget-savings-sheet.tsx:296
+#: src/features/savings/components/savings-action-dialog.tsx:249
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:397
+msgid "Argent déjà déposé"
+msgstr "Money already deposited"
+
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:375
+msgid "Argent déjà payé"
+msgstr "Money already paid"
+
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:445
+msgid "Argent déjà remis"
+msgstr "Money already handed over"
 
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:191
 msgid "Assurance auto - Golf 6"
@@ -300,7 +324,7 @@ msgstr "Car insurance - Model X"
 msgid "Attention !"
 msgstr "Warning!"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:101
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:104
 msgid "Au moins un payeur requis"
 msgstr "At least one payer required"
 
@@ -325,7 +349,7 @@ msgstr "No results found."
 msgid "Aucun résultat."
 msgstr "No results."
 
-#: src/features/budget/components/budget-savings-sheet.tsx:152
+#: src/features/budget/components/budget-savings-sheet.tsx:161
 msgid "Aucun retrait enregistré"
 msgstr "No withdrawal recorded"
 
@@ -333,7 +357,7 @@ msgstr "No withdrawal recorded"
 msgid "Aucun véhicule trouvé."
 msgstr "No vehicle found."
 
-#: src/components/payment-drawer.tsx:407
+#: src/components/payment-drawer.tsx:462
 msgid "Aucun versement enregistré pour l'instant."
 msgstr "No payment recorded yet."
 
@@ -341,11 +365,11 @@ msgstr "No payment recorded yet."
 msgid "Aucune charge récurrente trouvée."
 msgstr "No recurring charges found."
 
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:240
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:287
 msgid "Aucune dépense enregistrée."
 msgstr "No expenses recorded."
 
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:238
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:285
 msgid "Aucune dépense ne correspond aux filtres."
 msgstr "No expenses match the filters."
 
@@ -367,19 +391,19 @@ msgstr "Automatic"
 msgid "Avril"
 msgstr "April"
 
-#: src/components/payment-drawer.tsx:93
-#: src/features/budget/components/budget-savings-sheet.tsx:169
-#: src/features/budget/components/budget-savings-sheet.tsx:235
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:60
-#: src/features/savings/components/savings-action-dialog.tsx:164
-#: src/features/savings/data/data.ts:31
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:325
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:337
+#: src/components/payment-drawer.tsx:106
+#: src/features/budget/components/budget-savings-sheet.tsx:178
+#: src/features/budget/components/budget-savings-sheet.tsx:262
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:61
+#: src/features/savings/components/savings-action-dialog.tsx:171
+#: src/features/savings/data/data.ts:32
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:335
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:342
 msgid "Banque"
 msgstr "Bank"
 
-#: src/components/payment-drawer.tsx:316
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:408
+#: src/components/payment-drawer.tsx:350
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:413
 msgid "Banque (€)"
 msgstr "Bank (€)"
 
@@ -388,16 +412,16 @@ msgstr "Bank (€)"
 msgid "Barre latérale"
 msgstr "Sidebar"
 
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:93
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:114
 msgid "Bénéfice net"
 msgstr "Net profit"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:394
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:419
 msgid "Bénéfice net : "
 msgstr "Net profit: "
 
-#: src/features/vehicles/detail/lib/export-investments.ts:135
-#: src/features/vehicles/detail/lib/export-investments.ts:159
+#: src/features/vehicles/detail/lib/export-investments.ts:137
+#: src/features/vehicles/detail/lib/export-investments.ts:161
 msgid "Bénéfice net (€)"
 msgstr "Net profit (€)"
 
@@ -486,15 +510,15 @@ msgstr "Choose between system, light, or dark"
 msgid "Clair"
 msgstr "Light"
 
-#: src/features/budget/index.tsx:128
+#: src/features/budget/index.tsx:130
 msgid "Cliquez sur \"Initialiser ce mois\" pour commencer."
 msgstr "Click \"Initialize this month\" to get started."
 
-#: src/features/savings/index.tsx:93
+#: src/features/savings/index.tsx:98
 msgid "Combien vous avez actuellement de côté et pouvez dépenser."
 msgstr "How much you currently have set aside and can spend."
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:368
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:378
 msgid "Comme l'argent est réparti entre banque et espèces, votre épargne comptera votre part entièrement en banque par défaut. Une fois la répartition réelle connue avec les autres participants, corrigez si besoin avec un mouvement manuel dans l'épargne."
 msgstr "Since the money is split between bank and cash, your savings will count your share entirely as bank by default. Once the real split is known with the other participants, correct it if needed with a manual movement in savings."
 
@@ -506,13 +530,22 @@ msgstr "Compact"
 msgid "Complète"
 msgstr "Full"
 
-#: src/features/savings/components/savings-action-dialog.tsx:154
-#: src/features/savings/components/savings-columns.tsx:53
+#: src/features/savings/components/savings-action-dialog.tsx:161
+#: src/features/savings/components/savings-columns.tsx:54
 #: src/features/savings/components/savings-table.tsx:166
 msgid "Compte"
 msgstr "Account"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:475
+#: src/features/dettes/components/data-table-row-actions.tsx:65
+#: src/features/dettes/components/dettes-dialogs.tsx:108
+msgid "Confirmer la remise"
+msgstr "Confirm handover"
+
+#: src/features/dettes/components/dettes-dialogs.tsx:100
+msgid "Confirmer la remise de l'argent ?"
+msgstr "Confirm the money was handed over?"
+
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:500
 msgid "Confirmer la vente"
 msgstr "Confirm the sale"
 
@@ -557,7 +590,7 @@ msgstr "Content not found."
 msgid "Contenu non modifié !"
 msgstr "Content not modified!"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:462
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:488
 msgid "Contexte, raison du prêt..."
 msgstr "Context, reason for the loan..."
 
@@ -594,20 +627,20 @@ msgstr "Create a new contact here. Click save when done."
 msgid "Croissant"
 msgstr "Ascending"
 
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:79
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:81
 msgid "D'où vient cet argent ?"
 msgstr "Where does this money come from?"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:359
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:364
 msgid "D'où vient l'argent ?"
 msgstr "Where does the money come from?"
 
-#: src/components/payment-drawer.tsx:345
-#: src/features/dettes/components/dettes-columns.tsx:215
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:438
-#: src/features/savings/components/savings-action-dialog.tsx:203
-#: src/features/savings/components/savings-columns.tsx:24
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:226
+#: src/components/payment-drawer.tsx:379
+#: src/features/dettes/components/dettes-columns.tsx:224
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:464
+#: src/features/savings/components/savings-action-dialog.tsx:210
+#: src/features/savings/components/savings-columns.tsx:25
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:231
 #: src/features/vehicles/detail/lib/export-investments.ts:87
 msgid "Date"
 msgstr "Date"
@@ -617,16 +650,16 @@ msgstr "Date"
 msgid "Date d'achat"
 msgstr "Purchase date"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:276
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:286
 msgid "Date de vente"
 msgstr "Sale date"
 
-#: src/features/budget/components/budget-savings-sheet.tsx:252
+#: src/features/budget/components/budget-savings-sheet.tsx:279
 msgid "Date du retrait"
 msgstr "Withdrawal date"
 
-#: src/features/budget/components/budget-savings-sheet.tsx:72
-#: src/features/savings/components/savings-action-dialog.tsx:63
+#: src/features/budget/components/budget-savings-sheet.tsx:77
+#: src/features/savings/components/savings-action-dialog.tsx:65
 msgid "Date requise"
 msgstr "Date required"
 
@@ -634,19 +667,55 @@ msgstr "Date required"
 msgid "Décembre"
 msgstr "December"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:240
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:250
 msgid "Déclarer la vente"
 msgstr "Declare the sale"
 
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:124
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:130
 msgid "Déclarer vendu"
 msgstr "Declare sold"
+
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:399
+msgid "Décochez si vous avez encaissé l'argent mais pas encore déposé : la vente est enregistrée, mais l'épargne ne la compte qu'une fois déposée."
+msgstr "Uncheck if you received the money but haven't deposited it yet: the sale is recorded, but savings only count it once deposited."
+
+#: src/features/budget/components/budget-savings-sheet.tsx:298
+msgid "Décochez si vous avez mis l'argent de côté mais pas encore déposé : il n'est pas encore dans l'épargne."
+msgstr "Uncheck if you set the money aside but haven't deposited it yet: it isn't in savings yet."
+
+#: src/features/savings/components/savings-action-dialog.tsx:259
+msgid "Décochez si vous avez reçu l'argent mais pas encore déposé : il n'est pas encore dans l'épargne."
+msgstr "Uncheck if you received the money but haven't deposited it yet: it isn't in savings yet."
+
+#: src/components/payment-drawer.tsx:388
+#~ msgid "Décochez si vous avez reçu l'argent mais pas encore déposé : le versement compte pour la dette, pas encore pour l'épargne."
+#~ msgstr "Uncheck if you received the money but haven't deposited it yet: the payment counts toward the debt, but not yet toward savings."
+
+#: src/components/payment-drawer.tsx:398
+msgid "Décochez si vous avez reçu l'argent mais pas encore déposé : le versement ne comptera qu'une fois déposé."
+msgstr "Uncheck if you received the money but haven't deposited it yet: the payment only counts once deposited."
+
+#: src/features/savings/components/savings-action-dialog.tsx:254
+msgid "Décochez si vous avez retiré l'argent mais pas encore payé : il reste sur vous."
+msgstr "Uncheck if you withdrew the money but haven't paid yet: it stays on you."
+
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:377
+msgid "Décochez si vous avez retiré l'argent mais pas encore payé : la dépense ne comptera qu'une fois payée."
+msgstr "Uncheck if you withdrew the money but haven't paid yet: the expense only counts once paid."
+
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:447
+msgid "Décochez si vous avez retiré l'argent mais pas encore remis : la dette ne comptera qu'une fois l'argent remis."
+msgstr "Uncheck if you withdrew the money but haven't handed it over yet: the debt only counts once the money is handed over."
+
+#: src/features/savings/components/savings-action-dialog.tsx:254
+#~ msgid "Décochez si vous n'avez pas encore donné l'argent : le retrait ne comptera qu'une fois payé."
+#~ msgstr "Uncheck if you haven't handed over the money yet: the withdrawal only counts once paid."
 
 #: src/components/data-table/column-header.tsx:60
 msgid "Décroissant"
 msgstr "Descending"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:394
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:419
 msgid "Déficit : "
 msgstr "Deficit: "
 
@@ -654,22 +723,32 @@ msgstr "Deficit: "
 msgid "Dépense"
 msgstr "Expense"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:157
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:162
 msgid "Dépense ajoutée."
 msgstr "Expense added."
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:157
+#: src/features/vehicles/detail/index.tsx:177
+msgid "Dépense marquée comme payée."
+msgstr "Expense marked as paid."
+
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:162
 msgid "Dépense modifiée."
 msgstr "Expense updated."
 
-#: src/features/vehicles/detail/index.tsx:162
+#: src/features/vehicles/detail/index.tsx:166
 msgid "Dépense supprimée."
 msgstr "Expense deleted."
 
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:102
-#: src/features/vehicles/detail/lib/export-investments.ts:275
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:107
+#: src/features/vehicles/detail/lib/export-investments.ts:277
 msgid "Dépenses"
 msgstr "Expenses"
+
+#: src/components/payment-drawer.tsx:498
+#: src/features/budget/components/budget-savings-sheet.tsx:197
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:100
+msgid "Déposé"
+msgstr "Deposited"
 
 #: src/features/subscriptions/components/data-table-row-actions.tsx:77
 msgid "Désactivation..."
@@ -679,11 +758,11 @@ msgstr "Deactivating..."
 msgid "Désactiver"
 msgstr "Deactivate"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:453
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:479
 msgid "Description"
 msgstr "Description"
 
-#: src/features/budget/components/budget-savings-sheet.tsx:222
+#: src/features/budget/components/budget-savings-sheet.tsx:249
 msgid "Destination"
 msgstr "Destination"
 
@@ -691,19 +770,19 @@ msgstr "Destination"
 msgid "dette"
 msgstr "debt"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:167
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:172
 msgid "Dette enregistrée."
 msgstr "Debt recorded."
 
-#: src/features/dettes/components/dettes-dialogs.tsx:93
+#: src/features/dettes/components/dettes-dialogs.tsx:120
 msgid "Dette marquée comme réglée."
 msgstr "Debt marked as settled."
 
-#: src/features/dettes/components/dettes-dialogs.tsx:149
+#: src/features/dettes/components/dettes-dialogs.tsx:176
 msgid "Dette pardonnée."
 msgstr "Debt forgiven."
 
-#: src/features/dettes/components/dettes-dialogs.tsx:67
+#: src/features/dettes/components/dettes-dialogs.tsx:69
 msgid "Dette supprimée."
 msgstr "Debt deleted."
 
@@ -712,12 +791,12 @@ msgstr "Debt deleted."
 msgid "Dettes"
 msgstr "Debts"
 
-#: src/features/vehicles/detail/index.tsx:257
+#: src/features/vehicles/detail/index.tsx:277
 msgid "Dettes liées à ce véhicule"
 msgstr "Debts linked to this vehicle"
 
 #: src/components/config-drawer.tsx:387
-#: src/features/dettes/components/dettes-columns.tsx:60
+#: src/features/dettes/components/dettes-columns.tsx:61
 #: src/features/dettes/components/dettes-table.tsx:185
 msgid "Direction"
 msgstr "Direction"
@@ -726,7 +805,7 @@ msgstr "Direction"
 msgid "Dispo épargne"
 msgstr "Savings available"
 
-#: src/features/budget/components/budget-savings-card.tsx:50
+#: src/features/budget/components/budget-savings-card.tsx:53
 msgid "Disponible pour épargner"
 msgstr "Available to save"
 
@@ -756,23 +835,23 @@ msgstr "Clear selection"
 msgid "Effacer la sélection (Échap)"
 msgstr "Clear selection (Escape)"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:171
+#: src/features/vehicles/detail/lib/export-investments.ts:173
 msgid "Égale (déficit)"
 msgstr "Equal (deficit)"
 
-#: src/features/dettes/components/dettes-dialogs.tsx:159
+#: src/features/dettes/components/dettes-dialogs.tsx:186
 msgid "Elle ne sera plus considérée comme due, sans qu'aucun remboursement n'ait eu lieu. Aucun nouveau remboursement ne pourra être ajouté tant que ce n'est pas annulé."
 msgstr "It will no longer be considered owed, without any repayment having taken place. No new repayment can be added until this is undone."
 
-#: src/features/dettes/components/dettes-dialogs.tsx:186
+#: src/features/dettes/components/dettes-dialogs.tsx:213
 msgid "Elle redeviendra due, comme avant."
 msgstr "It will become due again, as before."
 
-#: src/features/dettes/components/dettes-dialogs.tsx:132
+#: src/features/dettes/components/dettes-dialogs.tsx:159
 msgid "Elle repassera \"en cours\" si le montant remboursé n'atteint pas le montant dû."
 msgstr "It will go back to \"ongoing\" if the repaid amount does not reach the amount owed."
 
-#: src/features/dettes/components/dettes-dialogs.tsx:103
+#: src/features/dettes/components/dettes-dialogs.tsx:130
 msgid "Elle sera considérée comme réglée même si le montant remboursé ne correspond pas exactement au montant dû. Aucun nouveau remboursement ne pourra être ajouté tant que ce n'est pas annulé."
 msgstr "It will be considered settled even if the repaid amount doesn't exactly match the amount owed. No new repayment can be added until this is undone."
 
@@ -784,7 +863,7 @@ msgstr "Email"
 msgid "Email ou mot de passe incorrect."
 msgstr "Incorrect email or password."
 
-#: src/features/dettes/components/dettes-columns.tsx:72
+#: src/features/dettes/components/dettes-columns.tsx:73
 msgid "Emprunt"
 msgstr "Borrowed"
 
@@ -792,14 +871,18 @@ msgstr "Borrowed"
 msgid "En cliquant sur connexion, vous acceptez nos <0>Conditions d'utilisation</0> et notre <1>Politique de confidentialité</1>."
 msgstr "By signing in, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 
-#: src/features/dettes/components/dettes-columns.tsx:206
+#: src/features/dettes/components/dettes-columns.tsx:215
 #: src/features/dettes/data/data.tsx:28
 #: src/features/subscriptions/data/data.ts:34
 #: src/features/vehicles/data/data.ts:13
 #: src/features/vehicles/data/data.ts:31
-#: src/features/vehicles/detail/index.tsx:215
+#: src/features/vehicles/detail/index.tsx:231
 msgid "En cours"
 msgstr "Active"
+
+#: src/features/savings/components/savings-overview-cards.tsx:81
+msgid "En poche"
+msgstr "In pocket"
 
 #: src/features/dettes/index.tsx:171
 msgid "En votre défaveur"
@@ -809,7 +892,7 @@ msgstr "Against you"
 msgid "En votre faveur"
 msgstr "In your favor"
 
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:74
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:80
 msgid "Encaissé par <0>{cashierName}</0>"
 msgstr "Cashed in by <0>{cashierName}</0>"
 
@@ -817,44 +900,44 @@ msgstr "Cashed in by <0>{cashierName}</0>"
 msgid "Encastrée"
 msgstr "Inset"
 
-#: src/components/payment-drawer.tsx:380
+#: src/components/payment-drawer.tsx:434
 #: src/features/contacts/components/contacts-action-dialog.tsx:244
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:487
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:513
 msgid "Enregistrement..."
 msgstr "Saving..."
 
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:305
 #: src/features/vehicles/components/vehicles-action-dialog.tsx:317
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:475
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:500
 #: src/features/vehicles/detail/components/edit-participants-dialog.tsx:190
 #: src/features/vehicles/detail/components/event-mutate-dialog.tsx:131
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:450
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:477
 msgid "Enregistrement…"
 msgstr "Saving…"
 
 #: src/features/budget/components/budget-edit-salary-dialog.tsx:116
-#: src/features/budget/components/budget-savings-sheet.tsx:263
+#: src/features/budget/components/budget-savings-sheet.tsx:308
 #: src/features/contacts/components/contacts-action-dialog.tsx:244
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:489
-#: src/features/savings/components/savings-action-dialog.tsx:242
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:515
+#: src/features/savings/components/savings-action-dialog.tsx:279
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:307
 #: src/features/vehicles/detail/components/edit-participants-dialog.tsx:190
 msgid "Enregistrer"
 msgstr "Save"
 
-#: src/features/budget/components/budget-savings-sheet.tsx:188
+#: src/features/budget/components/budget-savings-sheet.tsx:215
 msgid "Enregistrer un retrait"
 msgstr "Record a withdrawal"
 
-#: src/components/payment-drawer.tsx:245
+#: src/components/payment-drawer.tsx:274
 msgid "Enregistrer un versement"
 msgstr "Record a payment"
 
-#: src/features/savings/components/savings-action-dialog.tsx:111
+#: src/features/savings/components/savings-action-dialog.tsx:118
 msgid "Enregistrez un ajout ou retrait sur votre épargne."
 msgstr "Record an addition or withdrawal on your savings."
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:196
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:201
 msgid "Enregistrez un prêt ou un emprunt"
 msgstr "Record a loan or a debt"
 
@@ -867,8 +950,8 @@ msgid "Entrez votre email et votre mot de passe pour vous connecter à votre com
 msgstr "Enter your email and password to sign in to your account."
 
 #: src/components/layout/data/sidebar-data.ts:26
-#: src/features/budget/components/budget-savings-card.tsx:44
-#: src/features/savings/index.tsx:90
+#: src/features/budget/components/budget-savings-card.tsx:47
+#: src/features/savings/index.tsx:95
 msgid "Épargne"
 msgstr "Savings"
 
@@ -884,7 +967,7 @@ msgstr "Savings for {month}"
 msgid "Épargne Espèces"
 msgstr "Cash savings"
 
-#: src/features/budget/components/budget-savings-sheet.tsx:110
+#: src/features/budget/components/budget-savings-sheet.tsx:119
 msgid "Épargne mise de côté"
 msgstr "Savings set aside"
 
@@ -910,17 +993,17 @@ msgstr "Network error. Check your connection."
 msgid "Erreur: {0}"
 msgstr "Error: {0}"
 
-#: src/components/payment-drawer.tsx:94
-#: src/components/payment-drawer.tsx:328
-#: src/features/budget/components/budget-savings-sheet.tsx:171
-#: src/features/budget/components/budget-savings-sheet.tsx:238
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:61
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:420
-#: src/features/savings/components/savings-action-dialog.tsx:167
-#: src/features/savings/data/data.ts:32
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:328
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:355
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:340
+#: src/components/payment-drawer.tsx:107
+#: src/components/payment-drawer.tsx:362
+#: src/features/budget/components/budget-savings-sheet.tsx:180
+#: src/features/budget/components/budget-savings-sheet.tsx:265
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:62
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:425
+#: src/features/savings/components/savings-action-dialog.tsx:174
+#: src/features/savings/data/data.ts:33
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:338
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:365
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:345
 msgid "Espèces"
 msgstr "Cash"
 
@@ -944,15 +1027,15 @@ msgstr "Are you sure you want to delete <0>{0}</0>? This action is irreversible.
 
 #. placeholder {0}: pendingDeleteExpense.label
 #. placeholder {1}: formatEuros( centsToEuros(pendingDeleteExpense.totalAmount), i18n.locale )
-#: src/features/vehicles/detail/index.tsx:290
+#: src/features/vehicles/detail/index.tsx:310
 msgid "Êtes-vous sûr de vouloir supprimer <0>{0}</0> ({1}) ? Cette action est irréversible."
-msgstr ""
+msgstr "Are you sure you want to delete <0>{0}</0> ({1})? This action cannot be undone."
 
 #: src/features/contacts/components/contacts-delete-dialog.tsx:65
 msgid "Êtes-vous sûr de vouloir supprimer <0>{fullName}</0> ?<1/>Cette action est irréversible. S'il a des dettes ou dépenses associées, il sera masqué plutôt que supprimé pour garder l'historique lisible."
 msgstr "Are you sure you want to delete <0>{fullName}</0>?<1/>This action is irreversible. If they have associated debts or expenses, they will be hidden rather than deleted to keep the history readable."
 
-#: src/features/vehicles/detail/index.tsx:318
+#: src/features/vehicles/detail/index.tsx:338
 msgid "Êtes-vous sûr de vouloir supprimer cette note ? Cette action est irréversible."
 msgstr "Are you sure you want to delete this note? This action is irreversible."
 
@@ -982,11 +1065,11 @@ msgstr "Event added."
 msgid "Événement modifié."
 msgstr "Event updated."
 
-#: src/features/vehicles/detail/index.tsx:185
+#: src/features/vehicles/detail/index.tsx:201
 msgid "Événement supprimé."
 msgstr "Event deleted."
 
-#: src/features/savings/components/savings-action-dialog.tsx:223
+#: src/features/savings/components/savings-action-dialog.tsx:230
 msgid "Ex : Aide maman, remboursement dette..."
 msgstr "E.g.: Helped mom, debt repayment..."
 
@@ -994,19 +1077,19 @@ msgstr "E.g.: Helped mom, debt repayment..."
 msgid "Ex : Le vendeur a dit démarreur, finalement tout le moteur."
 msgstr "E.g.: The seller said starter, turned out to be the whole engine."
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:210
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:215
 msgid "Ex : Révision moteur"
 msgstr "E.g.: Engine service"
 
-#: src/components/payment-drawer.tsx:365
+#: src/components/payment-drawer.tsx:419
 msgid "Ex : virement, espèces..."
 msgstr "E.g.: transfer, cash..."
 
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:114
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:119
 msgid "Exporter Excel"
 msgstr "Export Excel"
 
-#: src/components/payment-drawer.tsx:453
+#: src/components/payment-drawer.tsx:526
 #: src/components/ui/dialog.tsx:76
 #: src/components/ui/sheet.tsx:76
 msgid "Fermer"
@@ -1023,7 +1106,7 @@ msgstr "Filter by label..."
 #: src/features/contacts/components/contacts-table.tsx:93
 #: src/features/subscriptions/components/subscriptions-table.tsx:145
 #: src/features/vehicles/components/vehicles-table.tsx:134
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:138
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:167
 msgid "Filtrer par nom..."
 msgstr "Filter by name..."
 
@@ -1056,7 +1139,7 @@ msgid "Gérez vos véhicules et suivez leur rentabilité."
 msgstr "Manage your vehicles and track their profitability."
 
 #. placeholder {0}: repayments.length
-#: src/components/payment-drawer.tsx:395
+#: src/components/payment-drawer.tsx:450
 msgid "Historique ({0, plural, one {# versement} other {# versements}})"
 msgstr "History ({0, plural, one {# payment} other {# payments}})"
 
@@ -1082,7 +1165,7 @@ msgstr "Initialize"
 msgid "Initialiser {0} {year}"
 msgstr "Initialize {0} {year}"
 
-#: src/features/budget/index.tsx:100
+#: src/features/budget/index.tsx:102
 msgid "Initialiser ce mois"
 msgstr "Initialize this month"
 
@@ -1090,15 +1173,15 @@ msgstr "Initialize this month"
 msgid "Investi"
 msgstr "Invested"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:262
+#: src/features/vehicles/detail/lib/export-investments.ts:264
 msgid "Investissements"
 msgstr "Investments"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:289
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:294
 msgid "J'ai emprunté"
 msgstr "I borrowed"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:248
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:253
 #: src/features/dettes/data/data.tsx:15
 msgid "J'ai prêté"
 msgstr "I lent"
@@ -1111,7 +1194,7 @@ msgstr "January"
 msgid "Je dois"
 msgstr "I owe"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:297
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:302
 msgid "Je dois de l'argent à quelqu'un"
 msgstr "I owe money to someone"
 
@@ -1136,15 +1219,35 @@ msgstr "June"
 msgid "L'année doit être comprise entre 2020 et 2100."
 msgstr "The year must be between 2020 and 2100."
 
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:97
+msgid "L'argent de ce prêt n'a pas encore été remis : confirmez la remise avant d'enregistrer un remboursement."
+msgstr "The money for this loan hasn't been handed over yet: confirm the handover before recording a repayment."
+
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:156
+msgid "l'argent est retiré de votre épargne mais pas encore payé. Ces montants ne sont pas comptés dans les totaux, et la vente ne peut pas être déclarée tant qu'ils ne sont pas réglés."
+msgstr "the money was taken out of your savings but not paid yet. These amounts are not included in the totals, and the sale can't be declared until they are settled."
+
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:156
+#~ msgid "l'argent n'est pas encore payé. Ces montants ne sont pas comptés dans les totaux, et la vente ne peut pas être déclarée tant qu'ils ne sont pas réglés."
+#~ msgstr "the money hasn't been paid yet. These amounts are not included in the totals, and the sale can't be declared until they are settled."
+
+#: src/features/savings/components/savings-overview-cards.tsx:87
+#~ msgid "L'argent que vous avez reçu mais pas encore déposé. Il ne sera compté qu'une fois déposé."
+#~ msgstr "Money you received but haven't deposited yet. It only counts once deposited."
+
+#: src/features/savings/components/savings-overview-cards.tsx:87
+msgid "L'argent que vous avez sur vous : retiré de l'épargne mais pas encore payé, ou reçu mais pas encore déposé. Il n'est pas compté dans l'épargne."
+msgstr "The money you are carrying: withdrawn from savings but not yet paid, or received but not yet deposited. It is not counted in savings."
+
 #: src/features/vehicles/components/vehicles-action-dialog.tsx:68
 msgid "La date d'achat est requise"
 msgstr "The purchase date is required"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:100
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:103
 msgid "La date est requise"
 msgstr "The date is required"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:84
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:85
 msgid "La date est requise."
 msgstr "The date is required."
 
@@ -1166,28 +1269,28 @@ msgstr "On the {0, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}"
 msgid "Le {dueDay, selectordinal, one {#er} other {#}}"
 msgstr "On the {dueDay, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:99
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:102
 msgid "Le libellé est requis"
 msgstr "The label is required"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:135
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:139
 msgid "Le montant Banque doit être compris entre 0 et le montant total."
 msgstr "The Bank amount must be between 0 and the total amount."
 
-#: src/components/payment-drawer.tsx:160
+#: src/components/payment-drawer.tsx:188
 msgid "Le montant Banque doit être compris entre 0 et le montant versé."
 msgstr "The Bank amount must be between 0 and the amount paid."
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:199
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:202
 msgid "Le montant Banque doit être compris entre 0 et le prix de vente."
 msgstr "The Bank amount must be between 0 and the sale price."
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:83
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:84
 msgid "Le montant doit être positif."
 msgstr "The amount must be positive."
 
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:67
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:89
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:91
 msgid "Le montant doit être supérieur à 0"
 msgstr "The amount must be greater than 0"
 
@@ -1218,9 +1321,9 @@ msgstr "The salary is required."
 msgid "Le salaire ne peut pas être négatif"
 msgstr "The salary cannot be negative"
 
-#: src/components/payment-drawer.tsx:95
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:62
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:331
+#: src/components/payment-drawer.tsx:108
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:63
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:341
 msgid "Les deux"
 msgstr "Both"
 
@@ -1228,13 +1331,13 @@ msgstr "Both"
 msgid "Les mois déjà générés ne sont pas affectés par cette modification — seuls les futurs mois en tiendront compte."
 msgstr "Months already generated aren't affected by this change — only future months will take it into account."
 
-#: src/features/savings/components/savings-action-dialog.tsx:219
-#: src/features/savings/components/savings-columns.tsx:36
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:206
+#: src/features/savings/components/savings-action-dialog.tsx:226
+#: src/features/savings/components/savings-columns.tsx:37
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:211
 msgid "Libellé"
 msgstr "Label"
 
-#: src/features/savings/components/savings-action-dialog.tsx:62
+#: src/features/savings/components/savings-action-dialog.tsx:64
 msgid "Libellé requis"
 msgstr "Label required"
 
@@ -1252,12 +1355,21 @@ msgstr "May"
 msgid "Manuel"
 msgstr "Manual"
 
-#: src/features/dettes/components/dettes-dialogs.tsx:101
+#: src/features/dettes/components/dettes-dialogs.tsx:128
 msgid "Marquer cette dette comme réglée ?"
 msgstr "Mark this debt as settled?"
 
-#: src/features/dettes/components/data-table-row-actions.tsx:102
-#: src/features/dettes/components/dettes-dialogs.tsx:110
+#: src/features/savings/components/data-table-row-actions.tsx:47
+msgid "Marquer comme déposé"
+msgstr "Mark as deposited"
+
+#: src/features/savings/components/data-table-row-actions.tsx:45
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:253
+msgid "Marquer comme payé"
+msgstr "Mark as paid"
+
+#: src/features/dettes/components/data-table-row-actions.tsx:116
+#: src/features/dettes/components/dettes-dialogs.tsx:137
 msgid "Marquer comme réglée"
 msgstr "Mark as settled"
 
@@ -1282,7 +1394,7 @@ msgstr "Max 31"
 msgid "Mes contacts"
 msgstr "My contacts"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:139
+#: src/features/vehicles/detail/lib/export-investments.ts:141
 msgid "Métrique"
 msgstr "Metric"
 
@@ -1294,7 +1406,7 @@ msgstr "Min 1"
 msgid "Min 1%"
 msgstr "Min 1%"
 
-#: src/features/budget/components/budget-savings-card.tsx:70
+#: src/features/budget/components/budget-savings-card.tsx:73
 msgid "Mis de côté ce mois"
 msgstr "Set aside this month"
 
@@ -1302,10 +1414,10 @@ msgstr "Set aside this month"
 #. placeholder {0}: formatEuros(p.invested, i18n.locale)
 #. placeholder {1}: formatEuros(ownerBreakdown.profitAmount, i18n.locale, { maximumFractionDigits: 2, })
 #. placeholder {1}: formatEuros(p.profitAmount, i18n.locale, { maximumFractionDigits: 2, })
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:420
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:446
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:445
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:471
 msgid "Mise : {0} · Bénéf : {1}"
-msgstr ""
+msgstr "Stake: {0} · Profit: {1}"
 
 #. placeholder {0}: ownerBreakdown.invested.toLocaleString('fr-FR')
 #. placeholder {0}: p.invested.toLocaleString('fr-FR')
@@ -1327,7 +1439,7 @@ msgstr "Layout"
 #: src/features/contacts/components/data-table-row-actions.tsx:43
 #: src/features/subscriptions/components/data-table-row-actions.tsx:96
 #: src/features/vehicles/detail/components/event-mutate-dialog.tsx:131
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:450
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:477
 #: src/features/vehicles/detail/components/vehicle-participants-table.tsx:49
 msgid "Modifier"
 msgstr "Edit"
@@ -1340,7 +1452,7 @@ msgstr "Edit the event"
 msgid "Modifier la charge récurrente"
 msgstr "Edit the recurring charge"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:184
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:189
 msgid "Modifier la dépense"
 msgstr "Edit the expense"
 
@@ -1361,7 +1473,7 @@ msgid "Modifiez le contact ici. Cliquez sur enregistrer une fois terminé."
 msgstr "Edit the contact here. Click save when done."
 
 #: src/features/vehicles/detail/lib/export-investments.ts:69
-#: src/features/vehicles/detail/lib/export-investments.ts:184
+#: src/features/vehicles/detail/lib/export-investments.ts:186
 msgid "Moi"
 msgstr "Me"
 
@@ -1370,19 +1482,19 @@ msgstr "Me"
 msgid "Mois"
 msgstr "Month"
 
-#: src/features/budget/index.tsx:125
+#: src/features/budget/index.tsx:127
 msgid "Mois non initialisé"
 msgstr "Month not initialized"
 
-#: src/features/budget/components/budget-savings-sheet.tsx:202
-#: src/features/savings/components/savings-action-dialog.tsx:183
-#: src/features/savings/components/savings-columns.tsx:82
+#: src/features/budget/components/budget-savings-sheet.tsx:229
+#: src/features/savings/components/savings-action-dialog.tsx:190
+#: src/features/savings/components/savings-columns.tsx:99
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:208
 msgid "Montant"
 msgstr "Amount"
 
-#: src/components/payment-drawer.tsx:259
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:344
+#: src/components/payment-drawer.tsx:293
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:349
 msgid "Montant (€)"
 msgstr "Amount (€)"
 
@@ -1390,11 +1502,11 @@ msgstr "Amount (€)"
 msgid "Montant / mois"
 msgstr "Amount / month"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:159
+#: src/features/vehicles/detail/lib/export-investments.ts:161
 msgid "Montant à recevoir (€)"
 msgstr "Amount to receive (€)"
 
-#: src/features/dettes/components/dettes-columns.tsx:116
+#: src/features/dettes/components/dettes-columns.tsx:117
 msgid "Montant initial"
 msgstr "Initial amount"
 
@@ -1402,16 +1514,16 @@ msgstr "Initial amount"
 msgid "Montant payé (€)"
 msgstr "Amount paid (€)"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:339
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:349
 msgid "Montant reçu en banque"
 msgstr "Amount received in bank"
 
-#: src/features/budget/components/budget-savings-sheet.tsx:70
-#: src/features/savings/components/savings-action-dialog.tsx:61
+#: src/features/budget/components/budget-savings-sheet.tsx:75
+#: src/features/savings/components/savings-action-dialog.tsx:63
 msgid "Montant requis"
 msgstr "Amount required"
 
-#: src/components/payment-drawer.tsx:464
+#: src/components/payment-drawer.tsx:537
 msgid "Montant supérieur au reste à régler"
 msgstr "Amount exceeds the remaining balance"
 
@@ -1419,11 +1531,15 @@ msgstr "Amount exceeds the remaining balance"
 msgid "Mot de passe"
 msgstr "Password"
 
-#: src/features/savings/components/savings-provider.tsx:64
+#: src/features/savings/components/savings-provider.tsx:69
 msgid "Mouvement enregistré"
 msgstr "Movement recorded"
 
-#: src/features/savings/components/savings-provider.tsx:74
+#: src/features/savings/components/savings-provider.tsx:78
+msgid "Mouvement mis à jour"
+msgstr "Movement updated"
+
+#: src/features/savings/components/savings-provider.tsx:85
 msgid "Mouvement supprimé"
 msgstr "Movement deleted"
 
@@ -1443,12 +1559,12 @@ msgstr "Last name <0>(optional)</0>"
 msgid "Nom complet :"
 msgstr "Full name:"
 
-#: src/features/dettes/components/dettes-columns.tsx:153
+#: src/features/dettes/components/dettes-columns.tsx:154
 #: src/features/vehicles/detail/components/event-mutate-dialog.tsx:113
 msgid "Note"
 msgstr "Note"
 
-#: src/components/payment-drawer.tsx:360
+#: src/components/payment-drawer.tsx:414
 msgid "Note (optionnel)"
 msgstr "Note (optional)"
 
@@ -1478,7 +1594,7 @@ msgstr "New charge"
 msgid "Nouvelle charge récurrente"
 msgstr "New recurring charge"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:193
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:198
 msgid "Nouvelle dette"
 msgstr "New debt"
 
@@ -1498,23 +1614,23 @@ msgstr "I was lent"
 msgid "On me doit"
 msgstr "I am owed"
 
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:78
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:80
 msgid "Où avez-vous reçu cet argent ?"
 msgstr "Where did you receive this money?"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:314
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:324
 msgid "Où est allé l'argent ?"
 msgstr "Where did the money go?"
 
-#: src/components/payment-drawer.tsx:271
+#: src/components/payment-drawer.tsx:305
 msgid "Où va cet argent ?"
 msgstr "Where is this money going?"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:361
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:366
 msgid "Où va l'argent ?"
 msgstr "Where is the money going?"
 
-#: src/components/payment-drawer.tsx:468
+#: src/components/payment-drawer.tsx:541
 msgid "Oui, enregistrer"
 msgstr "Yes, record it"
 
@@ -1529,7 +1645,7 @@ msgstr "Oops! Something went wrong {0}"
 
 #: src/features/budget/components/budget-list-data-table-row-actions.tsx:45
 #: src/features/contacts/components/data-table-row-actions.tsx:33
-#: src/features/dettes/components/data-table-row-actions.tsx:42
+#: src/features/dettes/components/data-table-row-actions.tsx:43
 #: src/features/savings/components/data-table-row-actions.tsx:37
 #: src/features/subscriptions/components/data-table-row-actions.tsx:67
 #: src/features/vehicles/components/data-table-row-actions.tsx:33
@@ -1557,38 +1673,38 @@ msgstr "Default"
 msgid "Paramètres d'apparence"
 msgstr "Appearance settings"
 
-#: src/features/dettes/components/dettes-dialogs.tsx:177
+#: src/features/dettes/components/dettes-dialogs.tsx:204
 msgid "Pardon annulé."
 msgstr "Forgiveness cancelled."
 
-#: src/features/dettes/components/dettes-columns.tsx:197
+#: src/features/dettes/components/dettes-columns.tsx:206
 #: src/features/dettes/data/data.tsx:38
 msgid "Pardonné"
 msgstr "Forgiven"
 
-#: src/features/dettes/components/dettes-dialogs.tsx:165
+#: src/features/dettes/components/dettes-dialogs.tsx:192
 msgid "Pardonner"
 msgstr "Forgive"
 
-#: src/features/dettes/components/data-table-row-actions.tsx:113
+#: src/features/dettes/components/data-table-row-actions.tsx:127
 msgid "Pardonner cette dette"
 msgstr "Forgive this debt"
 
-#: src/features/dettes/components/dettes-dialogs.tsx:157
+#: src/features/dettes/components/dettes-dialogs.tsx:184
 msgid "Pardonner cette dette ?"
 msgstr "Forgive this debt?"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:284
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:376
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:145
-#: src/features/vehicles/detail/lib/export-investments.ts:155
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:289
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:402
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:174
+#: src/features/vehicles/detail/lib/export-investments.ts:157
 msgid "Participant"
 msgstr "Participant"
 
 #: src/features/vehicles/components/vehicles-action-dialog.tsx:226
 #: src/features/vehicles/components/vehicles-columns.tsx:92
 #: src/features/vehicles/detail/components/vehicle-participants-table.tsx:38
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:131
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:152
 msgid "Participants"
 msgstr "Participants"
 
@@ -1596,11 +1712,27 @@ msgstr "Participants"
 msgid "Parts mises à jour."
 msgstr "Shares updated."
 
+#: src/components/payment-drawer.tsx:488
+#: src/features/budget/components/budget-savings-sheet.tsx:188
+#: src/features/savings/components/savings-columns.tsx:90
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:92
+msgid "Pas encore déposé"
+msgstr "Not deposited yet"
+
+#: src/features/savings/components/savings-columns.tsx:90
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:231
+msgid "Pas encore payé"
+msgstr "Not paid yet"
+
+#: src/features/dettes/components/dettes-columns.tsx:197
+msgid "Pas encore remis"
+msgstr "Not handed over yet"
+
 #: src/features/vehicles/detail/lib/export-investments.ts:87
 msgid "Payé par"
 msgstr "Paid by"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:413
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:439
 msgid "Payé pour quelqu'un d'autre ?"
 msgstr "Paid on behalf of someone else?"
 
@@ -1609,7 +1741,7 @@ msgstr "Paid on behalf of someone else?"
 msgid "pour {0}"
 msgstr "for {0}"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:370
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:396
 msgid "Pour le compte de"
 msgstr "On behalf of"
 
@@ -1621,7 +1753,7 @@ msgstr "First name"
 msgid "Prénom ou nom..."
 msgstr "First or last name..."
 
-#: src/features/dettes/components/dettes-columns.tsx:67
+#: src/features/dettes/components/dettes-columns.tsx:68
 msgid "Prêt"
 msgstr "Lent"
 
@@ -1633,28 +1765,28 @@ msgstr "Loan to {contactName}"
 msgid "Prix d'achat"
 msgstr "Purchase price"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:258
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:44
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:268
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:50
 msgid "Prix de vente"
 msgstr "Sale price"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:129
+#: src/features/vehicles/detail/lib/export-investments.ts:131
 msgid "Prix de vente (€)"
 msgstr "Sale price (€)"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:218
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:223
 msgid "Quel est votre rôle ?"
 msgstr "What is your role?"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:256
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:261
 msgid "Quelqu'un me doit de l'argent"
 msgstr "Someone owes me money"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:288
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:298
 msgid "Qui a encaissé ?"
 msgstr "Who cashed it in?"
 
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:241
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:246
 msgid "Qui a payé ?"
 msgstr "Who paid?"
 
@@ -1674,7 +1806,7 @@ msgstr "Search for a contact..."
 msgid "Recherchez une commande à exécuter..."
 msgstr "Search for a command to run..."
 
-#: src/features/dettes/components/dettes-dialogs.tsx:122
+#: src/features/dettes/components/dettes-dialogs.tsx:149
 msgid "Règlement manuel annulé."
 msgstr "Manual settlement cancelled."
 
@@ -1683,7 +1815,7 @@ msgstr "Manual settlement cancelled."
 #: src/features/savings/components/savings-table.tsx:185
 #: src/features/subscriptions/components/subscriptions-table.tsx:186
 #: src/features/vehicles/components/vehicles-table.tsx:160
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:166
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:195
 msgid "Réinitialiser"
 msgstr "Reset"
 
@@ -1691,8 +1823,8 @@ msgstr "Reset"
 msgid "Réinitialiser tous les paramètres par défaut"
 msgstr "Reset all settings to default"
 
-#: src/components/payment-drawer.tsx:217
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:81
+#: src/components/payment-drawer.tsx:246
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:103
 #: src/features/dettes/data/data.tsx:33
 msgid "Remboursé"
 msgstr "Repaid"
@@ -1701,10 +1833,14 @@ msgstr "Repaid"
 msgid "Remboursement de {contactName}"
 msgstr "Repayment from {contactName}"
 
-#: src/features/dettes/components/data-table-row-actions.tsx:63
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:45
+#: src/features/dettes/components/data-table-row-actions.tsx:77
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:47
 msgid "Remboursements"
 msgstr "Repayments"
+
+#: src/features/dettes/components/dettes-dialogs.tsx:93
+msgid "Remise de l'argent confirmée."
+msgstr "Handover confirmed."
 
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:168
 msgid "Renseignez les informations de la nouvelle charge récurrente."
@@ -1714,8 +1850,8 @@ msgstr "Enter the details of the new recurring charge."
 msgid "Renseignez les informations du véhicule et ses participants."
 msgstr "Fill in the vehicle information and its participants."
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:414
-#: src/features/vehicles/detail/lib/export-investments.ts:156
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:439
+#: src/features/vehicles/detail/lib/export-investments.ts:158
 msgid "Répartition"
 msgstr "Distribution"
 
@@ -1723,32 +1859,32 @@ msgstr "Distribution"
 msgid "Répartition de la vente"
 msgstr "Sale distribution"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:308
+#: src/features/vehicles/detail/lib/export-investments.ts:310
 msgid "Répartition entre participants"
 msgstr "Distribution among participants"
 
 #: src/features/budget/components/budget-edit-salary-dialog.tsx:46
-#: src/features/budget/components/budget-savings-sheet.tsx:70
-#: src/features/savings/components/savings-action-dialog.tsx:61
+#: src/features/budget/components/budget-savings-sheet.tsx:75
+#: src/features/savings/components/savings-action-dialog.tsx:63
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:66
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:70
 #: src/features/vehicles/components/vehicles-action-dialog.tsx:56
 #: src/features/vehicles/components/vehicles-action-dialog.tsx:70
 #: src/features/vehicles/detail/components/edit-participants-dialog.tsx:53
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:88
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:90
 msgid "Requis"
 msgstr "Required"
 
-#: src/features/dettes/components/dettes-columns.tsx:130
+#: src/features/dettes/components/dettes-columns.tsx:131
 msgid "Restant dû"
 msgstr "Remaining due"
 
-#: src/components/payment-drawer.tsx:232
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:82
+#: src/components/payment-drawer.tsx:261
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:104
 msgid "Reste à régler"
 msgstr "Remaining to settle"
 
-#: src/features/budget/components/budget-savings-card.tsx:81
+#: src/features/budget/components/budget-savings-card.tsx:84
 msgid "Reste à retirer"
 msgstr "Left to withdraw"
 
@@ -1756,12 +1892,12 @@ msgstr "Left to withdraw"
 msgid "Reste disponible"
 msgstr "Remaining available"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:293
+#: src/features/vehicles/detail/lib/export-investments.ts:295
 msgid "Résumé véhicule"
 msgstr "Vehicle summary"
 
 #. placeholder {0}: formatDayMonth(w.date, i18n.locale)
-#: src/features/budget/components/budget-savings-sheet.tsx:163
+#: src/features/budget/components/budget-savings-sheet.tsx:172
 msgid "Retiré le {0}"
 msgstr "Withdrawn on {0}"
 
@@ -1775,12 +1911,12 @@ msgstr "Go Back"
 msgid "Retour à l'accueil"
 msgstr "Back to Home"
 
-#: src/features/vehicles/detail/index.tsx:148
+#: src/features/vehicles/detail/index.tsx:152
 msgid "Retour à la liste"
 msgstr "Back to list"
 
-#: src/features/savings/components/savings-action-dialog.tsx:140
-#: src/features/savings/data/data.ts:27
+#: src/features/savings/components/savings-action-dialog.tsx:147
+#: src/features/savings/data/data.ts:28
 msgid "Retrait"
 msgstr "Withdrawal"
 
@@ -1824,7 +1960,7 @@ msgid "sélectionné(s)"
 msgstr "selected"
 
 #: src/components/select-dropdown.tsx:42
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:321
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:331
 msgid "Sélectionner"
 msgstr "Select"
 
@@ -1834,7 +1970,7 @@ msgid "Sélectionner {0}"
 msgstr "Select {0}"
 
 #: src/features/contacts/components/contacts-columns.tsx:34
-#: src/features/dettes/components/dettes-columns.tsx:50
+#: src/features/dettes/components/dettes-columns.tsx:51
 #: src/features/subscriptions/components/subscriptions-columns.tsx:41
 #: src/features/vehicles/components/vehicles-columns.tsx:34
 msgid "Sélectionner la ligne"
@@ -1857,12 +1993,12 @@ msgid "Sélectionner le thème"
 msgstr "Select theme"
 
 #: src/features/vehicles/components/vehicles-action-dialog.tsx:54
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:299
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:86
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:309
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:88
 msgid "Sélectionner un participant"
 msgstr "Select a participant"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:171
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:174
 msgid "Sélectionnez qui a encaissé la vente."
 msgstr "Select who cashed in the sale."
 
@@ -1874,7 +2010,7 @@ msgstr "September"
 msgid "Session expirée !"
 msgstr "Session expired!"
 
-#: src/features/dettes/components/dettes-columns.tsx:202
+#: src/features/dettes/components/dettes-columns.tsx:211
 msgid "Soldé"
 msgstr "Settled"
 
@@ -1892,8 +2028,9 @@ msgstr "Dark"
 msgid "Standard"
 msgstr "Standard"
 
-#: src/features/dettes/components/dettes-columns.tsx:187
+#: src/features/dettes/components/dettes-columns.tsx:188
 #: src/features/dettes/components/dettes-table.tsx:200
+#: src/features/savings/components/savings-columns.tsx:83
 #: src/features/subscriptions/components/subscriptions-columns.tsx:111
 #: src/features/subscriptions/components/subscriptions-table.tsx:152
 #: src/features/vehicles/components/vehicles-columns.tsx:61
@@ -1926,17 +2063,17 @@ msgstr "Deleting…"
 #: src/features/contacts/components/contacts-delete-dialog.tsx:93
 #: src/features/contacts/components/contacts-multi-delete-dialog.tsx:131
 #: src/features/contacts/components/data-table-row-actions.tsx:56
-#: src/features/dettes/components/data-table-row-actions.tsx:127
-#: src/features/dettes/components/dettes-dialogs.tsx:81
+#: src/features/dettes/components/data-table-row-actions.tsx:141
+#: src/features/dettes/components/dettes-dialogs.tsx:83
 #: src/features/dettes/components/dettes-multi-delete-dialog.tsx:106
-#: src/features/savings/components/data-table-row-actions.tsx:46
+#: src/features/savings/components/data-table-row-actions.tsx:56
 #: src/features/savings/components/savings-delete-dialog.tsx:60
 #: src/features/subscriptions/components/data-table-row-actions.tsx:104
 #: src/features/subscriptions/components/subscriptions-delete-dialog.tsx:60
 #: src/features/vehicles/components/data-table-row-actions.tsx:57
 #: src/features/vehicles/components/vehicles-delete-dialog.tsx:66
-#: src/features/vehicles/detail/index.tsx:302
-#: src/features/vehicles/detail/index.tsx:324
+#: src/features/vehicles/detail/index.tsx:322
+#: src/features/vehicles/detail/index.tsx:344
 msgid "Supprimer"
 msgstr "Delete"
 
@@ -1965,16 +2102,16 @@ msgstr "Delete this contact"
 msgid "Supprimer ce mois"
 msgstr "Delete this month"
 
-#: src/features/vehicles/detail/index.tsx:315
+#: src/features/vehicles/detail/index.tsx:335
 msgid "Supprimer cet événement"
 msgstr "Delete this event"
 
-#: src/features/vehicles/detail/index.tsx:287
+#: src/features/vehicles/detail/index.tsx:307
 msgid "Supprimer cette dépense"
 msgstr "Delete this expense"
 
 #. placeholder {0}: currentRow.id
-#: src/features/dettes/components/dettes-dialogs.tsx:73
+#: src/features/dettes/components/dettes-dialogs.tsx:75
 msgid "Supprimer cette dette : {0} ?"
 msgstr "Delete this debt: {0}?"
 
@@ -2029,11 +2166,11 @@ msgstr "Theme"
 #~ msgstr "Total: <0>{0} €</0>"
 
 #. placeholder {0}: formatEuros(totalAmount, i18n.locale)
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:244
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:249
 msgid "Total : <0>{0}</0>"
-msgstr ""
+msgstr "Total: <0>{0}</0>"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:123
+#: src/features/vehicles/detail/lib/export-investments.ts:125
 msgid "Total des dépenses (€)"
 msgstr "Total expenses (€)"
 
@@ -2042,11 +2179,11 @@ msgid "Total Global"
 msgstr "Global total"
 
 #: src/features/vehicles/components/vehicles-columns.tsx:113
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:21
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:27
 msgid "Total investi"
 msgstr "Total invested"
 
-#: src/features/vehicles/detail/lib/export-investments.ts:157
+#: src/features/vehicles/detail/lib/export-investments.ts:159
 msgid "Total investi (€)"
 msgstr "Total invested (€)"
 
@@ -2054,7 +2191,7 @@ msgstr "Total invested (€)"
 msgid "Tous les comptes"
 msgstr "All accounts"
 
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:149
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:178
 msgid "Tous les participants"
 msgstr "All participants"
 
@@ -2074,7 +2211,7 @@ msgid "Tous les véhicules"
 msgstr "All vehicles"
 
 #: src/features/contacts/components/contacts-columns.tsx:23
-#: src/features/dettes/components/dettes-columns.tsx:39
+#: src/features/dettes/components/dettes-columns.tsx:40
 #: src/features/subscriptions/components/subscriptions-columns.tsx:33
 #: src/features/vehicles/components/vehicles-columns.tsx:26
 msgid "Tout sélectionner"
@@ -2088,8 +2225,8 @@ msgstr "All directions"
 msgid "Trop de tentatives. Réessayez plus tard."
 msgstr "Too many attempts. Try again later."
 
-#: src/features/savings/components/savings-action-dialog.tsx:127
-#: src/features/savings/components/savings-columns.tsx:67
+#: src/features/savings/components/savings-action-dialog.tsx:134
+#: src/features/savings/components/savings-columns.tsx:68
 #: src/features/savings/components/savings-table.tsx:151
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:229
 #: src/features/subscriptions/components/subscriptions-columns.tsx:91
@@ -2140,11 +2277,11 @@ msgstr "An unexpected error occurred."
 msgid "Une note libre sur ce véhicule, sans montant associé."
 msgstr "A free-form note on this vehicle, with no associated amount."
 
-#: src/features/vehicles/detail/lib/export-investments.ts:139
+#: src/features/vehicles/detail/lib/export-investments.ts:141
 msgid "Valeur"
 msgstr "Value"
 
-#: src/features/dettes/components/dettes-columns.tsx:101
+#: src/features/dettes/components/dettes-columns.tsx:102
 #: src/features/dettes/components/dettes-table.tsx:219
 #: src/features/vehicles/components/vehicles-columns.tsx:44
 msgid "Véhicule"
@@ -2154,11 +2291,11 @@ msgstr "Vehicle"
 msgid "Véhicule créé."
 msgstr "Vehicle created."
 
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:121
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:142
 msgid "Véhicule en cours"
 msgstr "Vehicle in progress"
 
-#: src/features/vehicles/detail/index.tsx:144
+#: src/features/vehicles/detail/index.tsx:148
 msgid "Véhicule introuvable."
 msgstr "Vehicle not found."
 
@@ -2173,12 +2310,12 @@ msgstr "Vehicles"
 
 #: src/features/vehicles/data/data.ts:18
 #: src/features/vehicles/data/data.ts:32
-#: src/features/vehicles/detail/index.tsx:215
+#: src/features/vehicles/detail/index.tsx:231
 msgid "Vendu"
 msgstr "Sold"
 
 #. placeholder {0}: formatShortDate(vehicle.soldVehicle.soldAt, i18n.locale)
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:57
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:63
 msgid "Vendu le {0}"
 msgstr "Sold on {0}"
 
@@ -2186,32 +2323,40 @@ msgstr "Sold on {0}"
 msgid "Vente de {vehicleName}"
 msgstr "Sale of {vehicleName}"
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:180
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:221
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:183
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:231
 msgid "Vente déclarée."
 msgstr "Sale declared."
 
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:109
+#: src/features/vehicles/detail/index.tsx:183
+msgid "Vente marquée comme déposée."
+msgstr "Sale marked as deposited."
+
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:131
 msgid "Versement enregistré."
 msgstr "Payment recorded."
 
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:67
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:90
+msgid "Versement mis à jour."
+msgstr "Payment updated."
+
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:69
 msgid "Versement supprimé."
 msgstr "Payment deleted."
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:125
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:129
 msgid "Veuillez indiquer d'où vient l'argent."
 msgstr "Please indicate where the money comes from."
 
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:190
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:193
 msgid "Veuillez indiquer où est allé l'argent."
 msgstr "Please indicate where the money went."
 
-#: src/components/payment-drawer.tsx:153
+#: src/components/payment-drawer.tsx:181
 msgid "Veuillez indiquer où va cet argent."
 msgstr "Please indicate where this money is going."
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:126
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:130
 msgid "Veuillez indiquer où va l'argent."
 msgstr "Please indicate where the money is going."
 
@@ -2223,7 +2368,7 @@ msgstr "Please enter your email"
 msgid "Veuillez saisir votre mot de passe"
 msgstr "Please enter your password"
 
-#: src/features/dettes/components/dettes-mutate-drawer.tsx:82
+#: src/features/dettes/components/dettes-mutate-drawer.tsx:83
 msgid "Veuillez sélectionner une personne."
 msgstr "Please select a person."
 
@@ -2240,28 +2385,32 @@ msgstr "View details"
 msgid "Voir le détail"
 msgstr "View details"
 
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:36
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:38
 #: src/features/vehicles/components/vehicles-action-dialog.tsx:236
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:98
-#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:418
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:100
+#: src/features/vehicles/detail/components/declare-sold-dialog.tsx:443
 #: src/features/vehicles/detail/components/edit-participants-dialog.tsx:152
-#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:77
-#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:151
+#: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:79
+#: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:180
 #: src/features/vehicles/detail/components/vehicle-participants-table.tsx:75
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:71
-#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:139
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:77
+#: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:160
 msgid "Vous"
 msgstr "You"
 
-#: src/features/dettes/components/dettes-remboursements-drawer.tsx:91
+#: src/features/dettes/components/dettes-remboursements-drawer.tsx:113
 msgid "Vous allez rembourser <0>{excess}</0> de plus que ce que vous devez à <1>{lenderLabel}</1>. Êtes-vous sûr ?"
 msgstr "You're about to repay <0>{excess}</0> more than you owe <1>{lenderLabel}</1>. Are you sure?"
 
 #. placeholder {0}: currentRow.id
-#: src/features/dettes/components/dettes-dialogs.tsx:75
+#: src/features/dettes/components/dettes-dialogs.tsx:77
 msgid "Vous allez supprimer la dette avec l'ID <0>{0}</0>. <1/>Cette action est irréversible."
 msgstr "You are about to delete the debt with ID <0>{0}</0>. <1/>This action is irreversible."
 
 #: src/features/contacts/components/contact-duplicate-dialog.tsx:44
 msgid "Vous aviez supprimé \"{fullName}\" — s'il s'agit de la même personne, réactivez-le pour garder son historique. Sinon, vous pouvez créer un nouveau contact distinct."
 msgstr "You had deleted \"{fullName}\" — if this is the same person, reactivate them to keep their history. Otherwise, you can create a separate new contact."
+
+#: src/features/dettes/components/dettes-dialogs.tsx:102
+msgid "Vous confirmez avoir remis l'argent. La dette comptera alors comme due, et les remboursements pourront être enregistrés."
+msgstr "You confirm the money was handed over. The debt will then count as owed, and repayments can be recorded."
