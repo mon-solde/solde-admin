@@ -225,6 +225,12 @@ export function VehicleExpensesSection({
                           {expense.label}
                         </PopoverContent>
                       </Popover>
+                      {expense.tasks.length > 0 && (
+                        <p className='text-xs break-words text-muted-foreground'>
+                          <Trans>Réglé :</Trans>{' '}
+                          {expense.tasks.map((task) => task.label).join(', ')}
+                        </p>
+                      )}
                       <PayersCell payers={expense.payers} />
                       {expense.payers.some((p) => !p.isSettled) && (
                         <PendingBadge>

@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { LanguageSwitch } from '@/components/language-switch'
 import { Header } from '@/components/layout/header'
@@ -21,6 +22,10 @@ import { useGetDettes } from '@/features/dettes/api/dettes-api'
 import { DettesDialogs } from '@/features/dettes/components/dettes-dialogs'
 import { DettesProvider } from '@/features/dettes/components/dettes-provider'
 import { DettesTable } from '@/features/dettes/components/dettes-table'
+import { TasksDialogs } from '@/features/todo/components/tasks-dialogs'
+import { TasksList } from '@/features/todo/components/tasks-list'
+import { TasksPrimaryButtons } from '@/features/todo/components/tasks-primary-buttons'
+import { TasksProvider } from '@/features/todo/components/tasks-provider'
 import {
   useGetVehicleDetail,
   useDeleteExpense,
@@ -158,6 +163,7 @@ function VehicleDetailContent() {
   }
 
   const isSold = vehicle.status === 'SOLD'
+  const todoCount = vehicle.tasks.filter((task) => !task.doneAt).length
 
   const confirmDeleteExpense = () => {
     if (!pendingDeleteExpense) return
@@ -245,53 +251,98 @@ function VehicleDetailContent() {
           onDepositSale={handleDepositSale}
         />
 
-        <div className='grid gap-6 lg:grid-cols-3'>
-          <VehicleParticipantsTable
-            vehicle={vehicle}
-            isSold={isSold}
-            onEditParticipants={() => setOpen('edit-participants')}
-          />
+        <Tabs
+          value={search.tab ?? 'depenses'}
+          onValueChange={(value) =>
+            navigate({
+              // The default tab stays out of the URL.
+              search: (prev) => ({
+                ...prev,
+                tab:
+                  value === 'depenses' ? undefined : (value as typeof prev.tab),
+              }),
+            })
+          }
+          className='gap-4'
+        >
+          <TabsList className='w-full sm:w-fit'>
+            <TabsTrigger value='depenses'>
+              <Trans>Dépenses</Trans>
+            </TabsTrigger>
+            <TabsTrigger value='a-faire'>
+              <Trans>À faire</Trans>
+              {todoCount > 0 && <Badge variant='secondary'>{todoCount}</Badge>}
+            </TabsTrigger>
+            <TabsTrigger value='dettes'>
+              <Trans>Dettes</Trans>
+            </TabsTrigger>
+            <TabsTrigger value='infos'>
+              <Trans>Infos</Trans>
+            </TabsTrigger>
+          </TabsList>
 
-          <VehicleExpensesSection
-            vehicle={vehicle}
-            isSold={isSold}
-            ownerId={ownerId}
-            onDeclareSold={() => setOpen('declare-sold')}
-            onAddExpense={() => setOpen('add-expense')}
-            onEditExpense={handleEditExpense}
-            onDeleteExpense={setPendingDeleteExpense}
-            onSettleExpense={handleSettleExpense}
-          />
-        </div>
-
-        <VehicleNotesSection
-          vehicle={vehicle}
-          onAddEvent={() => setOpen('add-event')}
-          onEditEvent={handleEditEvent}
-          onDeleteEvent={setPendingDeleteEvent}
-        />
-
-        <DettesProvider>
-          <div className='space-y-3'>
-            <h3 className='font-semibold'>
-              <Trans>Dettes liées à ce véhicule</Trans>
-            </h3>
-            <DettesTable
-              data={vehicleDettes}
-              rowCount={vehicleDettesPage?.count ?? 0}
-              isLoading={isVehicleDettesLoading}
-              search={search}
-              navigate={navigate}
-              pagination={dettesPagination}
-              onPaginationChange={onDettesPaginationChange}
-              sorting={dettesSorting}
-              onSortingChange={onDettesSortingChange}
-              ensurePageInRange={ensureDettesPageInRange}
-              hideVehicleFilter
+          <TabsContent value='depenses'>
+            <VehicleExpensesSection
+              vehicle={vehicle}
+              isSold={isSold}
+              ownerId={ownerId}
+              onDeclareSold={() => setOpen('declare-sold')}
+              onAddExpense={() => setOpen('add-expense')}
+              onEditExpense={handleEditExpense}
+              onDeleteExpense={setPendingDeleteExpense}
+              onSettleExpense={handleSettleExpense}
             />
-          </div>
-          <DettesDialogs />
-        </DettesProvider>
+          </TabsContent>
+
+          <TabsContent value='a-faire'>
+            <TasksProvider>
+              <div className='space-y-3'>
+                <div className='flex justify-end'>
+                  <TasksPrimaryButtons />
+                </div>
+                <TasksList
+                  search={search}
+                  navigate={navigate}
+                  fixedVehicleId={vehicleId}
+                />
+              </div>
+              <TasksDialogs fixedVehicleId={vehicleId} />
+            </TasksProvider>
+          </TabsContent>
+
+          <TabsContent value='dettes'>
+            <DettesProvider>
+              <DettesTable
+                data={vehicleDettes}
+                rowCount={vehicleDettesPage?.count ?? 0}
+                isLoading={isVehicleDettesLoading}
+                search={search}
+                navigate={navigate}
+                pagination={dettesPagination}
+                onPaginationChange={onDettesPaginationChange}
+                sorting={dettesSorting}
+                onSortingChange={onDettesSortingChange}
+                ensurePageInRange={ensureDettesPageInRange}
+                hideVehicleFilter
+              />
+              <DettesDialogs />
+            </DettesProvider>
+          </TabsContent>
+
+          <TabsContent value='infos' className='space-y-6'>
+            <VehicleParticipantsTable
+              vehicle={vehicle}
+              isSold={isSold}
+              onEditParticipants={() => setOpen('edit-participants')}
+            />
+            <VehicleNotesSection
+              vehicle={vehicle}
+              onAddEvent={() => setOpen('add-event')}
+              onEditEvent={handleEditEvent}
+              onDeleteEvent={setPendingDeleteEvent}
+            />
+          </TabsContent>
+        </Tabs>
       </Main>
 
       <VehicleDetailDialogs vehicle={vehicle} />

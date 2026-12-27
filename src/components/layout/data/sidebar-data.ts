@@ -1,5 +1,13 @@
 import { msg } from '@lingui/core/macro'
-import { PiggyBank, Repeat, Wallet, Users, Car, Handshake } from 'lucide-react'
+import {
+  PiggyBank,
+  Repeat,
+  Wallet,
+  Users,
+  Car,
+  Handshake,
+  ListTodo,
+} from 'lucide-react'
 import { type SidebarData } from '../types'
 
 export const sidebarData: SidebarData = {
@@ -31,6 +39,11 @@ export const sidebarData: SidebarData = {
           title: msg`Véhicules`,
           url: '/vehicles',
           icon: Car,
+        },
+        {
+          title: msg`À faire`,
+          url: '/todo',
+          icon: ListTodo,
         },
         {
           title: msg`Mes contacts`,

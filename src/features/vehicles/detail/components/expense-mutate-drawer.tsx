@@ -9,6 +9,7 @@ import { useAuthStore } from '@/stores/auth-store'
 import { centsToEuros, eurosToCents, formatEuros } from '@/lib/money'
 import { formatPersonName } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { DecimalInput } from '@/components/ui/decimal-input'
 import {
   Dialog,
@@ -51,11 +52,14 @@ type ExpenseForm = {
     isSettled: boolean
     imputedToId?: string
   }[]
+  taskIds: string[]
 }
 
 type ExpenseMutateDrawerProps = {
   vehicle: VehicleDetail
   currentExpense?: Expense
+  // The task this expense is being proposed for, to prefill the form.
+  proposedTask?: { id: string; label: string }
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -63,6 +67,7 @@ type ExpenseMutateDrawerProps = {
 export function ExpenseMutateDrawer({
   vehicle,
   currentExpense,
+  proposedTask,
   open,
   onOpenChange,
 }: ExpenseMutateDrawerProps) {
@@ -81,6 +86,12 @@ export function ExpenseMutateDrawer({
     },
     ...vehicle.participants,
   ]
+
+  // What this expense can settle: anything still to do, plus the proposed
+  // task, which is already ticked off by now.
+  const linkableTasks = vehicle.tasks.filter(
+    (task) => !task.expenseId && (!task.doneAt || task.id === proposedTask?.id)
+  )
 
   const payerSchema = useMemo(
     () =>
@@ -102,6 +113,7 @@ export function ExpenseMutateDrawer({
         label: z.string().min(1, t`Le libellé est requis`),
         date: z.string().min(1, t`La date est requise`),
         payers: z.array(payerSchema).min(1, t`Au moins un payeur requis`),
+        taskIds: z.array(z.string()),
       }),
     [t, payerSchema]
   )
@@ -119,9 +131,10 @@ export function ExpenseMutateDrawer({
             isSettled: p.isSettled,
             imputedToId: p.imputedToId ?? undefined,
           })),
+          taskIds: [],
         }
       : {
-          label: '',
+          label: proposedTask?.label ?? '',
           date: new Date().toISOString().split('T')[0],
           payers: [
             {
@@ -132,6 +145,7 @@ export function ExpenseMutateDrawer({
               imputedToId: undefined,
             },
           ],
+          taskIds: proposedTask ? [proposedTask.id] : [],
         },
   })
 
@@ -171,7 +185,7 @@ export function ExpenseMutateDrawer({
       return
     }
 
-    addExpense.mutate(payload, { onSuccess })
+    addExpense.mutate({ ...payload, taskIds: data.taskIds }, { onSuccess })
   }
 
   return (
@@ -191,7 +205,17 @@ export function ExpenseMutateDrawer({
               <Trans>Ajouter une dépense</Trans>
             )}
           </DialogTitle>
-          <DialogDescription>{vehicle.name}</DialogDescription>
+          <DialogDescription>
+            {vehicle.name}
+            {proposedTask && (
+              <>
+                {' — '}
+                <Trans>
+                  C&apos;est noté comme fait. Enregistrer la dépense ?
+                </Trans>
+              </>
+            )}
+          </DialogDescription>
         </DialogHeader>
 
         <Separator />
@@ -237,6 +261,38 @@ export function ExpenseMutateDrawer({
                 </FormItem>
               )}
             />
+
+            {!isEdit && linkableTasks.length > 0 && (
+              <FormField
+                control={form.control}
+                name='taskIds'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      <Trans>Cette dépense règle</Trans>
+                    </FormLabel>
+                    {linkableTasks.map((task) => (
+                      <label
+                        key={task.id}
+                        className='flex items-center gap-2 text-sm'
+                      >
+                        <Checkbox
+                          checked={field.value.includes(task.id)}
+                          onCheckedChange={(checked) =>
+                            field.onChange(
+                              checked === true
+                                ? [...field.value, task.id]
+                                : field.value.filter((id) => id !== task.id)
+                            )
+                          }
+                        />
+                        {task.label}
+                      </label>
+                    ))}
+                  </FormItem>
+                )}
+              />
+            )}
 
             <Separator />
 
@@ -470,7 +526,7 @@ export function ExpenseMutateDrawer({
         <DialogFooter className='px-6 py-4'>
           <DialogClose asChild>
             <Button variant='outline'>
-              <Trans>Annuler</Trans>
+              {proposedTask ? <Trans>Ignorer</Trans> : <Trans>Annuler</Trans>}
             </Button>
           </DialogClose>
           <Button form='expense-form' type='submit' disabled={isPending}>

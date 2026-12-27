@@ -46,6 +46,34 @@ export const expensePayerSchema = z.object({
 })
 export type ExpensePayer = z.infer<typeof expensePayerSchema>
 
+export const vehicleTaskSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  createdAt: z.coerce.date(),
+  // null = still to do
+  doneAt: z.coerce.date().nullable(),
+  expenseId: z.string().nullable(),
+})
+export type VehicleTask = z.infer<typeof vehicleTaskSchema>
+
+// A row of the to-do table.
+export const taskSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  vehicleId: z.string(),
+  vehicleName: z.string(),
+  createdAt: z.coerce.date(),
+  doneAt: z.coerce.date().nullable(),
+})
+export type Task = z.infer<typeof taskSchema>
+
+export const tasksPageSchema = z.object({
+  data: z.array(taskSchema),
+  count: z.number(),
+  limit: z.number(),
+  page: z.number(),
+})
+
 export const expenseSchema = z.object({
   id: z.string(),
   vehicleId: z.string().optional(),
@@ -54,6 +82,7 @@ export const expenseSchema = z.object({
   createdAt: z.coerce.date(),
   totalAmount: z.coerce.number().min(0),
   payers: z.array(expensePayerSchema),
+  tasks: z.array(z.object({ id: z.string(), label: z.string() })).default([]),
 })
 export type Expense = z.infer<typeof expenseSchema>
 
@@ -85,6 +114,7 @@ export const vehicleDetailSchema = vehicleSchema.extend({
   totalExpenses: z.coerce.number().optional().default(0),
   expenses: z.array(expenseSchema),
   events: z.array(vehicleEventSchema).default([]),
+  tasks: z.array(vehicleTaskSchema).default([]),
   soldVehicle: z
     .object({
       salePrice: z.coerce.number(),

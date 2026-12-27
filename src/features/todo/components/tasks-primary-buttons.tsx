@@ -1,0 +1,18 @@
+import { Trans } from '@lingui/react/macro'
+import { PlusIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useTasks } from './tasks-provider'
+
+export function TasksPrimaryButtons() {
+  const { setOpen } = useTasks()
+  return (
+    <div className='flex gap-2'>
+      <Button className='space-x-1' onClick={() => setOpen('add')}>
+        <span>
+          <Trans>Ajouter une chose à faire</Trans>
+        </span>{' '}
+        <PlusIcon size={18} />
+      </Button>
+    </div>
+  )
+}

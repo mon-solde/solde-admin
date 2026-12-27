@@ -3,6 +3,7 @@ import { apiClient } from '@/lib/api-client'
 import {
   vehiclesPageSchema,
   vehicleDetailSchema,
+  tasksPageSchema,
   type VehiclesPage,
 } from '../data/schema'
 
@@ -109,9 +110,11 @@ export function useAddExpense(vehicleId: string) {
         isSettled: boolean
         imputedToId?: string
       }>
+      taskIds?: string[]
     }) => apiClient.post(`/v1/vehicles/${vehicleId}/expenses`, data),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: vehicleDetailKey(vehicleId) }),
+    // Every vehicle query, not just this detail: the expense may have ticked
+    // tasks off the to-do page too.
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: VEHICLES_KEY }),
   })
 }
 
@@ -227,4 +230,82 @@ export function useDeclareSale(vehicleId: string) {
       queryClient.invalidateQueries({ queryKey: vehicleDetailKey(vehicleId) })
     },
   })
+}
+
+// ─── Tasks ───────────────────────────────────────────────────────────────────
+
+// Shared by the to-do page and the vehicle page, so each mutation takes the
+// vehicle as a variable and refreshes every vehicle query.
+
+export type TaskStatusFilter = 'à faire' | 'faites' | 'toutes'
+
+type TasksFilters = {
+  vehicleId?: string
+  status?: TaskStatusFilter
+  search?: string
+  pageIndex?: number
+  pageSize?: number
+  sortBy?: 'label' | 'vehicleName' | 'createdAt'
+  sortOrder?: 'asc' | 'desc'
+}
+
+async function fetchTasks(filters: TasksFilters) {
+  const { vehicleId, status, search, pageIndex, pageSize } = filters
+  const params: Record<string, string | number> = {}
+  if (vehicleId) params.vehicleId = vehicleId
+  // Absent means 'à faire', the default view.
+  if (status !== 'toutes') params.status = status === 'faites' ? 'DONE' : 'TODO'
+  if (search) params.search = search
+  params.page = pageIndex ?? 0
+  params.limit = pageSize ?? DEFAULT_PAGE_SIZE
+  if (filters.sortBy) params.sortBy = filters.sortBy
+  if (filters.sortOrder) params.sortOrder = filters.sortOrder
+
+  const data = await apiClient.get('/v1/vehicle-tasks', { params })
+  return tasksPageSchema.parse(data)
+}
+
+export function useGetTasks(filters: TasksFilters) {
+  return useQuery({
+    queryKey: [...VEHICLES_KEY, 'tasks', filters],
+    queryFn: () => fetchTasks(filters),
+  })
+}
+
+function useTaskMutation<T>(mutationFn: (variables: T) => Promise<unknown>) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: VEHICLES_KEY }),
+  })
+}
+
+type TaskRef = { vehicleId: string; taskId: string }
+
+const taskUrl = ({ vehicleId, taskId }: TaskRef) =>
+  `/v1/vehicles/${vehicleId}/tasks/${taskId}`
+
+export function useAddTask() {
+  return useTaskMutation(
+    ({ vehicleId, label }: { vehicleId: string; label: string }) =>
+      apiClient.post(`/v1/vehicles/${vehicleId}/tasks`, { label })
+  )
+}
+
+export function useUpdateTask() {
+  return useTaskMutation(({ label, ...ref }: TaskRef & { label: string }) =>
+    apiClient.put(taskUrl(ref), { label })
+  )
+}
+
+export function useDeleteTask() {
+  return useTaskMutation((ref: TaskRef) => apiClient.delete(taskUrl(ref)))
+}
+
+export function useSetTaskDone() {
+  return useTaskMutation(({ done, ...ref }: TaskRef & { done: boolean }) =>
+    done
+      ? apiClient.put(`${taskUrl(ref)}/completion`)
+      : apiClient.delete(`${taskUrl(ref)}/completion`)
+  )
 }

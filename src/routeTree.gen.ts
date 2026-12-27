@@ -14,6 +14,7 @@ import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/
 import { Route as errors500RouteImport } from './routes/(errors)/500'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as AuthenticatedVehiclesIndexRouteImport } from './routes/_authenticated/vehicles/index'
+import { Route as AuthenticatedTodoIndexRouteImport } from './routes/_authenticated/todo/index'
 import { Route as AuthenticatedSubscriptionsIndexRouteImport } from './routes/_authenticated/subscriptions/index'
 import { Route as AuthenticatedSavingsIndexRouteImport } from './routes/_authenticated/savings/index'
 import { Route as AuthenticatedDettesIndexRouteImport } from './routes/_authenticated/dettes/index'
@@ -47,6 +48,11 @@ const AuthenticatedVehiclesIndexRoute =
     path: '/vehicles/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedTodoIndexRoute = AuthenticatedTodoIndexRouteImport.update({
+  id: '/todo/',
+  path: '/todo/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSubscriptionsIndexRoute =
   AuthenticatedSubscriptionsIndexRouteImport.update({
     id: '/subscriptions/',
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/dettes/': typeof AuthenticatedDettesIndexRoute
   '/savings/': typeof AuthenticatedSavingsIndexRoute
   '/subscriptions/': typeof AuthenticatedSubscriptionsIndexRoute
+  '/todo/': typeof AuthenticatedTodoIndexRoute
   '/vehicles/': typeof AuthenticatedVehiclesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/dettes': typeof AuthenticatedDettesIndexRoute
   '/savings': typeof AuthenticatedSavingsIndexRoute
   '/subscriptions': typeof AuthenticatedSubscriptionsIndexRoute
+  '/todo': typeof AuthenticatedTodoIndexRoute
   '/vehicles': typeof AuthenticatedVehiclesIndexRoute
 }
 export interface FileRoutesById {
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/_authenticated/dettes/': typeof AuthenticatedDettesIndexRoute
   '/_authenticated/savings/': typeof AuthenticatedSavingsIndexRoute
   '/_authenticated/subscriptions/': typeof AuthenticatedSubscriptionsIndexRoute
+  '/_authenticated/todo/': typeof AuthenticatedTodoIndexRoute
   '/_authenticated/vehicles/': typeof AuthenticatedVehiclesIndexRoute
 }
 export interface FileRouteTypes {
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
     | '/dettes/'
     | '/savings/'
     | '/subscriptions/'
+    | '/todo/'
     | '/vehicles/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/dettes'
     | '/savings'
     | '/subscriptions'
+    | '/todo'
     | '/vehicles'
   id:
     | '__root__'
@@ -171,6 +182,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dettes/'
     | '/_authenticated/savings/'
     | '/_authenticated/subscriptions/'
+    | '/_authenticated/todo/'
     | '/_authenticated/vehicles/'
   fileRoutesById: FileRoutesById
 }
@@ -215,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/vehicles'
       fullPath: '/vehicles/'
       preLoaderRoute: typeof AuthenticatedVehiclesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/todo/': {
+      id: '/_authenticated/todo/'
+      path: '/todo'
+      fullPath: '/todo/'
+      preLoaderRoute: typeof AuthenticatedTodoIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/subscriptions/': {
@@ -278,6 +297,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDettesIndexRoute: typeof AuthenticatedDettesIndexRoute
   AuthenticatedSavingsIndexRoute: typeof AuthenticatedSavingsIndexRoute
   AuthenticatedSubscriptionsIndexRoute: typeof AuthenticatedSubscriptionsIndexRoute
+  AuthenticatedTodoIndexRoute: typeof AuthenticatedTodoIndexRoute
   AuthenticatedVehiclesIndexRoute: typeof AuthenticatedVehiclesIndexRoute
 }
 
@@ -290,6 +310,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDettesIndexRoute: AuthenticatedDettesIndexRoute,
   AuthenticatedSavingsIndexRoute: AuthenticatedSavingsIndexRoute,
   AuthenticatedSubscriptionsIndexRoute: AuthenticatedSubscriptionsIndexRoute,
+  AuthenticatedTodoIndexRoute: AuthenticatedTodoIndexRoute,
   AuthenticatedVehiclesIndexRoute: AuthenticatedVehiclesIndexRoute,
 }
 
