@@ -173,7 +173,7 @@ msgid "Ajout"
 msgstr "Addition"
 
 #: src/features/contacts/components/contacts-columns.tsx:64
-#: src/features/todo/components/tasks-columns.tsx:60
+#: src/features/todo/components/tasks-columns.tsx:51
 msgid "Ajouté le"
 msgstr "Added on"
 
@@ -524,6 +524,10 @@ msgstr "Choose between left-to-right or right-to-left reading direction"
 #: src/components/config-drawer.tsx:228
 msgid "Choisissez entre système, clair, ou sombre"
 msgstr "Choose between system, light, or dark"
+
+#: src/features/todo/components/task-label.tsx:45
+msgid "Chose à faire"
+msgstr "Task"
 
 #: src/features/todo/components/tasks-action-dialog.tsx:83
 msgid "Chose à faire ajoutée."
@@ -1129,6 +1133,7 @@ msgstr "Done"
 #: src/components/payment-drawer.tsx:526
 #: src/components/ui/dialog.tsx:76
 #: src/components/ui/sheet.tsx:76
+#: src/features/todo/components/task-label.tsx:55
 msgid "Fermer"
 msgstr "Close"
 
@@ -2307,7 +2312,7 @@ msgstr "Value"
 #: src/features/dettes/components/dettes-columns.tsx:102
 #: src/features/dettes/components/dettes-table.tsx:219
 #: src/features/todo/components/tasks-action-dialog.tsx:132
-#: src/features/todo/components/tasks-columns.tsx:45
+#: src/features/todo/components/tasks-columns.tsx:36
 #: src/features/todo/components/tasks-table.tsx:160
 #: src/features/vehicles/components/vehicles-columns.tsx:44
 msgid "Véhicule"

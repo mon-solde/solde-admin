@@ -14,3 +14,18 @@ export function useIsMobile() {
     () => false
   )
 }
+
+// A phone held sideways is wider than the breakpoint but still can't hover.
+const TOUCH_QUERY = `${MOBILE_QUERY}, (hover: none)`
+
+export function useIsTouchLayout() {
+  return React.useSyncExternalStore(
+    (callback) => {
+      const mql = window.matchMedia(TOUCH_QUERY)
+      mql.addEventListener('change', callback)
+      return () => mql.removeEventListener('change', callback)
+    },
+    () => window.matchMedia(TOUCH_QUERY).matches,
+    () => false
+  )
+}

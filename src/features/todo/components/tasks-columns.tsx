@@ -5,10 +5,10 @@ import { t } from '@lingui/core/macro'
 import { formatShortDate } from '@/lib/dates'
 import { cn } from '@/lib/utils'
 import { DataTableColumnHeader } from '@/components/data-table'
-import { LongText } from '@/components/long-text'
 import { type Task } from '@/features/vehicles/data/schema'
 import { DataTableRowActions } from './data-table-row-actions'
 import { TaskDoneCheckbox } from './task-done-checkbox'
+import { TaskLabel } from './task-label'
 
 export function getTasksColumns(i18n: I18n): ColumnDef<Task>[] {
   return [
@@ -27,16 +27,7 @@ export function getTasksColumns(i18n: I18n): ColumnDef<Task>[] {
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title={t`À faire`} />
       ),
-      cell: ({ row }) => (
-        <LongText
-          className={cn(
-            'max-w-48 ps-3 sm:max-w-96',
-            row.original.doneAt && 'text-muted-foreground line-through'
-          )}
-        >
-          {row.original.label}
-        </LongText>
-      ),
+      cell: ({ row }) => <TaskLabel task={row.original} />,
       enableHiding: false,
     },
     {
