@@ -84,7 +84,7 @@ export function EventMutateDialog({
         onOpenChange(state)
       }}
     >
-      <DialogContent className='sm:max-w-md'>
+      <DialogContent className='max-h-[90dvh] overflow-y-auto sm:max-w-md'>
         <DialogHeader className='text-start'>
           <DialogTitle>
             {isEdit ? (
@@ -115,7 +115,6 @@ export function EventMutateDialog({
                   <FormControl>
                     <Textarea
                       placeholder={t`Ex : Le vendeur a dit démarreur, finalement tout le moteur.`}
-                      rows={4}
                       {...field}
                     />
                   </FormControl>

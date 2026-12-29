@@ -37,6 +37,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
+import { Textarea } from '@/components/ui/textarea'
 import { SelectDropdown } from '@/components/select-dropdown'
 import { SettledField } from '@/components/settled-field'
 import { useAddExpense, useUpdateExpense } from '../../api/vehicles-api'
@@ -235,7 +236,8 @@ export function ExpenseMutateDrawer({
                     <Trans>Libellé</Trans>
                   </FormLabel>
                   <FormControl>
-                    <Input
+                    <Textarea
+                      submitOnEnter
                       placeholder={t`Ex : Révision moteur`}
                       autoComplete='off'
                       {...field}
