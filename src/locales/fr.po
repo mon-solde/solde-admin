@@ -491,7 +491,7 @@ msgid "Charges"
 msgstr "Charges"
 
 #: src/components/layout/data/sidebar-data.ts:24
-#: src/features/subscriptions/index.tsx:93
+#: src/features/subscriptions/index.tsx:96
 msgid "Charges récurrentes"
 msgstr "Charges récurrentes"
 
@@ -1168,7 +1168,7 @@ msgstr "Gérez les personnes avec qui vous partagez des dépenses ou des dettes.
 msgid "Gérez vos budgets mensuels ici."
 msgstr "Gérez vos budgets mensuels ici."
 
-#: src/features/subscriptions/index.tsx:96
+#: src/features/subscriptions/index.tsx:99
 msgid "Gérez vos charges récurrentes mensuelles."
 msgstr "Gérez vos charges récurrentes mensuelles."
 
@@ -2210,9 +2210,17 @@ msgstr "Thème"
 msgid "Total : <0>{0}</0>"
 msgstr "Total : <0>{0}</0>"
 
+#: src/features/subscriptions/components/subscriptions-overview-cards.tsx:20
+msgid "Total automatique"
+msgstr "Total automatique"
+
 #: src/features/vehicles/detail/lib/export-investments.ts:125
 msgid "Total des dépenses (€)"
 msgstr "Total des dépenses (€)"
+
+#: src/features/subscriptions/components/subscriptions-overview-cards.tsx:46
+msgid "Total général"
+msgstr "Total général"
 
 #: src/features/savings/components/savings-overview-cards.tsx:51
 msgid "Total Global"
@@ -2226,6 +2234,10 @@ msgstr "Total investi"
 #: src/features/vehicles/detail/lib/export-investments.ts:159
 msgid "Total investi (€)"
 msgstr "Total investi (€)"
+
+#: src/features/subscriptions/components/subscriptions-overview-cards.tsx:33
+msgid "Total manuel"
+msgstr "Total manuel"
 
 #: src/features/savings/components/savings-table.tsx:170
 msgid "Tous les comptes"
