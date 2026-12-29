@@ -484,9 +484,7 @@ export function DettesMutateDrawer({
                         <FormControl>
                           <Textarea
                             {...field}
-                            rows={3}
                             placeholder={t`Contexte, raison du prêt...`}
-                            className='resize-none'
                           />
                         </FormControl>
                         <FormMessage />

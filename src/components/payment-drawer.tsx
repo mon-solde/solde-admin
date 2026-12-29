@@ -46,6 +46,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import { Textarea } from '@/components/ui/textarea'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { PendingBadge } from '@/components/pending-badge'
 import { SettledField } from '@/components/settled-field'
@@ -414,7 +415,7 @@ export function PaymentDrawer({
                           <Trans>Note (optionnel)</Trans>
                         </FormLabel>
                         <FormControl>
-                          <Input
+                          <Textarea
                             {...field}
                             placeholder={t`Ex : virement, espèces...`}
                           />
@@ -475,7 +476,7 @@ export function PaymentDrawer({
                           {formatEuros(r.amount, i18n.locale)}
                         </p>
                         {r.note && (
-                          <p className='text-xs text-muted-foreground'>
+                          <p className='text-xs wrap-anywhere whitespace-pre-wrap text-muted-foreground'>
                             {r.note}
                           </p>
                         )}

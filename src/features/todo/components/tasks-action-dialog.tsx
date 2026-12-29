@@ -21,7 +21,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { SelectDropdown } from '@/components/select-dropdown'
 import {
   useAddTask,
@@ -103,7 +103,7 @@ export function TasksActionDialog({
         onOpenChange(state)
       }}
     >
-      <DialogContent className='sm:max-w-lg'>
+      <DialogContent className='max-h-[90dvh] overflow-y-auto sm:max-w-lg'>
         <DialogHeader className='text-start'>
           <DialogTitle>
             {isEdit ? (
@@ -156,7 +156,8 @@ export function TasksActionDialog({
                     <Trans>Libellé</Trans>
                   </FormLabel>
                   <FormControl>
-                    <Input
+                    <Textarea
+                      submitOnEnter
                       placeholder={t`Ex : Radars de recul`}
                       autoComplete='off'
                       {...field}

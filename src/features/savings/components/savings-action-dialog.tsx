@@ -30,6 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
 import { SettledField } from '@/components/settled-field'
 import { getTodayAsInputValue } from '../data/data'
 import { useSavings } from './savings-provider'
@@ -109,7 +110,7 @@ export function SavingsActionDialog({
         onOpenChange(state)
       }}
     >
-      <DialogContent className='sm:max-w-md'>
+      <DialogContent className='max-h-[90dvh] overflow-y-auto sm:max-w-md'>
         <DialogHeader>
           <DialogTitle>
             <Trans>Ajouter un mouvement</Trans>
@@ -226,7 +227,8 @@ export function SavingsActionDialog({
                     <Trans>Libellé</Trans>
                   </FormLabel>
                   <FormControl>
-                    <Input
+                    <Textarea
+                      submitOnEnter
                       placeholder={t`Ex : Aide maman, remboursement dette...`}
                       {...field}
                     />
