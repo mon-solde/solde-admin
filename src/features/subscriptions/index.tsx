@@ -13,6 +13,7 @@ import {
   useGetRecurringCharges,
 } from './api/subscriptions-api'
 import { SubscriptionsDialogs } from './components/subscriptions-dialogs'
+import { SubscriptionsOverviewCards } from './components/subscriptions-overview-cards'
 import { SubscriptionsPrimaryButtons } from './components/subscriptions-primary-buttons'
 import { SubscriptionsProvider } from './components/subscriptions-provider'
 import { SubscriptionsTable } from './components/subscriptions-table'
@@ -30,6 +31,8 @@ const SORT_COLUMN_TO_API = {
 } as const
 
 const SEARCH_DEBOUNCE_MS = 300
+
+const emptyTotals = { automatic: 0, manual: 0, total: 0 }
 
 export function Subscriptions() {
   const search = route.useSearch()
@@ -98,6 +101,7 @@ export function Subscriptions() {
           </div>
           <SubscriptionsPrimaryButtons />
         </div>
+        <SubscriptionsOverviewCards totals={page?.totals ?? emptyTotals} />
         <SubscriptionsTable
           data={subscriptions}
           rowCount={page?.count ?? 0}
