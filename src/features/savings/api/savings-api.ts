@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/lib/api-client'
-import { type WithdrawalReason } from '../data/data'
+import { type SavingsHistoryKind, type WithdrawalReason } from '../data/data'
 
 const SAVINGS_KEY = ['savings'] as const
 
@@ -53,8 +53,8 @@ const savingsEntryDetailsSchema = z.discriminatedUnion('type', [
 const savingsHistoryItemSchema = z.object({
   id: z.string(),
   kind: z
-    .enum(['ADDITION', 'WITHDRAWAL'])
-    .transform((v) => v.toLowerCase() as 'addition' | 'withdrawal'),
+    .enum(['ADDITION', 'WITHDRAWAL', 'TRANSFER'])
+    .transform((v) => v.toLowerCase() as SavingsHistoryKind),
   source: savingsSourceSchema,
   amount: z.number(),
   details: savingsEntryDetailsSchema,
@@ -79,7 +79,7 @@ const savingsPageSchema = z.object({
 type SavingsPage = z.infer<typeof savingsPageSchema>
 
 type SavingsFilters = {
-  kind?: 'addition' | 'withdrawal' | 'tous'
+  kind?: SavingsHistoryKind | 'tous'
   source?: 'bank' | 'cash' | 'tous'
   search?: string
   pageIndex?: number

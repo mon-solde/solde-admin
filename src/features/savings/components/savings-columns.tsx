@@ -54,13 +54,20 @@ export function getSavingsColumns(
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title={t`Compte`} />
       ),
-      cell: ({ row }) => (
-        <Badge variant='outline'>
-          {i18n._(
-            savingsSources.find((s) => s.value === row.original.source)!.label
-          )}
-        </Badge>
-      ),
+      cell: ({ row }) => {
+        const { details, source } = row.original
+        const accounts =
+          details.type === 'TRANSFER' ? [details.from, details.to] : [source]
+        return (
+          <Badge variant='outline'>
+            {accounts
+              .map((account) =>
+                i18n._(savingsSources.find((s) => s.value === account)!.label)
+              )
+              .join(' → ')}
+          </Badge>
+        )
+      },
       enableSorting: false,
     },
     {
@@ -88,7 +95,7 @@ export function getSavingsColumns(
         if (isSettled) return null
         return (
           <PendingBadge>
-            {kind === 'withdrawal' ? t`Encore sur moi` : t`Pas encore déposé`}
+            {kind === 'addition' ? t`Pas encore déposé` : t`Encore sur moi`}
           </PendingBadge>
         )
       },
@@ -105,10 +112,12 @@ export function getSavingsColumns(
           <span
             className={cn(
               'font-semibold',
-              kind === 'addition' ? 'text-green-600' : 'text-red-600'
+              kind === 'addition' && 'text-green-600',
+              kind === 'withdrawal' && 'text-red-600'
             )}
           >
-            {kind === 'addition' ? '+' : '-'}
+            {kind === 'addition' && '+'}
+            {kind === 'withdrawal' && '-'}
             {formatEuros(centsToEuros(amount), i18n.locale)}
           </span>
         )

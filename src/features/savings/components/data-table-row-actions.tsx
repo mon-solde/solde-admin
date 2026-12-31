@@ -20,10 +20,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
   const { t } = useLingui()
 
   const { details, kind } = row.original
-  const isManual = ['MANUAL', 'CHARGE', 'TRANSFER'].includes(details.type)
-  // The arrival of a transfer belongs to the line it left from.
-  const isArrival = details.type === 'TRANSFER' && kind === 'addition'
-  if (!isManual || isArrival) return null
+  if (!['MANUAL', 'CHARGE', 'TRANSFER'].includes(details.type)) return null
 
   function openDeleteDialog() {
     setCurrentRow(row.original)

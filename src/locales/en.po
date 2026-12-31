@@ -184,7 +184,7 @@ msgid "Afficher/masquer les colonnes"
 msgstr "Toggle columns"
 
 #: src/features/savings/components/savings-action-dialog.tsx:198
-#: src/features/savings/data/data.ts:47
+#: src/features/savings/data/data.ts:52
 msgid "Ajout"
 msgstr "Addition"
 
@@ -451,7 +451,7 @@ msgstr "April"
 #: src/components/payment-drawer.tsx:107
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:61
 #: src/features/savings/components/savings-action-dialog.tsx:318
-#: src/features/savings/data/data.ts:52
+#: src/features/savings/data/data.ts:58
 #: src/features/vehicles/detail/components/declare-sold-dialog.tsx:335
 #: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:400
 msgid "Banque"
@@ -1038,7 +1038,7 @@ msgid "Encore {0} pour couvrir les charges"
 msgstr "{0} more to cover the charges"
 
 #: src/features/savings/components/savings-action-dialog.tsx:348
-#: src/features/savings/components/savings-columns.tsx:91
+#: src/features/savings/components/savings-columns.tsx:98
 msgid "Encore sur moi"
 msgstr "Still on me"
 
@@ -1142,7 +1142,7 @@ msgstr "Error: {0}"
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:62
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:425
 #: src/features/savings/components/savings-action-dialog.tsx:321
-#: src/features/savings/data/data.ts:53
+#: src/features/savings/data/data.ts:59
 #: src/features/vehicles/detail/components/declare-sold-dialog.tsx:338
 #: src/features/vehicles/detail/components/declare-sold-dialog.tsx:365
 #: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:403
@@ -1416,11 +1416,11 @@ msgstr "June"
 msgid "L'argent de ce prêt n'a pas encore été remis : confirmez la remise avant d'enregistrer un remboursement."
 msgstr "The money for this loan hasn't been handed over yet: confirm the handover before recording a repayment."
 
-#: src/features/savings/components/data-table-row-actions.tsx:50
+#: src/features/savings/components/data-table-row-actions.tsx:47
 msgid "L'argent est à la banque"
 msgstr "The money is at the bank"
 
-#: src/features/savings/components/data-table-row-actions.tsx:52
+#: src/features/savings/components/data-table-row-actions.tsx:49
 msgid "L'argent est dans mes espèces"
 msgstr "The money is in my cash savings"
 
@@ -1570,11 +1570,11 @@ msgstr "Manual"
 msgid "Marquer cette dette comme réglée ?"
 msgstr "Mark this debt as settled?"
 
-#: src/features/savings/components/data-table-row-actions.tsx:57
+#: src/features/savings/components/data-table-row-actions.tsx:54
 msgid "Marquer comme déposé"
 msgstr "Mark as deposited"
 
-#: src/features/savings/components/data-table-row-actions.tsx:55
+#: src/features/savings/components/data-table-row-actions.tsx:52
 #: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:259
 msgid "Marquer comme payé"
 msgstr "Mark as paid"
@@ -1722,7 +1722,7 @@ msgstr "Month not available"
 
 #: src/features/income-sources/components/income-sources-action-dialog.tsx:178
 #: src/features/savings/components/savings-action-dialog.tsx:254
-#: src/features/savings/components/savings-columns.tsx:100
+#: src/features/savings/components/savings-columns.tsx:107
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:185
 msgid "Montant"
 msgstr "Amount"
@@ -1915,7 +1915,7 @@ msgstr "Oops! Something went wrong {0}"
 #: src/features/contacts/components/data-table-row-actions.tsx:33
 #: src/features/dettes/components/data-table-row-actions.tsx:43
 #: src/features/income-sources/components/data-table-row-actions.tsx:53
-#: src/features/savings/components/data-table-row-actions.tsx:41
+#: src/features/savings/components/data-table-row-actions.tsx:38
 #: src/features/subscriptions/components/data-table-row-actions.tsx:53
 #: src/features/todo/components/data-table-row-actions.tsx:33
 #: src/features/vehicles/components/data-table-row-actions.tsx:33
@@ -1987,7 +1987,7 @@ msgid "Pas encore"
 msgstr "Not yet"
 
 #: src/components/payment-drawer.tsx:489
-#: src/features/savings/components/savings-columns.tsx:91
+#: src/features/savings/components/savings-columns.tsx:98
 #: src/features/vehicles/detail/components/vehicle-summary-cards.tsx:92
 msgid "Pas encore déposé"
 msgstr "Not deposited yet"
@@ -2232,7 +2232,7 @@ msgid "Retour à la liste"
 msgstr "Back to list"
 
 #: src/features/savings/components/savings-action-dialog.tsx:201
-#: src/features/savings/data/data.ts:48
+#: src/features/savings/data/data.ts:53
 msgid "Retrait"
 msgstr "Withdrawal"
 
@@ -2367,7 +2367,7 @@ msgstr "Standard"
 #: src/features/dettes/components/dettes-table.tsx:200
 #: src/features/income-sources/components/income-sources-columns.tsx:87
 #: src/features/income-sources/components/income-sources-table.tsx:138
-#: src/features/savings/components/savings-columns.tsx:84
+#: src/features/savings/components/savings-columns.tsx:91
 #: src/features/subscriptions/components/subscriptions-columns.tsx:111
 #: src/features/subscriptions/components/subscriptions-table.tsx:152
 #: src/features/todo/components/tasks-table.tsx:138
@@ -2413,7 +2413,7 @@ msgstr "Deleting…"
 #: src/features/dettes/components/dettes-multi-delete-dialog.tsx:106
 #: src/features/income-sources/components/data-table-row-actions.tsx:81
 #: src/features/income-sources/components/income-sources-delete-dialog.tsx:60
-#: src/features/savings/components/data-table-row-actions.tsx:66
+#: src/features/savings/components/data-table-row-actions.tsx:63
 #: src/features/savings/components/savings-delete-dialog.tsx:60
 #: src/features/subscriptions/components/data-table-row-actions.tsx:81
 #: src/features/subscriptions/components/subscriptions-delete-dialog.tsx:60
@@ -2601,6 +2601,10 @@ msgstr "Select all"
 msgid "Toutes les directions"
 msgstr "All directions"
 
+#: src/features/savings/data/data.ts:54
+msgid "Transfert"
+msgstr "Transfer"
+
 #: src/features/savings/data/labels.ts:19
 msgid "Transfert banque → espèces"
 msgstr "Transfer bank → cash"
@@ -2618,7 +2622,7 @@ msgid "Trop de tentatives. Réessayez plus tard."
 msgstr "Too many attempts. Try again later."
 
 #: src/features/savings/components/savings-action-dialog.tsx:188
-#: src/features/savings/components/savings-columns.tsx:69
+#: src/features/savings/components/savings-columns.tsx:76
 #: src/features/savings/components/savings-table.tsx:151
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:206
 #: src/features/subscriptions/components/subscriptions-columns.tsx:91

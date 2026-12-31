@@ -3,6 +3,10 @@ import { msg } from '@lingui/core/macro'
 
 export type SavingsSource = 'bank' | 'cash'
 
+// A transfer is neither an addition nor a withdrawal: the money only changes
+// place.
+export type SavingsHistoryKind = 'addition' | 'withdrawal' | 'transfer'
+
 // What a withdrawal was for: one of the user's manual charges, or money that
 // only moves between the bank and cash savings.
 export type WithdrawalReason =
@@ -35,7 +39,8 @@ export type SavingsHistoryEntry = {
   date: Date
   note?: string
   amount: number
-  kind: 'addition' | 'withdrawal'
+  kind: SavingsHistoryKind
+  // The account the money left, for a transfer.
   source: SavingsSource
   isSettled: boolean
 }
@@ -46,6 +51,7 @@ export const savingsMovementKinds: {
 }[] = [
   { label: msg`Ajout`, value: 'addition' },
   { label: msg`Retrait`, value: 'withdrawal' },
+  { label: msg`Transfert`, value: 'transfer' },
 ]
 
 export const savingsSources: { label: MessageDescriptor; value: string }[] = [
