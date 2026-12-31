@@ -11,6 +11,12 @@ export function getSavingsEntryLabel(
   switch (details.type) {
     case 'MANUAL':
       return details.label
+    case 'CHARGE':
+      return details.chargeName
+    case 'TRANSFER':
+      return details.to === 'bank'
+        ? t`Transfert espèces → banque`
+        : t`Transfert banque → espèces`
     case 'DEBT': {
       const { contactName } = details
       return t`Prêt à ${contactName}`
@@ -37,12 +43,14 @@ export function getSavingsEntryLabel(
   }
 }
 
-// Second, smaller line under the label: the user's own note, or the incomes
-// that made the savings of a month possible.
+// Second, smaller line under the label: the user's own note or
+// precision, or the incomes that made the savings of a month possible.
 export function getSavingsEntryNote({
   details,
   note,
 }: Pick<SavingsHistoryEntry, 'details' | 'note'>): string | undefined {
+  if (details.type === 'CHARGE' || details.type === 'TRANSFER')
+    return details.label
   if (details.type !== 'BUDGET') return note
   const incomeNames = details.incomeNames.join(' + ')
   return t`Grâce à : ${incomeNames}`

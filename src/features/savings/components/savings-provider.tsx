@@ -8,7 +8,7 @@ import {
   useDeleteSavingsEvent,
   useSettleSavingsEvent,
 } from '../api/savings-api'
-import { type SavingsHistoryEntry } from '../data/data'
+import { type SavingsHistoryEntry, type WithdrawalReason } from '../data/data'
 
 type SavingsDialogType = 'add' | 'delete'
 
@@ -16,9 +16,10 @@ type CreateManualMovementInput = {
   kind: 'addition' | 'withdrawal'
   source: 'bank' | 'cash'
   amount: number
-  label: string
+  label?: string
   date: Date
   isSettled: boolean
+  reason?: WithdrawalReason
 }
 
 type SavingsContextType = {
@@ -63,6 +64,7 @@ export function SavingsProvider({ children }: { children: React.ReactNode }) {
         label: movement.label,
         date: movement.date.toISOString().split('T')[0],
         isSettled: movement.isSettled,
+        reason: movement.reason,
       },
       {
         onSuccess: () => {

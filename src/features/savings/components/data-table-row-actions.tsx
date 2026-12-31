@@ -19,7 +19,11 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
   const { setOpen, setCurrentRow, settleMovement } = useSavings()
   const { t } = useLingui()
 
-  if (row.original.details.type !== 'MANUAL') return null
+  const { details, kind } = row.original
+  const isManual = ['MANUAL', 'CHARGE', 'TRANSFER'].includes(details.type)
+  // The arrival of a transfer belongs to the line it left from.
+  const isArrival = details.type === 'TRANSFER' && kind === 'addition'
+  if (!isManual || isArrival) return null
 
   function openDeleteDialog() {
     setCurrentRow(row.original)
@@ -41,7 +45,13 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
         {!row.original.isSettled && (
           <DropdownMenuItem onClick={() => settleMovement(row.original.id)}>
             <CheckCircle2 size={14} className='me-2' />
-            {row.original.kind === 'withdrawal' ? (
+            {details.type === 'TRANSFER' ? (
+              details.to === 'bank' ? (
+                <Trans>L&apos;argent est à la banque</Trans>
+              ) : (
+                <Trans>L&apos;argent est dans mes espèces</Trans>
+              )
+            ) : kind === 'withdrawal' ? (
               <Trans>Marquer comme payé</Trans>
             ) : (
               <Trans>Marquer comme déposé</Trans>

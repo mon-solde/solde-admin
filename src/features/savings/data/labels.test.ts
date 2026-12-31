@@ -27,4 +27,25 @@ describe('savings labels', () => {
     expect(getSavingsEntryNote({ details, note: 'Frigo' })).toBe('Frigo')
     expect(getSavingsEntryNote({ details })).toBeUndefined()
   })
+
+  it('names a withdrawal after its reason, with the precision below', () => {
+    const charge = {
+      type: 'CHARGE' as const,
+      recurringChargeId: 'c',
+      chargeName: 'Imprévus',
+      label: 'Casque',
+    }
+    const transfer = {
+      type: 'TRANSFER' as const,
+      from: 'cash' as const,
+      to: 'bank' as const,
+    }
+
+    expect(getSavingsEntryLabel(charge, 'fr')).toBe('Imprévus')
+    expect(getSavingsEntryNote({ details: charge })).toBe('Casque')
+    expect(getSavingsEntryLabel(transfer, 'fr')).toBe(
+      'Transfert espèces → banque'
+    )
+    expect(getSavingsEntryNote({ details: transfer })).toBeUndefined()
+  })
 })

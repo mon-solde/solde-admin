@@ -78,7 +78,7 @@ export function SavingsOverviewCards({ balances }: SavingsOverviewCardsProps) {
       <Card>
         <CardHeader className='pb-2'>
           <CardTitle className='flex items-center gap-1.5 text-sm font-medium text-muted-foreground'>
-            <Trans>En poche</Trans>
+            <Trans>Sur moi</Trans>
             <Tooltip>
               <TooltipTrigger>
                 <Info size={14} />

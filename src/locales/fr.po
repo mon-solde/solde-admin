@@ -116,6 +116,10 @@ msgstr "<0>{borrowerLabel}</0> va vous rembourser <1>{excess}</1> de plus que ce
 msgid "<0>{lenderLabel}</0> a prêté <1>{0}</1> à <2>{borrowerLabel}</2>"
 msgstr "<0>{lenderLabel}</0> a prêté <1>{0}</1> à <2>{borrowerLabel}</2>"
 
+#: src/features/savings/components/savings-action-dialog.tsx:76
+msgid "150 caractères maximum"
+msgstr "150 caractères maximum"
+
 #: src/components/layout/data/sidebar-data.ts:50
 #: src/features/todo/components/tasks-columns.tsx:28
 #: src/features/todo/components/tasks-table.tsx:142
@@ -123,6 +127,10 @@ msgstr "<0>{lenderLabel}</0> a prêté <1>{0}</1> à <2>{borrowerLabel}</2>"
 #: src/features/vehicles/detail/index.tsx:273
 msgid "À faire"
 msgstr "À faire"
+
+#: src/features/savings/components/savings-action-dialog.tsx:355
+msgid "À la banque"
+msgstr "À la banque"
 
 #: src/features/dettes/components/dettes-columns.tsx:83
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:331
@@ -175,8 +183,8 @@ msgstr "Afficher/masquer la barre latérale"
 msgid "Afficher/masquer les colonnes"
 msgstr "Afficher/masquer les colonnes"
 
-#: src/features/savings/components/savings-action-dialog.tsx:145
-#: src/features/savings/data/data.ts:27
+#: src/features/savings/components/savings-action-dialog.tsx:198
+#: src/features/savings/data/data.ts:47
 msgid "Ajout"
 msgstr "Ajout"
 
@@ -206,7 +214,7 @@ msgstr "Ajouter un contact"
 msgid "Ajouter un événement"
 msgstr "Ajouter un événement"
 
-#: src/features/savings/components/savings-action-dialog.tsx:116
+#: src/features/savings/components/savings-action-dialog.tsx:170
 #: src/features/savings/components/savings-primary-buttons.tsx:11
 msgid "Ajouter un mouvement"
 msgstr "Ajouter un mouvement"
@@ -312,11 +320,11 @@ msgid "Après dépenses et prix d'achat"
 msgstr "Après dépenses et prix d'achat"
 
 #: src/features/savings/components/savings-action-dialog.tsx:249
-msgid "Argent déjà dépensé"
-msgstr "Argent déjà dépensé"
+#~ msgid "Argent déjà dépensé"
+#~ msgstr "Argent déjà dépensé"
 
 #: src/components/payment-drawer.tsx:397
-#: src/features/savings/components/savings-action-dialog.tsx:251
+#: src/features/savings/components/savings-action-dialog.tsx:402
 #: src/features/vehicles/detail/components/declare-sold-dialog.tsx:397
 msgid "Argent déjà déposé"
 msgstr "Argent déjà déposé"
@@ -442,8 +450,8 @@ msgstr "Avril"
 
 #: src/components/payment-drawer.tsx:107
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:61
-#: src/features/savings/components/savings-action-dialog.tsx:172
-#: src/features/savings/data/data.ts:32
+#: src/features/savings/components/savings-action-dialog.tsx:318
+#: src/features/savings/data/data.ts:52
 #: src/features/vehicles/detail/components/declare-sold-dialog.tsx:335
 #: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:400
 msgid "Banque"
@@ -485,6 +493,10 @@ msgstr "Bienvenue !"
 msgid "C'est noté comme fait. Enregistrer la dépense ?"
 msgstr "C'est noté comme fait. Enregistrer la dépense ?"
 
+#: src/features/savings/components/savings-action-dialog.tsx:217
+msgid "C'est pour quoi ?"
+msgstr "C'est pour quoi ?"
+
 #: src/features/savings/components/savings-overview-cards.tsx:57
 msgid "Calculé à partir de tous les mouvements d'argent de l'application (prêts, remboursements, salaires, ventes de véhicules…), pas seulement de vos ajustements manuels."
 msgstr "Calculé à partir de tous les mouvements d'argent de l'application (prêts, remboursements, salaires, ventes de véhicules…), pas seulement de vos ajustements manuels."
@@ -505,6 +517,10 @@ msgstr "Cette opération ne peut pas être annulée."
 #: src/features/contacts/components/contacts-multi-delete-dialog.tsx:122
 msgid "Cette opération ne peut pas être annulée. Les contacts ayant des dettes ou dépenses associées seront masqués plutôt que supprimés pour garder l'historique lisible."
 msgstr "Cette opération ne peut pas être annulée. Les contacts ayant des dettes ou dépenses associées seront masqués plutôt que supprimés pour garder l'historique lisible."
+
+#: src/features/savings/components/savings-action-dialog.tsx:292
+msgid "Changer"
+msgstr "Changer"
 
 #: src/components/language-switch.tsx:50
 msgid "Changer de langue"
@@ -568,6 +584,10 @@ msgstr "Choisissez entre le sens de lecture gauche-à-droite ou droite-à-gauche
 msgid "Choisissez entre système, clair, ou sombre"
 msgstr "Choisissez entre système, clair, ou sombre"
 
+#: src/features/savings/components/savings-action-dialog.tsx:83
+msgid "Choisissez une réponse"
+msgstr "Choisissez une réponse"
+
 #: src/features/todo/components/task-label.tsx:45
 msgid "Chose à faire"
 msgstr "Chose à faire"
@@ -614,7 +634,7 @@ msgstr "Compacte"
 msgid "Complète"
 msgstr "Complète"
 
-#: src/features/savings/components/savings-action-dialog.tsx:162
+#: src/features/savings/components/savings-action-dialog.tsx:303
 #: src/features/savings/components/savings-columns.tsx:55
 #: src/features/savings/components/savings-table.tsx:166
 msgid "Compte"
@@ -736,10 +756,14 @@ msgstr "D'où vient cet argent ?"
 msgid "D'où vient l'argent ?"
 msgstr "D'où vient l'argent ?"
 
+#: src/features/savings/components/savings-action-dialog.tsx:357
+msgid "Dans mes espèces"
+msgstr "Dans mes espèces"
+
 #: src/components/payment-drawer.tsx:380
 #: src/features/dettes/components/dettes-columns.tsx:224
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:464
-#: src/features/savings/components/savings-action-dialog.tsx:211
+#: src/features/savings/components/savings-action-dialog.tsx:274
 #: src/features/savings/components/savings-columns.tsx:25
 #: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:257
 #: src/features/vehicles/detail/lib/export-investments.ts:87
@@ -763,9 +787,13 @@ msgstr "Date de vente"
 #~ msgid "Date du retrait"
 #~ msgstr "Date du retrait"
 
-#: src/features/savings/components/savings-action-dialog.tsx:66
+#: src/features/savings/components/savings-action-dialog.tsx:77
 msgid "Date requise"
 msgstr "Date requise"
+
+#: src/features/savings/components/savings-action-dialog.tsx:305
+msgid "De"
+msgstr "De"
 
 #: src/features/budget/data/data.ts:22
 msgid "Décembre"
@@ -787,7 +815,7 @@ msgstr "Décochez si vous avez encaissé l'argent mais pas encore déposé : la 
 #~ msgid "Décochez si vous avez mis l'argent de côté mais pas encore déposé : il n'est pas encore dans l'épargne."
 #~ msgstr "Décochez si vous avez mis l'argent de côté mais pas encore déposé : il n'est pas encore dans l'épargne."
 
-#: src/features/savings/components/savings-action-dialog.tsx:261
+#: src/features/savings/components/savings-action-dialog.tsx:404
 msgid "Décochez si vous avez reçu l'argent mais pas encore déposé : il n'est pas encore dans l'épargne."
 msgstr "Décochez si vous avez reçu l'argent mais pas encore déposé : il n'est pas encore dans l'épargne."
 
@@ -796,8 +824,8 @@ msgid "Décochez si vous avez reçu l'argent mais pas encore déposé : le verse
 msgstr "Décochez si vous avez reçu l'argent mais pas encore déposé : le versement ne comptera qu'une fois déposé."
 
 #: src/features/savings/components/savings-action-dialog.tsx:256
-msgid "Décochez si vous avez retiré l'argent mais pas encore payé : il reste sur vous."
-msgstr "Décochez si vous avez retiré l'argent mais pas encore payé : il reste sur vous."
+#~ msgid "Décochez si vous avez retiré l'argent mais pas encore payé : il reste sur vous."
+#~ msgstr "Décochez si vous avez retiré l'argent mais pas encore payé : il reste sur vous."
 
 #: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:435
 msgid "Décochez si vous avez retiré l'argent mais pas encore payé : la dépense ne comptera qu'une fois payée."
@@ -814,6 +842,10 @@ msgstr "Décroissant"
 #: src/features/vehicles/detail/components/declare-sold-dialog.tsx:419
 msgid "Déficit : "
 msgstr "Déficit : "
+
+#: src/features/savings/components/savings-action-dialog.tsx:353
+msgid "Déjà payé"
+msgstr "Déjà payé"
 
 #: src/features/vehicles/detail/lib/export-investments.ts:87
 msgid "Dépense"
@@ -981,8 +1013,8 @@ msgid "En cours"
 msgstr "En cours"
 
 #: src/features/savings/components/savings-overview-cards.tsx:81
-msgid "En poche"
-msgstr "En poche"
+#~ msgid "En poche"
+#~ msgstr "En poche"
 
 #: src/features/dettes/index.tsx:171
 msgid "En votre défaveur"
@@ -1005,6 +1037,11 @@ msgstr "Encastrée"
 msgid "Encore {0} pour couvrir les charges"
 msgstr "Encore {0} pour couvrir les charges"
 
+#: src/features/savings/components/savings-action-dialog.tsx:348
+#: src/features/savings/components/savings-columns.tsx:91
+msgid "Encore sur moi"
+msgstr "Encore sur moi"
+
 #: src/components/payment-drawer.tsx:435
 #: src/features/contacts/components/contacts-action-dialog.tsx:244
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:511
@@ -1026,7 +1063,7 @@ msgstr "Enregistrement…"
 #: src/features/contacts/components/contacts-action-dialog.tsx:244
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:513
 #: src/features/income-sources/components/income-sources-action-dialog.tsx:246
-#: src/features/savings/components/savings-action-dialog.tsx:281
+#: src/features/savings/components/savings-action-dialog.tsx:424
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:275
 #: src/features/todo/components/tasks-action-dialog.tsx:174
 #: src/features/vehicles/detail/components/edit-participants-dialog.tsx:190
@@ -1041,7 +1078,7 @@ msgstr "Enregistrer"
 msgid "Enregistrer un versement"
 msgstr "Enregistrer un versement"
 
-#: src/features/savings/components/savings-action-dialog.tsx:119
+#: src/features/savings/components/savings-action-dialog.tsx:173
 msgid "Enregistrez un ajout ou retrait sur votre épargne."
 msgstr "Enregistrez un ajout ou retrait sur votre épargne."
 
@@ -1066,7 +1103,7 @@ msgstr "Épargne"
 msgid "Épargne Banque"
 msgstr "Épargne Banque"
 
-#: src/features/savings/data/labels.ts:29
+#: src/features/savings/data/labels.ts:35
 msgid "Épargne de {month}"
 msgstr "Épargne de {month}"
 
@@ -1104,8 +1141,8 @@ msgstr "Erreur: {0}"
 #: src/components/payment-drawer.tsx:363
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:62
 #: src/features/dettes/components/dettes-mutate-drawer.tsx:425
-#: src/features/savings/components/savings-action-dialog.tsx:175
-#: src/features/savings/data/data.ts:33
+#: src/features/savings/components/savings-action-dialog.tsx:321
+#: src/features/savings/data/data.ts:53
 #: src/features/vehicles/detail/components/declare-sold-dialog.tsx:338
 #: src/features/vehicles/detail/components/declare-sold-dialog.tsx:365
 #: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:403
@@ -1172,12 +1209,20 @@ msgid "Événement supprimé."
 msgstr "Événement supprimé."
 
 #: src/features/savings/components/savings-action-dialog.tsx:232
-msgid "Ex : Aide maman, remboursement dette..."
-msgstr "Ex : Aide maman, remboursement dette..."
+#~ msgid "Ex : Aide maman, remboursement dette..."
+#~ msgstr "Ex : Aide maman, remboursement dette..."
+
+#: src/features/savings/components/savings-action-dialog.tsx:384
+msgid "Ex : casque"
+msgstr "Ex : casque"
 
 #: src/features/vehicles/detail/components/event-mutate-dialog.tsx:117
 msgid "Ex : Le vendeur a dit démarreur, finalement tout le moteur."
 msgstr "Ex : Le vendeur a dit démarreur, finalement tout le moteur."
+
+#: src/features/savings/components/savings-action-dialog.tsx:385
+msgid "Ex : prime, vente d'occasion..."
+msgstr "Ex : prime, vente d'occasion..."
 
 #: src/features/todo/components/tasks-action-dialog.tsx:161
 msgid "Ex : Radars de recul"
@@ -1271,7 +1316,7 @@ msgstr "Gérez les revenus que vous recevez chaque mois."
 msgid "Gérez vos véhicules et suivez leur rentabilité."
 msgstr "Gérez vos véhicules et suivez leur rentabilité."
 
-#: src/features/savings/data/labels.ts:48
+#: src/features/savings/data/labels.ts:56
 msgid "Grâce à : {incomeNames}"
 msgstr "Grâce à : {incomeNames}"
 
@@ -1370,6 +1415,14 @@ msgstr "Juin"
 #: src/features/dettes/components/dettes-remboursements-drawer.tsx:97
 msgid "L'argent de ce prêt n'a pas encore été remis : confirmez la remise avant d'enregistrer un remboursement."
 msgstr "L'argent de ce prêt n'a pas encore été remis : confirmez la remise avant d'enregistrer un remboursement."
+
+#: src/features/savings/components/data-table-row-actions.tsx:50
+msgid "L'argent est à la banque"
+msgstr "L'argent est à la banque"
+
+#: src/features/savings/components/data-table-row-actions.tsx:52
+msgid "L'argent est dans mes espèces"
+msgstr "L'argent est dans mes espèces"
 
 #: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:156
 msgid "l'argent est retiré de votre épargne mais pas encore payé. Ces montants ne sont pas comptés dans les totaux, et la vente ne peut pas être déclarée tant qu'ils ne sont pas réglés."
@@ -1489,14 +1542,14 @@ msgstr "Les deux"
 msgid "Les mois s'affichent jusqu'au mois prochain."
 msgstr "Les mois s'affichent jusqu'au mois prochain."
 
-#: src/features/savings/components/savings-action-dialog.tsx:227
+#: src/features/savings/components/savings-action-dialog.tsx:376
 #: src/features/savings/components/savings-columns.tsx:37
 #: src/features/todo/components/tasks-action-dialog.tsx:156
 #: src/features/vehicles/detail/components/expense-mutate-drawer.tsx:236
 msgid "Libellé"
 msgstr "Libellé"
 
-#: src/features/savings/components/savings-action-dialog.tsx:65
+#: src/features/savings/components/savings-action-dialog.tsx:87
 msgid "Libellé requis"
 msgstr "Libellé requis"
 
@@ -1517,11 +1570,11 @@ msgstr "Manuel"
 msgid "Marquer cette dette comme réglée ?"
 msgstr "Marquer cette dette comme réglée ?"
 
-#: src/features/savings/components/data-table-row-actions.tsx:47
+#: src/features/savings/components/data-table-row-actions.tsx:57
 msgid "Marquer comme déposé"
 msgstr "Marquer comme déposé"
 
-#: src/features/savings/components/data-table-row-actions.tsx:45
+#: src/features/savings/components/data-table-row-actions.tsx:55
 #: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:259
 msgid "Marquer comme payé"
 msgstr "Marquer comme payé"
@@ -1668,7 +1721,7 @@ msgstr "Mois non disponible"
 #~ msgstr "Mois non initialisé"
 
 #: src/features/income-sources/components/income-sources-action-dialog.tsx:178
-#: src/features/savings/components/savings-action-dialog.tsx:191
+#: src/features/savings/components/savings-action-dialog.tsx:254
 #: src/features/savings/components/savings-columns.tsx:100
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:185
 msgid "Montant"
@@ -1704,7 +1757,7 @@ msgstr "Montant reçu"
 msgid "Montant reçu en banque"
 msgstr "Montant reçu en banque"
 
-#: src/features/savings/components/savings-action-dialog.tsx:64
+#: src/features/savings/components/savings-action-dialog.tsx:75
 msgid "Montant requis"
 msgstr "Montant requis"
 
@@ -1716,15 +1769,15 @@ msgstr "Montant supérieur au reste à régler"
 msgid "Mot de passe"
 msgstr "Mot de passe"
 
-#: src/features/savings/components/savings-provider.tsx:69
+#: src/features/savings/components/savings-provider.tsx:71
 msgid "Mouvement enregistré"
 msgstr "Mouvement enregistré"
 
-#: src/features/savings/components/savings-provider.tsx:78
+#: src/features/savings/components/savings-provider.tsx:80
 msgid "Mouvement mis à jour"
 msgstr "Mouvement mis à jour"
 
-#: src/features/savings/components/savings-provider.tsx:85
+#: src/features/savings/components/savings-provider.tsx:87
 msgid "Mouvement supprimé"
 msgstr "Mouvement supprimé"
 
@@ -1829,6 +1882,10 @@ msgstr "Où avez-vous reçu cet argent ?"
 msgid "Où est allé l'argent ?"
 msgstr "Où est allé l'argent ?"
 
+#: src/features/savings/components/savings-action-dialog.tsx:337
+msgid "Où est l'argent maintenant ?"
+msgstr "Où est l'argent maintenant ?"
+
 #: src/components/payment-drawer.tsx:306
 msgid "Où va cet argent ?"
 msgstr "Où va cet argent ?"
@@ -1858,7 +1915,7 @@ msgstr "Oups ! Une erreur est survenue {0}"
 #: src/features/contacts/components/data-table-row-actions.tsx:33
 #: src/features/dettes/components/data-table-row-actions.tsx:43
 #: src/features/income-sources/components/data-table-row-actions.tsx:53
-#: src/features/savings/components/data-table-row-actions.tsx:37
+#: src/features/savings/components/data-table-row-actions.tsx:41
 #: src/features/subscriptions/components/data-table-row-actions.tsx:53
 #: src/features/todo/components/data-table-row-actions.tsx:33
 #: src/features/vehicles/components/data-table-row-actions.tsx:33
@@ -1935,7 +1992,6 @@ msgstr "Pas encore"
 msgid "Pas encore déposé"
 msgstr "Pas encore déposé"
 
-#: src/features/savings/components/savings-columns.tsx:91
 #: src/features/vehicles/detail/components/vehicle-expenses-section.tsx:237
 msgid "Pas encore payé"
 msgstr "Pas encore payé"
@@ -1965,6 +2021,10 @@ msgstr "pour {0}"
 msgid "Pour le compte de"
 msgstr "Pour le compte de"
 
+#: src/features/savings/components/savings-action-dialog.tsx:374
+msgid "Précision (optionnel)"
+msgstr "Précision (optionnel)"
+
 #: src/features/contacts/components/contacts-action-dialog.tsx:200
 msgid "Prénom"
 msgstr "Prénom"
@@ -1977,9 +2037,17 @@ msgstr "Prénom ou nom..."
 msgid "Prêt"
 msgstr "Prêt"
 
-#: src/features/savings/data/labels.ts:16
+#: src/features/savings/data/labels.ts:22
 msgid "Prêt à {contactName}"
 msgstr "Prêt à {contactName}"
+
+#: src/features/savings/components/savings-action-dialog.tsx:307
+msgid "Pris dans"
+msgstr "Pris dans"
+
+#: src/features/savings/components/savings-action-dialog.tsx:286
+msgid "Pris dans votre épargne en banque."
+msgstr "Pris dans votre épargne en banque."
 
 #: src/features/vehicles/components/vehicles-action-dialog.tsx:202
 msgid "Prix d'achat"
@@ -2064,7 +2132,7 @@ msgstr "Réinitialiser tous les paramètres par défaut"
 msgid "Remboursé"
 msgstr "Remboursé"
 
-#: src/features/savings/data/labels.ts:22
+#: src/features/savings/data/labels.ts:28
 msgid "Remboursement de {contactName}"
 msgstr "Remboursement de {contactName}"
 
@@ -2113,7 +2181,7 @@ msgstr "Répartition entre participants"
 #: src/features/budget/components/budget-receive-income-dialog.tsx:59
 #: src/features/income-sources/components/income-sources-action-dialog.tsx:58
 #: src/features/income-sources/components/income-sources-action-dialog.tsx:61
-#: src/features/savings/components/savings-action-dialog.tsx:64
+#: src/features/savings/components/savings-action-dialog.tsx:75
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:60
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:64
 #: src/features/vehicles/components/vehicles-action-dialog.tsx:56
@@ -2163,8 +2231,8 @@ msgstr "Retour à l'accueil"
 msgid "Retour à la liste"
 msgstr "Retour à la liste"
 
-#: src/features/savings/components/savings-action-dialog.tsx:148
-#: src/features/savings/data/data.ts:28
+#: src/features/savings/components/savings-action-dialog.tsx:201
+#: src/features/savings/data/data.ts:48
 msgid "Retrait"
 msgstr "Retrait"
 
@@ -2182,7 +2250,7 @@ msgstr "Revenus mensuels"
 msgid "Revenus reçus"
 msgstr "Revenus reçus"
 
-#: src/features/savings/data/labels.ts:21
+#: src/features/savings/data/labels.ts:27
 msgid "Reversement de {contactName} — {vehicleName}"
 msgstr "Reversement de {contactName} — {vehicleName}"
 
@@ -2345,7 +2413,7 @@ msgstr "Suppression…"
 #: src/features/dettes/components/dettes-multi-delete-dialog.tsx:106
 #: src/features/income-sources/components/data-table-row-actions.tsx:81
 #: src/features/income-sources/components/income-sources-delete-dialog.tsx:60
-#: src/features/savings/components/data-table-row-actions.tsx:56
+#: src/features/savings/components/data-table-row-actions.tsx:66
 #: src/features/savings/components/savings-delete-dialog.tsx:60
 #: src/features/subscriptions/components/data-table-row-actions.tsx:81
 #: src/features/subscriptions/components/subscriptions-delete-dialog.tsx:60
@@ -2436,6 +2504,10 @@ msgstr "Supprimer les contacts sélectionnés"
 #: src/features/dettes/components/data-table-bulk-actions.tsx:121
 msgid "Supprimer les dettes sélectionnées"
 msgstr "Supprimer les dettes sélectionnées"
+
+#: src/features/savings/components/savings-overview-cards.tsx:81
+msgid "Sur moi"
+msgstr "Sur moi"
 
 #: src/components/command-menu.tsx:98
 #: src/components/config-drawer.tsx:187
@@ -2529,11 +2601,23 @@ msgstr "Tout sélectionner"
 msgid "Toutes les directions"
 msgstr "Toutes les directions"
 
+#: src/features/savings/data/labels.ts:19
+msgid "Transfert banque → espèces"
+msgstr "Transfert banque → espèces"
+
+#: src/features/savings/components/withdrawal-reason-choice.tsx:31
+msgid "Transfert banque ↔ espèces"
+msgstr "Transfert banque ↔ espèces"
+
+#: src/features/savings/data/labels.ts:18
+msgid "Transfert espèces → banque"
+msgstr "Transfert espèces → banque"
+
 #: src/features/auth/sign-in/components/user-auth-form.tsx:107
 msgid "Trop de tentatives. Réessayez plus tard."
 msgstr "Trop de tentatives. Réessayez plus tard."
 
-#: src/features/savings/components/savings-action-dialog.tsx:135
+#: src/features/savings/components/savings-action-dialog.tsx:188
 #: src/features/savings/components/savings-columns.tsx:69
 #: src/features/savings/components/savings-table.tsx:151
 #: src/features/subscriptions/components/subscriptions-action-dialog.tsx:206
@@ -2553,6 +2637,14 @@ msgstr "Un contact \"{fullName}\" existe déjà (masqué)"
 #: src/features/contacts/components/contact-duplicate-dialog.tsx:50
 msgid "Un contact nommé \"{fullName}\" existe déjà dans votre liste. Si c'est une personne différente, vous pouvez créer un nouveau contact quand même."
 msgstr "Un contact nommé \"{fullName}\" existe déjà dans votre liste. Si c'est une personne différente, vous pouvez créer un nouveau contact quand même."
+
+#: src/features/savings/components/savings-action-dialog.tsx:227
+msgid "Un nouvel abonnement ? Ajoutez-le plutôt dans <0>vos charges</0>."
+msgstr "Un nouvel abonnement ? Ajoutez-le plutôt dans <0>vos charges</0>."
+
+#: src/features/savings/components/savings-action-dialog.tsx:235
+msgid "Une dépense pour la voiture ? Notez-la sur <0>la page de la voiture</0>."
+msgstr "Une dépense pour la voiture ? Notez-la sur <0>la page de la voiture</0>."
 
 #: src/lib/handle-server-error.ts:6
 msgid "Une erreur est survenue !"
@@ -2611,7 +2703,7 @@ msgstr "Vendu"
 msgid "Vendu le {0}"
 msgstr "Vendu le {0}"
 
-#: src/features/savings/data/labels.ts:35
+#: src/features/savings/data/labels.ts:41
 msgid "Vente de {vehicleName}"
 msgstr "Vente de {vehicleName}"
 

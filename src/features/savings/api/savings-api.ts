@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/lib/api-client'
+import { type WithdrawalReason } from '../data/data'
 
 const SAVINGS_KEY = ['savings'] as const
 
@@ -9,10 +10,26 @@ const SAVINGS_KEY = ['savings'] as const
 // page size and the value actually sent to the backend can never disagree.
 export const DEFAULT_PAGE_SIZE = 10
 
+const savingsSourceSchema = z
+  .enum(['BANK', 'CASH'])
+  .transform((v) => v.toLowerCase() as 'bank' | 'cash')
+
 // What an entry is about, as raw data — the label shown to the user is
 // composed (and translated) client-side, see data/labels.ts.
 const savingsEntryDetailsSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('MANUAL'), label: z.string() }),
+  z.object({
+    type: z.literal('CHARGE'),
+    recurringChargeId: z.string(),
+    chargeName: z.string(),
+    label: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal('TRANSFER'),
+    from: savingsSourceSchema,
+    to: savingsSourceSchema,
+    label: z.string().optional(),
+  }),
   z.object({ type: z.literal('DEBT'), contactName: z.string() }),
   z.object({
     type: z.literal('REPAYMENT'),
@@ -38,9 +55,7 @@ const savingsHistoryItemSchema = z.object({
   kind: z
     .enum(['ADDITION', 'WITHDRAWAL'])
     .transform((v) => v.toLowerCase() as 'addition' | 'withdrawal'),
-  source: z
-    .enum(['BANK', 'CASH'])
-    .transform((v) => v.toLowerCase() as 'bank' | 'cash'),
+  source: savingsSourceSchema,
   amount: z.number(),
   details: savingsEntryDetailsSchema,
   note: z.string().optional(),
@@ -95,9 +110,10 @@ type CreateSavingsEventPayload = {
   kind: 'ADDITION' | 'WITHDRAWAL'
   source: 'BANK' | 'CASH'
   amount: number
-  label: string
+  label?: string
   date: string
   isSettled: boolean
+  reason?: WithdrawalReason
 }
 
 async function createSavingsEvent(

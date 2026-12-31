@@ -1,8 +1,28 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 
+export type SavingsSource = 'bank' | 'cash'
+
+// What a withdrawal was for: one of the user's manual charges, or money that
+// only moves between the bank and cash savings.
+export type WithdrawalReason =
+  | { type: 'CHARGE'; recurringChargeId: string }
+  | { type: 'TRANSFER' }
+
 export type SavingsEntryDetails =
   | { type: 'MANUAL'; label: string }
+  | {
+      type: 'CHARGE'
+      recurringChargeId: string
+      chargeName: string
+      label?: string
+    }
+  | {
+      type: 'TRANSFER'
+      from: SavingsSource
+      to: SavingsSource
+      label?: string
+    }
   | { type: 'DEBT'; contactName: string }
   | { type: 'REPAYMENT'; contactName: string; vehicleName?: string }
   | { type: 'BUDGET'; year: number; month: number; incomeNames: string[] }
@@ -16,7 +36,7 @@ export type SavingsHistoryEntry = {
   note?: string
   amount: number
   kind: 'addition' | 'withdrawal'
-  source: 'bank' | 'cash'
+  source: SavingsSource
   isSettled: boolean
 }
 
@@ -35,4 +55,13 @@ export const savingsSources: { label: MessageDescriptor; value: string }[] = [
 
 export function getTodayAsInputValue(): string {
   return new Date().toISOString().split('T')[0]
+}
+
+// The answer that isn't a charge id, in the list of possible reasons.
+export const TRANSFER = 'TRANSFER'
+
+export function toWithdrawalReason(choice: string): WithdrawalReason {
+  return choice === TRANSFER
+    ? { type: 'TRANSFER' }
+    : { type: 'CHARGE', recurringChargeId: choice }
 }
