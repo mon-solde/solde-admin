@@ -11,56 +11,48 @@ import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { useGetMonthlyBudget } from './api/budget-api'
-import { BudgetChargesCard } from './components/budget-charges-card'
+import { BudgetChargesSection } from './components/budget-charges-section'
 import { BudgetDialogs } from './components/budget-dialogs'
+import { BudgetIncomesSection } from './components/budget-incomes-section'
 import { BudgetMonthNavigator } from './components/budget-month-navigator'
 import { BudgetOverviewCards } from './components/budget-overview-cards'
 import { BudgetProvider, useBudget } from './components/budget-provider'
-import { BudgetSavingsCard } from './components/budget-savings-card'
-import { type MonthlyBudget } from './data/schema'
+import { type MonthlyBudget, type MonthlyIncome } from './data/schema'
 import { useBudgetState } from './hooks/use-budget-state'
 
 const route = getRouteApi('/_authenticated/budget/detail')
 
 type BudgetMonthContentProps = {
   budget: MonthlyBudget
-  month: number
-  year: number
 }
 
-function BudgetMonthContent({ budget, month, year }: BudgetMonthContentProps) {
-  const { setOpen } = useBudget()
-  const {
-    recurringCharges,
-    addSavingsWithdrawal,
-    depositSavingsWithdrawal,
-    totalCharges,
-    availableAfterDeductions,
-    availableForSavings,
-    totalSaved,
-    remainingToSave,
-  } = useBudgetState(budget)
+function BudgetMonthContent({ budget }: BudgetMonthContentProps) {
+  const { setOpen, setCurrentIncome } = useBudget()
+  const { recurringCharges, incomes, totalCharges, missingAmount } =
+    useBudgetState(budget)
+
+  function openReceiveIncomeDialog(income: MonthlyIncome) {
+    setCurrentIncome(income)
+    setOpen('receiveIncome')
+  }
 
   return (
     <div className='flex flex-col gap-6'>
       <BudgetOverviewCards
-        receivedSalary={budget.receivedSalary}
+        receivedAmount={budget.receivedAmount}
         recurringCharges={recurringCharges}
         totalCharges={totalCharges}
-        availableAfterDeductions={availableAfterDeductions}
-        onEditSalaryClick={() => setOpen('editSalary')}
+        savedAmount={budget.savedAmount}
+        missingAmount={missingAmount}
       />
-      <BudgetChargesCard entries={recurringCharges} />
-      <BudgetSavingsCard
-        availableForSavings={availableForSavings}
-        totalSaved={totalSaved}
-        remainingToSave={remainingToSave}
-        savingsWithdrawals={budget.savingsWithdrawals}
-        month={month}
-        year={year}
-        onAddWithdrawal={addSavingsWithdrawal}
-        onDepositWithdrawal={depositSavingsWithdrawal}
-      />
+      <div className='grid gap-8 lg:grid-cols-3 lg:gap-12'>
+        <BudgetIncomesSection
+          className='lg:col-span-2'
+          entries={incomes}
+          onReceiveClick={openReceiveIncomeDialog}
+        />
+        <BudgetChargesSection entries={recurringCharges} />
+      </div>
     </div>
   )
 }
@@ -68,7 +60,6 @@ function BudgetMonthContent({ budget, month, year }: BudgetMonthContentProps) {
 function BudgetContent() {
   const search = route.useSearch()
   const navigate = route.useNavigate()
-  const { setOpen } = useBudget()
 
   const year = search.year ?? new Date().getFullYear()
   const month = search.month ?? new Date().getMonth() + 1
@@ -97,48 +88,43 @@ function BudgetContent() {
       <Main className='flex flex-1 flex-col gap-6 sm:gap-8'>
         <div className='flex flex-wrap items-center justify-between gap-4'>
           <BudgetMonthNavigator year={year} month={month} navigate={navigate} />
-          {!isLoading && !budget && (
-            <Button onClick={() => setOpen('initMonth')}>
-              <Trans>Initialiser ce mois</Trans>
-            </Button>
-          )}
         </div>
 
         {isLoading ? (
           <div className='flex flex-col gap-6'>
-            <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
+            <div className='grid gap-4 sm:grid-cols-3'>
               {Array.from({ length: 3 }).map((_, i) => (
-                <Skeleton key={i} className='h-28 rounded-xl' />
+                <Skeleton
+                  key={i}
+                  className='h-28 rounded-xl max-sm:h-40 max-sm:not-first:hidden'
+                />
               ))}
             </div>
-            <Skeleton className='h-48 rounded-xl' />
-            <Skeleton className='h-36 rounded-xl' />
+            <div className='grid gap-8 lg:grid-cols-3 lg:gap-12'>
+              <Skeleton className='h-48 rounded-xl lg:col-span-2' />
+              <Skeleton className='h-48 rounded-xl' />
+            </div>
           </div>
         ) : budget ? (
           <BudgetMonthContent
-            key={budget.id}
+            key={`${budget.year}-${budget.month}`}
             budget={budget}
-            month={month}
-            year={year}
           />
         ) : (
           <div className='flex flex-1 flex-col items-center justify-center gap-2 text-center text-muted-foreground'>
             <p className='text-lg font-medium'>
-              <Trans>Mois non initialisé</Trans>
+              <Trans>Mois non disponible</Trans>
             </p>
             <p className='text-sm'>
-              <Trans>Cliquez sur "Initialiser ce mois" pour commencer.</Trans>
+              <Trans>
+                Les mois s&apos;affichent jusqu&apos;au mois prochain.
+              </Trans>
             </p>
           </div>
         )}
       </Main>
 
-      <BudgetDialogs
-        year={year}
-        month={month}
-        budgetId={budget?.id}
-        currentSalary={budget?.receivedSalary ?? 0}
-      />
+      <BudgetDialogs year={year} month={month} />
     </>
   )
 }

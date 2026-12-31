@@ -257,7 +257,7 @@ export function SubscriptionsTable({
                   colSpan={columns.length}
                   className='h-24 text-center'
                 >
-                  <Trans>Aucune charge récurrente trouvée.</Trans>
+                  <Trans>Aucune charge mensuelle trouvée.</Trans>
                 </TableCell>
               </TableRow>
             )}

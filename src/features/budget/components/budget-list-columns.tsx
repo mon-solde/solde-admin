@@ -3,9 +3,8 @@ import { type ColumnDef } from '@tanstack/react-table'
 import { type I18n } from '@lingui/core'
 import { t } from '@lingui/core/macro'
 import { centsToEuros, formatEuros } from '@/lib/money'
-import { cn } from '@/lib/utils'
 import { DataTableColumnHeader } from '@/components/data-table'
-import { MONTH_MESSAGES, computeAvailableForSavings } from '../data/data'
+import { MONTH_MESSAGES } from '../data/data'
 import { type MonthlyBudget } from '../data/schema'
 import { DataTableRowActions } from './budget-list-data-table-row-actions'
 
@@ -32,34 +31,27 @@ export function getBudgetListColumns(i18n: I18n): ColumnDef<MonthlyBudget>[] {
       enableHiding: false,
     },
     {
-      accessorKey: 'receivedSalary',
+      accessorKey: 'receivedAmount',
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t`Salaire reçu`} />
+        <DataTableColumnHeader column={column} title={t`Revenus reçus`} />
       ),
       cell: ({ row }) => (
         <span>
-          {formatEuros(centsToEuros(row.original.receivedSalary), i18n.locale)}
+          {formatEuros(centsToEuros(row.original.receivedAmount), i18n.locale)}
         </span>
       ),
     },
     {
-      id: 'disponible',
+      accessorKey: 'savedAmount',
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t`Dispo épargne`} />
+        <DataTableColumnHeader column={column} title={t`Mis en épargne`} />
       ),
-      accessorFn: (row) => computeAvailableForSavings(row),
-      cell: ({ row }) => {
-        const available = computeAvailableForSavings(row.original)
-        return (
-          <span
-            className={cn(available >= 0 ? 'text-green-600' : 'text-red-600')}
-          >
-            {formatEuros(centsToEuros(available), i18n.locale)}
-          </span>
-        )
-      },
-      // Computed from receivedSalary minus recurringCharges/savingsWithdrawals
-      // sums — not a Prisma column, so the backend can't sort on it.
+      cell: ({ row }) => (
+        <span className='text-green-600'>
+          {formatEuros(centsToEuros(row.original.savedAmount), i18n.locale)}
+        </span>
+      ),
+      // The backend only sorts by month and received amount.
       enableSorting: false,
     },
     {

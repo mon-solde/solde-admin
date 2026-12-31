@@ -1,24 +1,21 @@
 import { useNavigate } from '@tanstack/react-router'
 import { type Row } from '@tanstack/react-table'
 import { Trans } from '@lingui/react/macro'
-import { Eye, MoreHorizontal, Trash2 } from 'lucide-react'
+import { Eye, MoreHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { type MonthlyBudget } from '../data/schema'
-import { useBudgetList } from './budget-list-provider'
 
 type DataTableRowActionsProps = {
   row: Row<MonthlyBudget>
 }
 
 export function DataTableRowActions({ row }: DataTableRowActionsProps) {
-  const { setOpen, setCurrentRow } = useBudgetList()
   const navigate = useNavigate()
 
   function openDetail() {
@@ -26,11 +23,6 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
       to: '/budget/detail',
       search: { year: row.original.year, month: row.original.month },
     })
-  }
-
-  function openDeleteDialog() {
-    setCurrentRow(row.original)
-    setOpen('delete')
   }
 
   return (
@@ -50,14 +42,6 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
         <DropdownMenuItem onClick={openDetail}>
           <Eye size={14} className='me-2' />
           <Trans>Voir le détail</Trans>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-          className='text-destructive focus:text-destructive'
-          onClick={openDeleteDialog}
-        >
-          <Trash2 size={14} className='me-2' />
-          <Trans>Supprimer</Trans>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

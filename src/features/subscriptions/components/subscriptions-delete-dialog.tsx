@@ -36,7 +36,7 @@ export function SubscriptionsDeleteDialog({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            <Trans>Supprimer la charge récurrente</Trans>
+            <Trans>Supprimer la charge mensuelle</Trans>
           </AlertDialogTitle>
           <AlertDialogDescription>
             <Trans>

@@ -13,21 +13,24 @@ type SearchProps = {
 export function Search({ className = '', placeholder }: SearchProps) {
   const { setOpen } = useSearch()
   const { t } = useLingui()
+  // Only the icon on a phone: the header has no room for the label.
   return (
     <Button
       variant='outline'
       className={cn(
-        'group relative h-8 w-full flex-1 justify-start rounded-md bg-muted/25 text-sm font-normal text-muted-foreground shadow-none hover:bg-accent sm:w-40 sm:pe-12 md:flex-none lg:w-52 xl:w-64',
+        'group relative h-8 w-full flex-1 justify-start rounded-md bg-muted/25 text-sm font-normal text-muted-foreground shadow-none hover:bg-accent max-sm:size-9 max-sm:flex-none max-sm:justify-center max-sm:p-0 sm:w-40 sm:pe-12 md:flex-none lg:w-52 xl:w-64',
         className
       )}
       onClick={() => setOpen(true)}
     >
       <SearchIcon
         aria-hidden='true'
-        className='absolute start-1.5 top-1/2 -translate-y-1/2'
+        className='sm:absolute sm:start-1.5 sm:top-1/2 sm:-translate-y-1/2'
         size={16}
       />
-      <span className='ms-4'>{placeholder ?? t`Rechercher`}</span>
+      <span className='ms-4 max-sm:sr-only'>
+        {placeholder ?? t`Rechercher`}
+      </span>
       <kbd className='pointer-events-none absolute end-[0.3rem] top-[0.3rem] hidden h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 select-none group-hover:bg-accent sm:flex'>
         <span className='text-xs'>⌘</span>K
       </kbd>

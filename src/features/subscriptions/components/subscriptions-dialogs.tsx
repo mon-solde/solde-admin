@@ -1,6 +1,7 @@
 import { SubscriptionsActionDialog } from './subscriptions-action-dialog'
 import { SubscriptionsDeleteDialog } from './subscriptions-delete-dialog'
 import { useSubscriptions } from './subscriptions-provider'
+import { SubscriptionsStatusDialog } from './subscriptions-status-dialog'
 
 export function SubscriptionsDialogs() {
   const { open, setOpen, currentRow, setCurrentRow } = useSubscriptions()
@@ -27,6 +28,15 @@ export function SubscriptionsDialogs() {
           currentRow={currentRow}
           open={open === 'edit'}
           onOpenChange={() => closeDialog('edit')}
+        />
+      )}
+
+      {currentRow && (
+        <SubscriptionsStatusDialog
+          key={`subscription-status-${currentRow.id}`}
+          open={open === 'status'}
+          onOpenChange={() => closeDialog('status')}
+          currentRow={currentRow}
         />
       )}
 

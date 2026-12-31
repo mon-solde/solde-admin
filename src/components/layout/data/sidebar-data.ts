@@ -7,6 +7,7 @@ import {
   Car,
   Handshake,
   ListTodo,
+  Banknote,
 } from 'lucide-react'
 import { type SidebarData } from '../types'
 
@@ -16,12 +17,17 @@ export const sidebarData: SidebarData = {
       title: msg`Général`,
       items: [
         {
-          title: msg`Budget mensuel`,
+          title: msg`Suivi mensuel`,
           url: '/budget',
           icon: Wallet,
         },
         {
-          title: msg`Charges récurrentes`,
+          title: msg`Revenus mensuels`,
+          url: '/income-sources',
+          icon: Banknote,
+        },
+        {
+          title: msg`Charges mensuelles`,
           url: '/subscriptions',
           icon: Repeat,
         },

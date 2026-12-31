@@ -6,7 +6,6 @@ import {
   Trash2,
   PlayCircle,
   PauseCircle,
-  Loader2,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -16,10 +15,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import {
-  useActivateRecurringCharge,
-  useDeactivateRecurringCharge,
-} from '../api/subscriptions-api'
 import { type Subscription } from '../data/schema'
 import { useSubscriptions } from './subscriptions-provider'
 
@@ -29,13 +24,7 @@ type DataTableRowActionsProps = {
 
 export function DataTableRowActions({ row }: DataTableRowActionsProps) {
   const { setOpen, setCurrentRow } = useSubscriptions()
-  const { mutate: activate, isPending: isActivating } =
-    useActivateRecurringCharge()
-  const { mutate: deactivate, isPending: isDeactivating } =
-    useDeactivateRecurringCharge()
-
   const charge = row.original
-  const isToggling = isActivating || isDeactivating
 
   function openEditDialog() {
     setCurrentRow(charge)
@@ -47,12 +36,9 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
     setOpen('delete')
   }
 
-  function toggleStatus() {
-    if (charge.isActive) {
-      deactivate(charge.id)
-    } else {
-      activate(charge.id)
-    }
+  function openStatusDialog() {
+    setCurrentRow(charge)
+    setOpen('status')
   }
 
   return (
@@ -69,17 +55,8 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
-        <DropdownMenuItem onClick={toggleStatus} disabled={isToggling}>
-          {isToggling ? (
-            <>
-              <Loader2 size={14} className='me-2 animate-spin' />
-              {charge.isActive ? (
-                <Trans>Désactivation...</Trans>
-              ) : (
-                <Trans>Activation...</Trans>
-              )}
-            </>
-          ) : charge.isActive ? (
+        <DropdownMenuItem onClick={openStatusDialog}>
+          {charge.isActive ? (
             <>
               <PauseCircle size={14} className='me-2' />
               <Trans>Désactiver</Trans>

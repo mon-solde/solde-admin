@@ -93,10 +93,10 @@ export function Subscriptions() {
         <div className='flex flex-wrap items-end justify-between gap-2'>
           <div>
             <h2 className='text-2xl font-bold tracking-tight'>
-              <Trans>Charges récurrentes</Trans>
+              <Trans>Charges mensuelles</Trans>
             </h2>
             <p className='text-muted-foreground'>
-              <Trans>Gérez vos charges récurrentes mensuelles.</Trans>
+              <Trans>Gérez les charges qui reviennent chaque mois.</Trans>
             </p>
           </div>
           <SubscriptionsPrimaryButtons />

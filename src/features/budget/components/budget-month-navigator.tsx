@@ -30,14 +30,24 @@ export function BudgetMonthNavigator({
   }
 
   return (
-    <div className='flex items-center gap-3'>
-      <Button variant='outline' size='icon' onClick={goToPreviousMonth}>
+    <div className='flex items-center gap-3 max-sm:w-full max-sm:justify-between'>
+      <Button
+        variant='outline'
+        size='icon'
+        className='max-lg:size-11'
+        onClick={goToPreviousMonth}
+      >
         <ChevronLeft size={16} />
       </Button>
       <span className='min-w-40 text-center text-lg font-semibold'>
         {i18n._(MONTH_MESSAGES[month - 1])} {year}
       </span>
-      <Button variant='outline' size='icon' onClick={goToNextMonth}>
+      <Button
+        variant='outline'
+        size='icon'
+        className='max-lg:size-11'
+        onClick={goToNextMonth}
+      >
         <ChevronRight size={16} />
       </Button>
     </div>
