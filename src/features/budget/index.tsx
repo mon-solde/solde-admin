@@ -17,6 +17,7 @@ import { BudgetIncomesSection } from './components/budget-incomes-section'
 import { BudgetMonthNavigator } from './components/budget-month-navigator'
 import { BudgetOverviewCards } from './components/budget-overview-cards'
 import { BudgetProvider, useBudget } from './components/budget-provider'
+import { BudgetTakenBackSection } from './components/budget-taken-back-section'
 import { type MonthlyBudget, type MonthlyIncome } from './data/schema'
 import { useBudgetState } from './hooks/use-budget-state'
 
@@ -43,14 +44,21 @@ function BudgetMonthContent({ budget }: BudgetMonthContentProps) {
         recurringCharges={recurringCharges}
         totalCharges={totalCharges}
         savedAmount={budget.savedAmount}
+        takenBackAmount={budget.takenBackAmount}
+        netSavedAmount={budget.netSavedAmount}
         missingAmount={missingAmount}
       />
       <div className='grid gap-8 lg:grid-cols-3 lg:gap-12'>
-        <BudgetIncomesSection
-          className='lg:col-span-2'
-          entries={incomes}
-          onReceiveClick={openReceiveIncomeDialog}
-        />
+        <div className='flex min-w-0 flex-col gap-8 lg:col-span-2'>
+          <BudgetTakenBackSection
+            entries={budget.takenBack}
+            totalAmount={budget.takenBackAmount ?? 0}
+          />
+          <BudgetIncomesSection
+            entries={incomes}
+            onReceiveClick={openReceiveIncomeDialog}
+          />
+        </div>
         <BudgetChargesSection entries={recurringCharges} />
       </div>
     </div>

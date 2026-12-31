@@ -60,6 +60,7 @@ async function openApp(
     month,
     receivedAmount: 0,
     savedAmount: 0,
+    takenBack: [],
     recurringCharges: [],
     incomes,
   })

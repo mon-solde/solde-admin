@@ -16,6 +16,9 @@ type BudgetOverviewCardsProps = {
   recurringCharges: MonthlyRecurringCharge[]
   totalCharges: number
   savedAmount: number
+  takenBackAmount?: number
+  // Absent until the month is over.
+  netSavedAmount?: number
   missingAmount: number
 }
 
@@ -24,6 +27,8 @@ export function BudgetOverviewCards({
   recurringCharges,
   totalCharges,
   savedAmount,
+  takenBackAmount,
+  netSavedAmount,
   missingAmount,
 }: BudgetOverviewCardsProps) {
   const { i18n } = useLingui()
@@ -31,6 +36,15 @@ export function BudgetOverviewCards({
     (c) => c.type === 'AUTOMATIC'
   ).length
   const manualCount = recurringCharges.filter((c) => c.type === 'MANUAL').length
+  const isOver = netSavedAmount !== undefined
+  // Before the charges are covered, the result would only be a big negative
+  // amount because the incomes have not arrived yet.
+  const savedSoFar =
+    takenBackAmount !== undefined && missingAmount === 0
+      ? savedAmount - takenBackAmount
+      : undefined
+  const resultAmount = netSavedAmount ?? savedSoFar
+  const mainAmount = resultAmount ?? savedAmount
   const totalCount = recurringCharges.length
 
   return (
@@ -87,14 +101,44 @@ export function BudgetOverviewCards({
       >
         <CardHeader className={cardHeaderClassName}>
           <CardTitle className='text-sm font-medium text-muted-foreground'>
-            <Trans>Mis en épargne</Trans>
+            {isOver ? (
+              <Trans>Économisé</Trans>
+            ) : resultAmount !== undefined ? (
+              <Trans>Économisé pour l&apos;instant</Trans>
+            ) : (
+              <Trans>Mis de côté</Trans>
+            )}
           </CardTitle>
         </CardHeader>
         <CardContent className={cardContentClassName}>
-          <p className='text-3xl font-bold text-green-600 sm:text-2xl'>
-            {formatEuros(centsToEuros(savedAmount), i18n.locale)}
+          <p
+            className={cn(
+              'text-3xl font-bold sm:text-2xl',
+              mainAmount < 0 ? 'text-red-600' : 'text-green-600'
+            )}
+          >
+            {formatEuros(centsToEuros(mainAmount), i18n.locale)}
           </p>
-          {missingAmount > 0 && (
+          {resultAmount !== undefined && (
+            <p className='mt-1 text-xs text-muted-foreground'>
+              {missingAmount > 0 ? (
+                <Trans>
+                  {formatEuros(centsToEuros(missingAmount), i18n.locale)} de
+                  charges non couvertes,{' '}
+                  {formatEuros(centsToEuros(takenBackAmount ?? 0), i18n.locale)}{' '}
+                  repris
+                </Trans>
+              ) : (
+                <Trans>
+                  {formatEuros(centsToEuros(savedAmount), i18n.locale)} mis de
+                  côté −{' '}
+                  {formatEuros(centsToEuros(takenBackAmount ?? 0), i18n.locale)}{' '}
+                  repris
+                </Trans>
+              )}
+            </p>
+          )}
+          {resultAmount === undefined && missingAmount > 0 && (
             <p className='mt-1 text-xs text-muted-foreground'>
               <Trans>
                 Encore {formatEuros(centsToEuros(missingAmount), i18n.locale)}{' '}

@@ -24,11 +24,24 @@ const monthlyIncomeSchema = z.object({
 })
 export type MonthlyIncome = z.infer<typeof monthlyIncomeSchema>
 
+const takenBackSchema = z.object({
+  // Absent = taken out of savings without saying what for.
+  recurringChargeId: z.string().optional(),
+  label: z.string().optional(),
+  amount: z.number(),
+})
+export type TakenBack = z.infer<typeof takenBackSchema>
+
 export const monthlyBudgetSchema = z.object({
   month: z.number().min(1).max(12),
   year: z.number(),
   receivedAmount: z.number(),
   savedAmount: z.number(),
+  // Absent = the withdrawals of this month are not known.
+  takenBackAmount: z.number().optional(),
+  takenBack: z.array(takenBackSchema),
+  // Absent = not known, or the month is not over.
+  netSavedAmount: z.number().optional(),
   recurringCharges: z.array(monthlyRecurringChargeSchema),
   incomes: z.array(monthlyIncomeSchema),
 })

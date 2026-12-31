@@ -45,12 +45,24 @@ msgstr "{0} — Total investi : <0>{1}</0>"
 #~ msgid "{0} {year} · Disponible : {1}"
 #~ msgstr "{0} {year} · Disponible : {1}"
 
+#. placeholder {0}: formatEuros(centsToEuros(missingAmount), i18n.locale)
+#. placeholder {1}: formatEuros(centsToEuros(takenBackAmount ?? 0), i18n.locale)
+#: src/features/budget/components/budget-overview-cards.tsx:125
+msgid "{0} de charges non couvertes, {1} repris"
+msgstr "{0} de charges non couvertes, {1} repris"
+
 #. placeholder {0}: ids.length
 #. placeholder {1}: ids.length > 1 ? 's' : ''
 #. placeholder {2}: ids.length > 1 ? 's' : ''
 #: src/features/dettes/components/dettes-multi-delete-dialog.tsx:51
 msgid "{0} dette{1} supprimée{2}."
 msgstr "{0} dette{1} supprimée{2}."
+
+#. placeholder {0}: formatEuros(centsToEuros(savedAmount), i18n.locale)
+#. placeholder {1}: formatEuros(centsToEuros(takenBackAmount ?? 0), i18n.locale)
+#: src/features/budget/components/budget-overview-cards.tsx:132
+msgid "{0} mis de côté − {1} repris"
+msgstr "{0} mis de côté − {1} repris"
 
 #. placeholder {0}: payers.length
 #. placeholder {1}: payers.length > 1 ? 's' : ''
@@ -70,7 +82,7 @@ msgstr "{0} payeurs"
 #~ msgid "{0} retirés"
 #~ msgstr "{0} retirés"
 
-#: src/features/budget/components/budget-overview-cards.tsx:67
+#: src/features/budget/components/budget-overview-cards.tsx:81
 msgid "{automaticCount} auto · {manualCount, plural, one {# manuelle} other {# manuelles}}"
 msgstr "{automaticCount} auto · {manualCount, plural, one {# manuelle} other {# manuelles}}"
 
@@ -90,7 +102,7 @@ msgstr "{nbEmprunts, plural, one {# emprunt} other {# emprunts}}"
 msgid "{nbPrets, plural, one {# prêt} other {# prêts}}"
 msgstr "{nbPrets, plural, one {# prêt} other {# prêts}}"
 
-#: src/features/budget/components/budget-overview-cards.tsx:62
+#: src/features/budget/components/budget-overview-cards.tsx:76
 msgid "{totalCount, plural, one {# charge} other {# charges}}"
 msgstr "{totalCount, plural, one {# charge} other {# charges}}"
 
@@ -341,12 +353,12 @@ msgstr "Argent déjà remis"
 msgid "Assurance auto - Golf 6"
 msgstr "Assurance auto - Golf 6"
 
-#: src/features/budget/components/budget-incomes-section.tsx:67
+#: src/features/budget/components/budget-incomes-section.tsx:64
 msgid "Attendu"
 msgstr "Attendu"
 
 #. placeholder {0}: entry.expectedDay
-#: src/features/budget/components/budget-incomes-section.tsx:57
+#: src/features/budget/components/budget-incomes-section.tsx:54
 msgid "Attendu le {0, selectordinal, one {#er} other {#}}"
 msgstr "Attendu le {0, selectordinal, one {#er} other {#}}"
 
@@ -386,7 +398,7 @@ msgstr "Aucun résultat."
 #~ msgid "Aucun retrait enregistré"
 #~ msgstr "Aucun retrait enregistré"
 
-#: src/features/budget/components/budget-incomes-section.tsx:34
+#: src/features/budget/components/budget-incomes-section.tsx:32
 msgid "Aucun revenu attendu ce mois"
 msgstr "Aucun revenu attendu ce mois"
 
@@ -554,7 +566,7 @@ msgstr "Charges mensuelles"
 #~ msgid "Charges récurrentes"
 #~ msgstr "Charges récurrentes"
 
-#: src/features/budget/components/budget-overview-cards.tsx:54
+#: src/features/budget/components/budget-overview-cards.tsx:68
 msgid "Charges totales"
 msgstr "Charges totales"
 
@@ -956,6 +968,15 @@ msgstr "Dupont"
 msgid "Échéance"
 msgstr "Échéance"
 
+#: src/features/budget/components/budget-list-columns.tsx:87
+#: src/features/budget/components/budget-overview-cards.tsx:105
+msgid "Économisé"
+msgstr "Économisé"
+
+#: src/features/budget/components/budget-overview-cards.tsx:107
+msgid "Économisé pour l'instant"
+msgstr "Économisé pour l'instant"
+
 #: src/components/data-table/bulk-actions.tsx:172
 #: src/components/data-table/bulk-actions.tsx:177
 msgid "Effacer la sélection"
@@ -1033,7 +1054,7 @@ msgid "Encastrée"
 msgstr "Encastrée"
 
 #. placeholder {0}: formatEuros(centsToEuros(missingAmount), i18n.locale)
-#: src/features/budget/components/budget-overview-cards.tsx:99
+#: src/features/budget/components/budget-overview-cards.tsx:143
 msgid "Encore {0} pour couvrir les charges"
 msgstr "Encore {0} pour couvrir les charges"
 
@@ -1538,7 +1559,7 @@ msgstr "Les deux"
 #~ msgid "Les mois déjà générés ne sont pas affectés par cette modification — seuls les futurs mois en tiendront compte."
 #~ msgstr "Les mois déjà générés ne sont pas affectés par cette modification — seuls les futurs mois en tiendront compte."
 
-#: src/features/budget/index.tsx:119
+#: src/features/budget/index.tsx:127
 msgid "Les mois s'affichent jusqu'au mois prochain."
 msgstr "Les mois s'affichent jusqu'au mois prochain."
 
@@ -1619,14 +1640,19 @@ msgstr "Min 1"
 msgid "Min 1%"
 msgstr "Min 1%"
 
+#: src/features/budget/components/budget-list-columns.tsx:53
+#: src/features/budget/components/budget-overview-cards.tsx:109
+msgid "Mis de côté"
+msgstr "Mis de côté"
+
 #: src/features/budget/components/budget-savings-card.tsx:73
 #~ msgid "Mis de côté ce mois"
 #~ msgstr "Mis de côté ce mois"
 
 #: src/features/budget/components/budget-list-columns.tsx:47
 #: src/features/budget/components/budget-overview-cards.tsx:90
-msgid "Mis en épargne"
-msgstr "Mis en épargne"
+#~ msgid "Mis en épargne"
+#~ msgstr "Mis en épargne"
 
 #. placeholder {0}: formatEuros(ownerBreakdown.invested, i18n.locale)
 #. placeholder {0}: formatEuros(p.invested, i18n.locale)
@@ -1683,7 +1709,7 @@ msgstr "Modifier la dépense"
 msgid "Modifier le contact"
 msgstr "Modifier le contact"
 
-#: src/features/budget/components/budget-incomes-section.tsx:81
+#: src/features/budget/components/budget-incomes-section.tsx:78
 msgid "Modifier le montant reçu"
 msgstr "Modifier le montant reçu"
 
@@ -1708,11 +1734,11 @@ msgstr "Modifiez le contact ici. Cliquez sur enregistrer une fois terminé."
 msgid "Moi"
 msgstr "Moi"
 
-#: src/features/budget/components/budget-list-columns.tsx:19
+#: src/features/budget/components/budget-list-columns.tsx:20
 msgid "Mois"
 msgstr "Mois"
 
-#: src/features/budget/index.tsx:116
+#: src/features/budget/index.tsx:124
 msgid "Mois non disponible"
 msgstr "Mois non disponible"
 
@@ -2094,12 +2120,12 @@ msgstr "Rechercher un contact..."
 msgid "Recherchez une commande à exécuter..."
 msgstr "Recherchez une commande à exécuter..."
 
-#: src/features/budget/components/budget-incomes-section.tsx:99
+#: src/features/budget/components/budget-incomes-section.tsx:96
 msgid "Reçu"
 msgstr "Reçu"
 
 #. placeholder {0}: formatDayMonth(entry.receivedAt, i18n.locale)
-#: src/features/budget/components/budget-incomes-section.tsx:50
+#: src/features/budget/components/budget-incomes-section.tsx:47
 msgid "Reçu le {0}"
 msgstr "Reçu le {0}"
 
@@ -2178,6 +2204,15 @@ msgstr "Répartition de la vente"
 msgid "Répartition entre participants"
 msgstr "Répartition entre participants"
 
+#: src/features/budget/components/budget-list-columns.tsx:67
+msgid "Repris"
+msgstr "Repris"
+
+#. placeholder {0}: formatEuros(centsToEuros(totalAmount), i18n.locale)
+#: src/features/budget/components/budget-taken-back-section.tsx:22
+msgid "Repris dans l'épargne : {0}"
+msgstr "Repris dans l'épargne : {0}"
+
 #: src/features/budget/components/budget-receive-income-dialog.tsx:59
 #: src/features/income-sources/components/income-sources-action-dialog.tsx:58
 #: src/features/income-sources/components/income-sources-action-dialog.tsx:61
@@ -2236,7 +2271,7 @@ msgstr "Retour à la liste"
 msgid "Retrait"
 msgstr "Retrait"
 
-#: src/features/budget/components/budget-incomes-section.tsx:33
+#: src/features/budget/components/budget-incomes-section.tsx:31
 msgid "Revenus"
 msgstr "Revenus"
 
@@ -2245,8 +2280,8 @@ msgstr "Revenus"
 msgid "Revenus mensuels"
 msgstr "Revenus mensuels"
 
-#: src/features/budget/components/budget-list-columns.tsx:36
-#: src/features/budget/components/budget-overview-cards.tsx:41
+#: src/features/budget/components/budget-list-columns.tsx:39
+#: src/features/budget/components/budget-overview-cards.tsx:55
 msgid "Revenus reçus"
 msgstr "Revenus reçus"
 
@@ -2269,6 +2304,10 @@ msgstr "Salaire"
 #: src/features/budget/components/budget-overview-cards.tsx:36
 #~ msgid "Salaire reçu"
 #~ msgstr "Salaire reçu"
+
+#: src/features/budget/components/budget-taken-back-section.tsx:36
+msgid "Sans motif"
+msgstr "Sans motif"
 
 #: src/features/auth/sign-in/components/user-auth-form.tsx:171
 msgid "Se connecter"

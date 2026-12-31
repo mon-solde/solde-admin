@@ -161,7 +161,10 @@ export function useCreateSavingsEvent() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: createSavingsEvent,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: SAVINGS_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: SAVINGS_KEY })
+      queryClient.invalidateQueries({ queryKey: ['monthly-budgets'] })
+    },
   })
 }
 
@@ -169,7 +172,10 @@ export function useSettleSavingsEvent() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: settleSavingsEvent,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: SAVINGS_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: SAVINGS_KEY })
+      queryClient.invalidateQueries({ queryKey: ['monthly-budgets'] })
+    },
   })
 }
 
@@ -177,6 +183,9 @@ export function useDeleteSavingsEvent() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: deleteSavingsEvent,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: SAVINGS_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: SAVINGS_KEY })
+      queryClient.invalidateQueries({ queryKey: ['monthly-budgets'] })
+    },
   })
 }

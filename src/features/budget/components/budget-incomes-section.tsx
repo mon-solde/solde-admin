@@ -9,7 +9,6 @@ import { BudgetSection } from './budget-section'
 type BudgetIncomesSectionProps = {
   entries: MonthlyIncome[]
   onReceiveClick: (income: MonthlyIncome) => void
-  className?: string
 }
 
 const isReceived = (income: MonthlyIncome) =>
@@ -18,7 +17,6 @@ const isReceived = (income: MonthlyIncome) =>
 export function BudgetIncomesSection({
   entries,
   onReceiveClick,
-  className,
 }: BudgetIncomesSectionProps) {
   const { i18n, t } = useLingui()
   // What is still missing comes first.
@@ -33,7 +31,6 @@ export function BudgetIncomesSection({
       title={<Trans>Revenus</Trans>}
       emptyMessage={<Trans>Aucun revenu attendu ce mois</Trans>}
       isEmpty={sortedEntries.length === 0}
-      className={className}
     >
       {sortedEntries.map((entry) => (
         <li

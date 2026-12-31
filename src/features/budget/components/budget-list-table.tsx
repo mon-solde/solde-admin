@@ -107,8 +107,8 @@ export function BudgetListTable({
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
                 <TableRow key={i}>
-                  {columns.map((_, j) => (
-                    <TableCell key={j}>
+                  {columns.map((column, j) => (
+                    <TableCell key={j} className={column.meta?.className}>
                       <Skeleton className='h-4 w-full' />
                     </TableCell>
                   ))}
