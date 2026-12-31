@@ -88,7 +88,7 @@ export function getSavingsColumns(
         if (isSettled) return null
         return (
           <PendingBadge>
-            {kind === 'withdrawal' ? t`Pas encore payé` : t`Pas encore déposé`}
+            {kind === 'withdrawal' ? t`Encore sur moi` : t`Pas encore déposé`}
           </PendingBadge>
         )
       },
