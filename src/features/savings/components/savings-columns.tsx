@@ -12,7 +12,7 @@ import {
   savingsMovementKinds,
   savingsSources,
 } from '../data/data'
-import { getSavingsEntryLabel } from '../data/labels'
+import { getSavingsEntryLabel, getSavingsEntryNote } from '../data/labels'
 import { DataTableRowActions } from './data-table-row-actions'
 
 export function getSavingsColumns(
@@ -36,16 +36,17 @@ export function getSavingsColumns(
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title={t`Libellé`} />
       ),
-      cell: ({ row }) => (
-        <div className='flex flex-col'>
-          <span className='text-sm'>{row.getValue('label')}</span>
-          {row.original.note && (
-            <span className='text-xs text-muted-foreground'>
-              {row.original.note}
-            </span>
-          )}
-        </div>
-      ),
+      cell: ({ row }) => {
+        const note = getSavingsEntryNote(row.original)
+        return (
+          <div className='flex flex-col'>
+            <span className='text-sm'>{row.getValue('label')}</span>
+            {note && (
+              <span className='text-xs text-muted-foreground'>{note}</span>
+            )}
+          </div>
+        )
+      },
       enableSorting: false,
     },
     {

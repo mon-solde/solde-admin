@@ -5,7 +5,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { centsToEuros, eurosToCents } from '@/lib/money'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
 import { DecimalInput } from '@/components/ui/decimal-input'
 import {
   Dialog,
@@ -24,12 +23,8 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { CurrentMonthCheckbox } from '@/components/current-month-checkbox'
 import { SelectDropdown } from '@/components/select-dropdown'
-import {
-  useAddRecurringChargeToBudget,
-  useGetMonthlyBudget,
-} from '@/features/budget/api/budget-api'
 import {
   useCreateRecurringCharge,
   useUpdateRecurringCharge,
@@ -52,7 +47,6 @@ export function SubscriptionsActionDialog({
   const isEdit = !!currentRow
   const createCharge = useCreateRecurringCharge()
   const updateCharge = useUpdateRecurringCharge()
-  const addToBudget = useAddRecurringChargeToBudget()
   const isPending = createCharge.isPending || updateCharge.isPending
 
   // Rebuilt whenever the active language changes — otherwise these
@@ -76,16 +70,7 @@ export function SubscriptionsActionDialog({
   )
   type SubscriptionFormValues = z.infer<typeof subscriptionFormSchema>
 
-  // A charge created after the current month's budget was already
-  // generated doesn't retroactively appear in it (see MonthlyRecurringCharge
-  // — frozen at generation time) — offering to attach it immediately closes
-  // that gap for the common case, without touching any past month.
-  const now = new Date()
-  const currentYear = now.getFullYear()
-  const currentMonth = now.getMonth() + 1
-  const { data: currentBudget } = useGetMonthlyBudget(currentYear, currentMonth)
-  const [applyToCurrentMonth, setApplyToCurrentMonth] = useState(true)
-  const showApplyToCurrentMonth = !isEdit && !!currentBudget
+  const [appliesToCurrentMonth, setAppliesToCurrentMonth] = useState(true)
 
   const form = useForm<SubscriptionFormValues>({
     resolver: zodResolver(subscriptionFormSchema),
@@ -127,18 +112,10 @@ export function SubscriptionsActionDialog({
       return
     }
 
-    createCharge.mutate(payload, {
-      onSuccess: ({ id }) => {
-        if (showApplyToCurrentMonth && applyToCurrentMonth && currentBudget) {
-          addToBudget.mutate(
-            { budgetId: currentBudget.id, recurringChargeId: id },
-            { onSuccess: close, onError: close }
-          )
-          return
-        }
-        close()
-      },
-    })
+    createCharge.mutate(
+      { ...payload, appliesToCurrentMonth },
+      { onSuccess: close }
+    )
   }
 
   return (
@@ -153,20 +130,20 @@ export function SubscriptionsActionDialog({
         <DialogHeader className='text-start'>
           <DialogTitle>
             {isEdit ? (
-              <Trans>Modifier la charge récurrente</Trans>
+              <Trans>Modifier la charge mensuelle</Trans>
             ) : (
-              <Trans>Nouvelle charge récurrente</Trans>
+              <Trans>Nouvelle charge mensuelle</Trans>
             )}
           </DialogTitle>
           <DialogDescription>
             {isEdit ? (
               <Trans>
-                Les mois déjà générés ne sont pas affectés par cette
-                modification — seuls les futurs mois en tiendront compte.
+                Le mois en cours et les mois passés ne changent pas — la
+                modification compte à partir du mois prochain.
               </Trans>
             ) : (
               <Trans>
-                Renseignez les informations de la nouvelle charge récurrente.
+                Renseignez les informations de la nouvelle charge mensuelle.
               </Trans>
             )}
           </DialogDescription>
@@ -277,22 +254,13 @@ export function SubscriptionsActionDialog({
               />
             )}
 
-            {showApplyToCurrentMonth && (
+            {!isEdit && (
               <div className='grid grid-cols-6 items-center gap-x-4 gap-y-1'>
-                <div className='col-span-4 col-start-3 flex items-center gap-2'>
-                  <Checkbox
-                    id='apply-to-current-month'
-                    checked={applyToCurrentMonth}
-                    onCheckedChange={(value) =>
-                      setApplyToCurrentMonth(value === true)
-                    }
+                <div className='col-span-4 col-start-3'>
+                  <CurrentMonthCheckbox
+                    checked={appliesToCurrentMonth}
+                    onCheckedChange={setAppliesToCurrentMonth}
                   />
-                  <Label
-                    htmlFor='apply-to-current-month'
-                    className='font-normal'
-                  >
-                    <Trans>Appliquer aussi au mois en cours</Trans>
-                  </Label>
                 </div>
               </div>
             )}

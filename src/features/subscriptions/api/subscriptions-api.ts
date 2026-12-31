@@ -53,7 +53,7 @@ type CreateRecurringChargePayload = {
 }
 
 async function createRecurringCharge(
-  body: CreateRecurringChargePayload
+  body: CreateRecurringChargePayload & { appliesToCurrentMonth: boolean }
 ): Promise<{ id: string }> {
   return apiClient.post('/v1/recurring-charges', body)
 }
@@ -73,12 +73,23 @@ async function deleteRecurringCharge(id: string): Promise<void> {
   return apiClient.delete(`/v1/recurring-charges/${id}`)
 }
 
-async function activateRecurringCharge(id: string): Promise<void> {
-  return apiClient.patch(`/v1/recurring-charges/${id}/activate`, {})
+type ToggleRecurringChargePayload = {
+  id: string
+  appliesToCurrentMonth: boolean
 }
 
-async function deactivateRecurringCharge(id: string): Promise<void> {
-  return apiClient.patch(`/v1/recurring-charges/${id}/deactivate`, {})
+async function activateRecurringCharge({
+  id,
+  ...body
+}: ToggleRecurringChargePayload): Promise<void> {
+  return apiClient.patch(`/v1/recurring-charges/${id}/activate`, body)
+}
+
+async function deactivateRecurringCharge({
+  id,
+  ...body
+}: ToggleRecurringChargePayload): Promise<void> {
+  return apiClient.patch(`/v1/recurring-charges/${id}/deactivate`, body)
 }
 
 export function useGetRecurringCharges(filters: SubscriptionsFilters = {}) {
@@ -112,8 +123,11 @@ export function useCreateRecurringCharge() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: createRecurringCharge,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY })
+      queryClient.invalidateQueries({ queryKey: ['monthly-budgets'] })
+      queryClient.invalidateQueries({ queryKey: ['savings'] })
+    },
   })
 }
 
@@ -121,8 +135,11 @@ export function useUpdateRecurringCharge() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: updateRecurringCharge,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY })
+      queryClient.invalidateQueries({ queryKey: ['monthly-budgets'] })
+      queryClient.invalidateQueries({ queryKey: ['savings'] })
+    },
   })
 }
 
@@ -130,8 +147,11 @@ export function useDeleteRecurringCharge() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: deleteRecurringCharge,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY })
+      queryClient.invalidateQueries({ queryKey: ['monthly-budgets'] })
+      queryClient.invalidateQueries({ queryKey: ['savings'] })
+    },
   })
 }
 
@@ -139,8 +159,11 @@ export function useActivateRecurringCharge() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: activateRecurringCharge,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY })
+      queryClient.invalidateQueries({ queryKey: ['monthly-budgets'] })
+      queryClient.invalidateQueries({ queryKey: ['savings'] })
+    },
   })
 }
 
@@ -148,7 +171,10 @@ export function useDeactivateRecurringCharge() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: deactivateRecurringCharge,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: RECURRING_CHARGES_KEY })
+      queryClient.invalidateQueries({ queryKey: ['monthly-budgets'] })
+      queryClient.invalidateQueries({ queryKey: ['savings'] })
+    },
   })
 }

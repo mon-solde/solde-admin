@@ -3,6 +3,7 @@
 Web app of **Solde**, a personal finance app: a monthly budget, debts between friends, savings in bank and cash, and vehicles bought together. You enter something once and every page that depends on it updates.
 
 ## Demo
+
 https://github.com/user-attachments/assets/71b88293-b151-4137-8992-b61fa38ebab1
 
 Backend (NestJS, PostgreSQL, Firebase Auth): [voit-api](https://github.com/Voit-admin/voit-api)
@@ -23,7 +24,7 @@ Each screen is a feature folder: a page, its components, its API hooks and its Z
 src/
 ├── routes/           pages, file-based (TanStack Router)
 ├── features/
-│   ├── budget/  dettes/  savings/  vehicles/  contacts/  subscriptions/  auth/
+│   ├── budget/  dettes/  savings/  vehicles/  contacts/  subscriptions/  income-sources/  auth/
 │   └── <feature>/    index.tsx, components/, api/<feature>-api.ts, data/schema.ts
 ├── components/       shadcn/ui components and shared layout
 ├── lib/              api client, Firebase, money, dates
@@ -44,8 +45,9 @@ src/
 
 ## What it does
 
-- **Monthly budget:** enter the salary, see what the fixed charges take and what is left, and set the remainder aside.
-- **Recurring charges:** edit a charge without touching the months already generated.
+- **Monthly overview:** confirm each income when it arrives, see what the fixed charges take, and what goes into savings once they are covered.
+- **Monthly income:** several sources (salary, side job...), with a reminder until the money of the month has arrived.
+- **Monthly charges:** edit a charge without touching past months.
 - **Debts:** record a loan or a borrowing, add repayments, and search one contact to see what you owe each other in both directions.
 - **Savings:** bank and cash balances with the history behind them.
 - **Vehicles:** co-owners, shared expenses, the sale with the automatic split, and an Excel export of the investments.

@@ -12,28 +12,25 @@ export type MonthlyRecurringCharge = z.infer<
   typeof monthlyRecurringChargeSchema
 >
 
-const savingsDestinationSchema = z.union([z.literal('BANK'), z.literal('CASH')])
-export type SavingsDestination = z.infer<typeof savingsDestinationSchema>
-
-const budgetSavingsWithdrawalSchema = z.object({
-  id: z.string(),
-  amount: z.number(),
-  source: savingsDestinationSchema,
-  // false = amount set aside but not yet deposited into savings.
-  isSettled: z.boolean(),
-  date: z.coerce.date(),
+const monthlyIncomeSchema = z.object({
+  incomeSourceId: z.string(),
+  label: z.string(),
+  // Absent = nothing was expected this month (source paused or not started).
+  expectedAmount: z.number().optional(),
+  expectedDay: z.number().min(1).max(31).optional(),
+  // Absent = not received yet.
+  receivedAmount: z.number().optional(),
+  receivedAt: z.coerce.date().optional(),
 })
-export type BudgetSavingsWithdrawal = z.infer<
-  typeof budgetSavingsWithdrawalSchema
->
+export type MonthlyIncome = z.infer<typeof monthlyIncomeSchema>
 
 export const monthlyBudgetSchema = z.object({
-  id: z.string(),
   month: z.number().min(1).max(12),
   year: z.number(),
-  receivedSalary: z.number(),
+  receivedAmount: z.number(),
+  savedAmount: z.number(),
   recurringCharges: z.array(monthlyRecurringChargeSchema),
-  savingsWithdrawals: z.array(budgetSavingsWithdrawalSchema).default([]),
+  incomes: z.array(monthlyIncomeSchema),
 })
 export type MonthlyBudget = z.infer<typeof monthlyBudgetSchema>
 

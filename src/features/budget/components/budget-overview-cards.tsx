@@ -1,25 +1,30 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
-import { Pencil } from 'lucide-react'
 import { centsToEuros, formatEuros } from '@/lib/money'
 import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { type MonthlyRecurringCharge } from '../data/schema'
 
+// On a phone the three cards share one box, so the incomes below stay in sight.
+const cardClassName =
+  'max-sm:gap-1 max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:py-0 max-sm:shadow-none'
+const cardHeaderClassName = 'pb-2 max-sm:px-0 max-sm:pb-0'
+const cardContentClassName = 'max-sm:px-0'
+const amountClassName = 'text-lg font-bold sm:text-2xl'
+
 type BudgetOverviewCardsProps = {
-  receivedSalary: number
+  receivedAmount: number
   recurringCharges: MonthlyRecurringCharge[]
   totalCharges: number
-  availableAfterDeductions: number
-  onEditSalaryClick: () => void
+  savedAmount: number
+  missingAmount: number
 }
 
 export function BudgetOverviewCards({
-  receivedSalary,
+  receivedAmount,
   recurringCharges,
   totalCharges,
-  availableAfterDeductions,
-  onEditSalaryClick,
+  savedAmount,
+  missingAmount,
 }: BudgetOverviewCardsProps) {
   const { i18n } = useLingui()
   const automaticCount = recurringCharges.filter(
@@ -29,39 +34,31 @@ export function BudgetOverviewCards({
   const totalCount = recurringCharges.length
 
   return (
-    <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
-      <Card>
-        <CardHeader className='flex flex-row items-center justify-between pb-2'>
+    <div className='grid grid-cols-2 gap-4 max-sm:rounded-xl max-sm:border max-sm:bg-card max-sm:p-4 max-sm:shadow-sm sm:grid-cols-3'>
+      <Card className={cardClassName}>
+        <CardHeader className={cardHeaderClassName}>
           <CardTitle className='text-sm font-medium text-muted-foreground'>
-            <Trans>Salaire reçu</Trans>
+            <Trans>Revenus reçus</Trans>
           </CardTitle>
-          <Button
-            variant='ghost'
-            size='icon'
-            className='h-6 w-6'
-            onClick={onEditSalaryClick}
-          >
-            <Pencil size={12} />
-          </Button>
         </CardHeader>
-        <CardContent>
-          <p className='text-2xl font-bold'>
-            {formatEuros(centsToEuros(receivedSalary), i18n.locale)}
+        <CardContent className={cardContentClassName}>
+          <p className={amountClassName}>
+            {formatEuros(centsToEuros(receivedAmount), i18n.locale)}
           </p>
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader className='pb-2'>
+      <Card className={cardClassName}>
+        <CardHeader className={cardHeaderClassName}>
           <CardTitle className='text-sm font-medium text-muted-foreground'>
             <Trans>Charges totales</Trans>
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <p className='text-2xl font-bold text-red-600'>
+        <CardContent className={cardContentClassName}>
+          <p className={cn(amountClassName, 'text-red-600')}>
             − {formatEuros(centsToEuros(totalCharges), i18n.locale)}
           </p>
-          <p className='mt-1 text-xs text-muted-foreground'>
+          <p className='mt-1 text-xs text-muted-foreground max-sm:hidden'>
             <Plural value={totalCount} one='# charge' other='# charges' />
             {automaticCount > 0 && manualCount > 0 && (
               <span>
@@ -82,21 +79,29 @@ export function BudgetOverviewCards({
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader className='pb-2'>
+      <Card
+        className={cn(
+          cardClassName,
+          'max-sm:order-first max-sm:col-span-2 max-sm:border-b max-sm:pb-4'
+        )}
+      >
+        <CardHeader className={cardHeaderClassName}>
           <CardTitle className='text-sm font-medium text-muted-foreground'>
-            <Trans>Reste disponible</Trans>
+            <Trans>Mis en épargne</Trans>
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <p
-            className={cn(
-              'text-2xl font-bold',
-              availableAfterDeductions >= 0 ? 'text-green-600' : 'text-red-600'
-            )}
-          >
-            {formatEuros(centsToEuros(availableAfterDeductions), i18n.locale)}
+        <CardContent className={cardContentClassName}>
+          <p className='text-3xl font-bold text-green-600 sm:text-2xl'>
+            {formatEuros(centsToEuros(savedAmount), i18n.locale)}
           </p>
+          {missingAmount > 0 && (
+            <p className='mt-1 text-xs text-muted-foreground'>
+              <Trans>
+                Encore {formatEuros(centsToEuros(missingAmount), i18n.locale)}{' '}
+                pour couvrir les charges
+              </Trans>
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>

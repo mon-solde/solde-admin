@@ -5,6 +5,7 @@ import { Loader2 } from 'lucide-react'
 import { useAuthStore } from '@/stores/auth-store'
 import { firebaseAuth } from '@/lib/firebase'
 import { AuthenticatedLayout } from '@/components/layout/authenticated-layout'
+import { IncomeReminder } from '@/features/budget/components/income-reminder'
 
 export function AuthGuard() {
   const [status, setStatus] = useState<'loading' | 'authed' | 'guest'>(
@@ -70,6 +71,7 @@ export function AuthGuard() {
   return (
     <AuthenticatedLayout>
       <Outlet />
+      <IncomeReminder />
     </AuthenticatedLayout>
   )
 }

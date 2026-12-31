@@ -8,9 +8,6 @@ import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { DEFAULT_PAGE_SIZE, useGetMonthlyBudgets } from './api/budget-api'
-import { BudgetListDialogs } from './components/budget-list-dialogs'
-import { BudgetListPrimaryButtons } from './components/budget-list-primary-buttons'
-import { BudgetListProvider } from './components/budget-list-provider'
 import { BudgetListTable } from './components/budget-list-table'
 
 const route = getRouteApi('/_authenticated/budget/')
@@ -20,7 +17,7 @@ const route = getRouteApi('/_authenticated/budget/')
 // and the API call below (sorting state -> request params).
 const SORT_COLUMN_TO_API = {
   mois: 'month',
-  receivedSalary: 'receivedSalary',
+  receivedAmount: 'receivedAmount',
 } as const
 
 export function BudgetList() {
@@ -60,7 +57,7 @@ export function BudgetList() {
   const budgets = page?.data ?? []
 
   return (
-    <BudgetListProvider>
+    <>
       <Header fixed>
         <Search />
         <div className='ms-auto flex items-center space-x-4'>
@@ -74,13 +71,14 @@ export function BudgetList() {
         <div className='flex flex-wrap items-end justify-between gap-2'>
           <div>
             <h2 className='text-2xl font-bold tracking-tight'>
-              <Trans>Budget mensuel</Trans>
+              <Trans>Suivi mensuel</Trans>
             </h2>
             <p className='text-muted-foreground'>
-              <Trans>Gérez vos budgets mensuels ici.</Trans>
+              <Trans>
+                Suivez vos revenus, vos charges et votre épargne, mois par mois.
+              </Trans>
             </p>
           </div>
-          <BudgetListPrimaryButtons />
         </div>
         <BudgetListTable
           data={budgets}
@@ -93,8 +91,6 @@ export function BudgetList() {
           ensurePageInRange={ensurePageInRange}
         />
       </Main>
-
-      <BudgetListDialogs />
-    </BudgetListProvider>
+    </>
   )
 }

@@ -6,7 +6,6 @@ import {
   monthlyBudgetsPageSchema,
   type MonthlyBudget,
   type MonthlyBudgetsPage,
-  type SavingsDestination,
 } from '../data/schema'
 
 const MONTHLY_BUDGETS_KEY = ['monthly-budgets'] as const
@@ -24,7 +23,7 @@ export const DEFAULT_PAGE_SIZE = 10
 type MonthlyBudgetsFilters = {
   pageIndex?: number
   pageSize?: number
-  sortBy?: 'month' | 'receivedSalary'
+  sortBy?: 'month' | 'receivedAmount'
   sortOrder?: 'asc' | 'desc'
 }
 
@@ -55,74 +54,38 @@ async function fetchMonthlyBudget(
   }
 }
 
-type InitMonthPayload = {
+type ReceiveIncomePayload = {
+  incomeSourceId: string
   year: number
   month: number
-  receivedSalary: number
-}
-
-async function initMonth(body: InitMonthPayload): Promise<{ id: string }> {
-  return apiClient.post('/v1/monthly-budgets', body)
-}
-
-async function deleteMonthlyBudget(id: string): Promise<void> {
-  return apiClient.delete(`/v1/monthly-budgets/${id}`)
-}
-
-type UpdateSalaryPayload = {
-  id: string
-  receivedSalary: number
-}
-
-async function updateSalary({
-  id,
-  ...body
-}: UpdateSalaryPayload): Promise<void> {
-  return apiClient.patch(`/v1/monthly-budgets/${id}/salary`, body)
-}
-
-type AddSavingsWithdrawalPayload = {
-  budgetId: string
   amount: number
-  destination: SavingsDestination
-  withdrawalDate: string
-  isSettled: boolean
+  receivedAt: string
 }
 
-async function addSavingsWithdrawal({
-  budgetId,
+async function receiveIncome({
+  incomeSourceId,
   ...body
-}: AddSavingsWithdrawalPayload): Promise<{ id: string }> {
-  return apiClient.post(
-    `/v1/monthly-budgets/${budgetId}/savings-withdrawals`,
+}: ReceiveIncomePayload): Promise<void> {
+  return apiClient.put(
+    `/v1/income-sources/${incomeSourceId}/received-incomes`,
     body
   )
 }
 
-async function depositSavingsWithdrawal({
-  budgetId,
-  withdrawalId,
-}: {
-  budgetId: string
-  withdrawalId: string
-}): Promise<void> {
-  return apiClient.patch(
-    `/v1/monthly-budgets/${budgetId}/savings-withdrawals/${withdrawalId}/deposit`
+type DeleteReceivedIncomePayload = {
+  incomeSourceId: string
+  year: number
+  month: number
+}
+
+async function deleteReceivedIncome({
+  incomeSourceId,
+  year,
+  month,
+}: DeleteReceivedIncomePayload): Promise<void> {
+  return apiClient.delete(
+    `/v1/income-sources/${incomeSourceId}/received-incomes/${year}/${month}`
   )
-}
-
-type AddRecurringChargeToBudgetPayload = {
-  budgetId: string
-  recurringChargeId: string
-}
-
-async function addRecurringChargeToBudget({
-  budgetId,
-  recurringChargeId,
-}: AddRecurringChargeToBudgetPayload): Promise<{ id: string }> {
-  return apiClient.post(`/v1/monthly-budgets/${budgetId}/recurring-charges`, {
-    recurringChargeId,
-  })
 }
 
 export function useGetMonthlyBudgets(filters: MonthlyBudgetsFilters = {}) {
@@ -147,37 +110,10 @@ export function useGetMonthlyBudget(year: number, month: number) {
   })
 }
 
-export function useInitMonth() {
+export function useReceiveIncome() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: initMonth,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: MONTHLY_BUDGETS_KEY }),
-  })
-}
-
-export function useDeleteMonthlyBudget() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: deleteMonthlyBudget,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: MONTHLY_BUDGETS_KEY }),
-  })
-}
-
-export function useUpdateSalary() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: updateSalary,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: MONTHLY_BUDGETS_KEY }),
-  })
-}
-
-export function useAddSavingsWithdrawal() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: addSavingsWithdrawal,
+    mutationFn: receiveIncome,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: MONTHLY_BUDGETS_KEY })
       queryClient.invalidateQueries({ queryKey: ['savings'] })
@@ -185,22 +121,13 @@ export function useAddSavingsWithdrawal() {
   })
 }
 
-export function useDepositSavingsWithdrawal() {
+export function useDeleteReceivedIncome() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: depositSavingsWithdrawal,
+    mutationFn: deleteReceivedIncome,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: MONTHLY_BUDGETS_KEY })
       queryClient.invalidateQueries({ queryKey: ['savings'] })
     },
-  })
-}
-
-export function useAddRecurringChargeToBudget() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: addRecurringChargeToBudget,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: MONTHLY_BUDGETS_KEY }),
   })
 }

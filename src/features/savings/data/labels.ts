@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro'
 import { formatMonthYear } from '@/lib/dates'
-import { type SavingsEntryDetails } from './data'
+import { type SavingsEntryDetails, type SavingsHistoryEntry } from './data'
 
 // The API sends what an entry is about as raw data (never a sentence), so
 // the label is composed here, in the user's language.
@@ -35,4 +35,15 @@ export function getSavingsEntryLabel(
       return t`Vente de ${vehicleName}`
     }
   }
+}
+
+// Second, smaller line under the label: the user's own note, or the incomes
+// that made the savings of a month possible.
+export function getSavingsEntryNote({
+  details,
+  note,
+}: Pick<SavingsHistoryEntry, 'details' | 'note'>): string | undefined {
+  if (details.type !== 'BUDGET') return note
+  const incomeNames = details.incomeNames.join(' + ')
+  return t`Grâce à : ${incomeNames}`
 }

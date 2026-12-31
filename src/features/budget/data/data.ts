@@ -1,6 +1,7 @@
+import { format, getDaysInMonth } from 'date-fns'
 import { type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
-import { type MonthlyBudget } from './schema'
+import { type MonthlyIncome } from './schema'
 
 // Resolve with `i18n._(MONTH_MESSAGES[month - 1])` at the point of use —
 // `msg` only captures the message for translation, it doesn't resolve it
@@ -21,27 +22,20 @@ export const MONTH_MESSAGES: MessageDescriptor[] = [
   msg`Décembre`,
 ]
 
-export const chargeTypeColorMap: Record<'AUTOMATIC' | 'MANUAL', string> = {
-  AUTOMATIC: 'text-blue-600 bg-blue-50 border-blue-200',
-  MANUAL: 'text-amber-600 bg-amber-50 border-amber-200',
-}
-
-export const CHARGE_TYPE_MESSAGES: Record<
-  'AUTOMATIC' | 'MANUAL',
-  MessageDescriptor
-> = {
-  AUTOMATIC: msg`Automatique`,
-  MANUAL: msg`Manuel`,
+// Incomes of the current month that should have arrived by now. An unknown day
+// counts as the 1st; the 31st falls on the last day of a shorter month.
+export function getIncomesToConfirm(
+  incomes: MonthlyIncome[],
+  today: Date
+): MonthlyIncome[] {
+  return incomes.filter(
+    ({ expectedAmount, expectedDay = 1, receivedAmount }) =>
+      expectedAmount !== undefined &&
+      receivedAmount === undefined &&
+      Math.min(expectedDay, getDaysInMonth(today)) <= today.getDate()
+  )
 }
 
 export function getTodayAsInputValue(): string {
-  return new Date().toISOString().split('T')[0]
-}
-
-export function computeAvailableForSavings(budget: MonthlyBudget): number {
-  const totalCharges = budget.recurringCharges.reduce(
-    (sum, c) => sum + c.amount,
-    0
-  )
-  return budget.receivedSalary - totalCharges
+  return format(new Date(), 'yyyy-MM-dd')
 }

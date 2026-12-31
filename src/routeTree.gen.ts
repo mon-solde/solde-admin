@@ -17,6 +17,7 @@ import { Route as AuthenticatedVehiclesIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedTodoIndexRouteImport } from './routes/_authenticated/todo/index'
 import { Route as AuthenticatedSubscriptionsIndexRouteImport } from './routes/_authenticated/subscriptions/index'
 import { Route as AuthenticatedSavingsIndexRouteImport } from './routes/_authenticated/savings/index'
+import { Route as AuthenticatedIncomeSourcesIndexRouteImport } from './routes/_authenticated/income-sources/index'
 import { Route as AuthenticatedDettesIndexRouteImport } from './routes/_authenticated/dettes/index'
 import { Route as AuthenticatedContactsIndexRouteImport } from './routes/_authenticated/contacts/index'
 import { Route as AuthenticatedBudgetIndexRouteImport } from './routes/_authenticated/budget/index'
@@ -65,6 +66,12 @@ const AuthenticatedSavingsIndexRoute =
     path: '/savings/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedIncomeSourcesIndexRoute =
+  AuthenticatedIncomeSourcesIndexRouteImport.update({
+    id: '/income-sources/',
+    path: '/income-sources/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDettesIndexRoute =
   AuthenticatedDettesIndexRouteImport.update({
     id: '/dettes/',
@@ -105,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/budget/': typeof AuthenticatedBudgetIndexRoute
   '/contacts/': typeof AuthenticatedContactsIndexRoute
   '/dettes/': typeof AuthenticatedDettesIndexRoute
+  '/income-sources/': typeof AuthenticatedIncomeSourcesIndexRoute
   '/savings/': typeof AuthenticatedSavingsIndexRoute
   '/subscriptions/': typeof AuthenticatedSubscriptionsIndexRoute
   '/todo/': typeof AuthenticatedTodoIndexRoute
@@ -119,6 +127,7 @@ export interface FileRoutesByTo {
   '/budget': typeof AuthenticatedBudgetIndexRoute
   '/contacts': typeof AuthenticatedContactsIndexRoute
   '/dettes': typeof AuthenticatedDettesIndexRoute
+  '/income-sources': typeof AuthenticatedIncomeSourcesIndexRoute
   '/savings': typeof AuthenticatedSavingsIndexRoute
   '/subscriptions': typeof AuthenticatedSubscriptionsIndexRoute
   '/todo': typeof AuthenticatedTodoIndexRoute
@@ -135,6 +144,7 @@ export interface FileRoutesById {
   '/_authenticated/budget/': typeof AuthenticatedBudgetIndexRoute
   '/_authenticated/contacts/': typeof AuthenticatedContactsIndexRoute
   '/_authenticated/dettes/': typeof AuthenticatedDettesIndexRoute
+  '/_authenticated/income-sources/': typeof AuthenticatedIncomeSourcesIndexRoute
   '/_authenticated/savings/': typeof AuthenticatedSavingsIndexRoute
   '/_authenticated/subscriptions/': typeof AuthenticatedSubscriptionsIndexRoute
   '/_authenticated/todo/': typeof AuthenticatedTodoIndexRoute
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/budget/'
     | '/contacts/'
     | '/dettes/'
+    | '/income-sources/'
     | '/savings/'
     | '/subscriptions/'
     | '/todo/'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/budget'
     | '/contacts'
     | '/dettes'
+    | '/income-sources'
     | '/savings'
     | '/subscriptions'
     | '/todo'
@@ -180,6 +192,7 @@ export interface FileRouteTypes {
     | '/_authenticated/budget/'
     | '/_authenticated/contacts/'
     | '/_authenticated/dettes/'
+    | '/_authenticated/income-sources/'
     | '/_authenticated/savings/'
     | '/_authenticated/subscriptions/'
     | '/_authenticated/todo/'
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSavingsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/income-sources/': {
+      id: '/_authenticated/income-sources/'
+      path: '/income-sources'
+      fullPath: '/income-sources/'
+      preLoaderRoute: typeof AuthenticatedIncomeSourcesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dettes/': {
       id: '/_authenticated/dettes/'
       path: '/dettes'
@@ -295,6 +315,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedBudgetIndexRoute: typeof AuthenticatedBudgetIndexRoute
   AuthenticatedContactsIndexRoute: typeof AuthenticatedContactsIndexRoute
   AuthenticatedDettesIndexRoute: typeof AuthenticatedDettesIndexRoute
+  AuthenticatedIncomeSourcesIndexRoute: typeof AuthenticatedIncomeSourcesIndexRoute
   AuthenticatedSavingsIndexRoute: typeof AuthenticatedSavingsIndexRoute
   AuthenticatedSubscriptionsIndexRoute: typeof AuthenticatedSubscriptionsIndexRoute
   AuthenticatedTodoIndexRoute: typeof AuthenticatedTodoIndexRoute
@@ -308,6 +329,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBudgetIndexRoute: AuthenticatedBudgetIndexRoute,
   AuthenticatedContactsIndexRoute: AuthenticatedContactsIndexRoute,
   AuthenticatedDettesIndexRoute: AuthenticatedDettesIndexRoute,
+  AuthenticatedIncomeSourcesIndexRoute: AuthenticatedIncomeSourcesIndexRoute,
   AuthenticatedSavingsIndexRoute: AuthenticatedSavingsIndexRoute,
   AuthenticatedSubscriptionsIndexRoute: AuthenticatedSubscriptionsIndexRoute,
   AuthenticatedTodoIndexRoute: AuthenticatedTodoIndexRoute,
