@@ -29,7 +29,7 @@ export function IncomeReminder() {
 
   if (!income) return null
 
-  // Closing the window is the same answer as "not yet".
+  // The close button is the same answer as "not yet".
   function handleClose(incomeSourceId: string) {
     setCookie(
       reminderCookieName(incomeSourceId),
