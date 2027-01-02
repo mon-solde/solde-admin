@@ -11,7 +11,7 @@ import {
 } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { apiClient } from '@/lib/api-client'
-import { removeCookie } from '@/lib/cookies'
+import { getCookie, removeCookie } from '@/lib/cookies'
 import { type MonthlyIncome } from '../data/schema'
 import { IncomeReminder } from './income-reminder'
 
@@ -167,10 +167,26 @@ describe('IncomeReminder', () => {
     expect(await screen.findByText(salaryQuestion)).toBeTruthy()
   })
 
-  it('treats closing the window as "Pas encore"', async () => {
+  it('stays open on a touch or a click outside, and on Escape', async () => {
     await openApp('2027-02-01', [salary])
     await screen.findByText(salaryQuestion)
+    // The window only listens to the outside once it is on screen.
+    await new Promise((resolve) => setTimeout(resolve))
+
+    for (const pointerType of ['mouse', 'touch']) {
+      fireEvent.pointerDown(document.body, { pointerType })
+      fireEvent.click(document.body)
+    }
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
+
+    expect(screen.getByRole('dialog')).toBeTruthy()
+    expect(getCookie('income_reminder_s-1')).toBeUndefined()
+  })
+
+  it('treats the close button as "Pas encore"', async () => {
+    await openApp('2027-02-01', [salary])
+    await screen.findByText(salaryQuestion)
+    click('Fermer')
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
     await openApp('2027-02-01', [salary])

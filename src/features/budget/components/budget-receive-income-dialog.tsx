@@ -79,6 +79,12 @@ export function BudgetReceiveIncomeDialog({
     onOpenChange(false)
   }
 
+  // The app's question can show up in the middle of a tap: only its buttons
+  // close it.
+  function keepReminderOpen(event: Event) {
+    if (isReminder) event.preventDefault()
+  }
+
   function handleSubmit(values: ReceiveIncomeFormValues) {
     receiveIncome(
       {
@@ -107,7 +113,11 @@ export function BudgetReceiveIncomeDialog({
         onOpenChange(state)
       }}
     >
-      <DialogContent className='sm:max-w-sm'>
+      <DialogContent
+        className='sm:max-w-sm'
+        onInteractOutside={keepReminderOpen}
+        onEscapeKeyDown={keepReminderOpen}
+      >
         <DialogHeader>
           <DialogTitle>
             {isReminder ? (
